@@ -5,5 +5,5 @@ import {verifyGuideBrowser} from './guide-browser.mjs';
 assert.ok(process.env.SOP_GUIDE_CAPTURE_DIR,'explicit synthetic guide review path');
 const mobile=process.env.SOP_MOBILE==='1',site=fileURLToPath(new URL('../site/',import.meta.url));
 let browser;
-try{browser=await (mobile?webkit:chromium).launch({headless:true});await verifyGuideBrowser(browser,site,mobile,mobile?{...devices['iPhone 13']}:{},42);}
+try{browser=await (mobile?webkit:chromium).launch({headless:true});await verifyGuideBrowser(browser,site,mobile,mobile?{...devices['iPhone 13']}:{},39);}
 finally{await browser?.close();}

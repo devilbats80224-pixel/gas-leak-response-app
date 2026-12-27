@@ -1,5 +1,6 @@
 {
-  "syntheticOnly": true,
+  "publicPresetOnly": true,
+  "presetSHA": "7ef66ba7e628f8194d452d0abccd84377529b86f6f90cb5ffad23fb2198c744d",
   "appHash": "667311a829d4267b070eb7e06edd42fa518a9d9080570c6cb44e0409f3be2a82",
   "records": [
     {
@@ -21,6 +22,19 @@
             122,
             512,
             42
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
@@ -36,6 +50,19 @@
             175.5,
             54,
             35
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         }
       ],
@@ -48,50 +75,38 @@
       "height": 900,
       "marks": [
         {
-          "control": "氣體結果",
+          "control": "查詢結果：氣體、偵測器、CLPX 紙帶與備註",
           "rect": [
             43,
             236,
-            218,
+            800,
             55
           ],
           "sourceRect": [
             46,
             239,
-            211.3125,
+            793.390625,
             48.796875
-          ]
-        },
-        {
-          "control": "偵測器結果",
-          "rect": [
-            260,
-            236,
-            321,
-            55
           ],
-          "sourceRect": [
-            263.3125,
-            239,
-            314.640625,
-            48.796875
-          ]
-        },
-        {
-          "control": "備註",
-          "rect": [
-            580,
-            236,
-            245,
-            55
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
           ],
-          "sourceRect": [
-            583.953125,
-            239,
-            238,
-            48.796875
-          ]
-        },
+          "hitCenterVerified": null,
+          "hitInnerCorners": null,
+          "passive": true
+        }
+      ],
+      "sha256": "10edfd1b4a5c2b658713541140a6af4c69839d925e89d1add3778186bbb948c2"
+    },
+    {
+      "filename": "context-desktop-main-other-03.png",
+      "state": "main-other",
+      "width": 1100,
+      "height": 900,
+      "marks": [
         {
           "control": "可量測其他氣體",
           "rect": [
@@ -105,13 +120,26 @@
             297.796875,
             194,
             48.796875
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         }
       ],
-      "sha256": "1ac533bd42680b3a8241e7666f3cb92bcba08d9fd881468cb8987757183fc734"
+      "sha256": "524579aa2961428c5625efc1fd8c2adf449f8192b512410ddf81254a308012d1"
     },
     {
-      "filename": "context-desktop-main-overview-03.png",
+      "filename": "context-desktop-main-overview-04.png",
       "state": "main-overview",
       "width": 1100,
       "height": 900,
@@ -120,22 +148,35 @@
           "control": "展開資料總覽",
           "rect": [
             30,
-            414,
+            637,
             114,
             44
           ],
           "sourceRect": [
             33,
-            417.59375,
+            640.90625,
             108,
             37
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         }
       ],
-      "sha256": "1ac533bd42680b3a8241e7666f3cb92bcba08d9fd881468cb8987757183fc734"
+      "sha256": "2df57c05afe6909e1e1a3d950af51beeaf735119efaf7618782476e8320c9b71"
     },
     {
-      "filename": "context-desktop-main-management-04.png",
+      "filename": "context-desktop-main-management-05.png",
       "state": "main-management",
       "width": 1100,
       "height": 900,
@@ -144,112 +185,203 @@
           "control": "編輯資料總覽",
           "rect": [
             254,
-            414,
+            637,
             115,
             44
           ],
           "sourceRect": [
             257.828125,
-            417.59375,
+            640.90625,
             108,
             37
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
           "control": "欄位管理",
           "rect": [
             372,
-            414,
+            637,
             89,
             44
           ],
           "sourceRect": [
             375.828125,
-            417.59375,
+            640.90625,
             82,
             37
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
           "control": "危害欄位設定",
           "rect": [
             464,
-            414,
+            637,
             115,
             44
           ],
           "sourceRect": [
             467.828125,
-            417.59375,
+            640.90625,
             108,
             37
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
           "control": "照片與檔案管理",
           "rect": [
             582,
-            414,
+            637,
             128,
             44
           ],
           "sourceRect": [
             585.828125,
-            417.59375,
+            640.90625,
             121,
             37
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
           "control": "匯出完整設定(JSON)",
           "rect": [
             713,
-            414,
+            637,
             160,
             44
           ],
           "sourceRect": [
             716.828125,
-            417.59375,
+            640.90625,
             153.171875,
             37
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
           "control": "匯入並覆蓋",
           "rect": [
             877,
-            414,
+            637,
             101,
             44
           ],
           "sourceRect": [
             880,
-            417.59375,
+            640.90625,
             95,
             37
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
           "control": "還原預設",
           "rect": [
             982,
-            414,
+            637,
             88,
             44
           ],
           "sourceRect": [
             985,
-            417.59375,
+            640.90625,
             82,
             37
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         }
       ],
-      "sha256": "ee28d7f1e0b26acf2876305495052867d8508b6a97a540c0230410ca76d1e8b5"
+      "sha256": "b1311e50a918bfd2054cd85562f60a13eb09add151bdd6a57baa8e266fa01d21"
     },
     {
-      "filename": "context-desktop-query-actions-05.png",
+      "filename": "context-desktop-query-actions-06.png",
       "state": "query-actions",
       "width": 1100,
       "height": 900,
@@ -267,6 +399,19 @@
             174,
             42,
             38
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
@@ -282,13 +427,26 @@
             174.5,
             82,
             37
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         }
       ],
-      "sha256": "ee28d7f1e0b26acf2876305495052867d8508b6a97a540c0230410ca76d1e8b5"
+      "sha256": "b1311e50a918bfd2054cd85562f60a13eb09add151bdd6a57baa8e266fa01d21"
     },
     {
-      "filename": "context-desktop-query-display-06.png",
+      "filename": "context-desktop-query-display-07.png",
       "state": "query-display",
       "width": 1100,
       "height": 900,
@@ -306,6 +464,19 @@
             222,
             696,
             37
+          ],
+          "clipRect": [
+            171,
+            46,
+            929,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
@@ -321,13 +492,26 @@
             62,
             56,
             37
+          ],
+          "clipRect": [
+            171,
+            46,
+            929,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         }
       ],
-      "sha256": "5e423b5d028b4a3346f9552fe4175e1f77f21c22d27790af0d366ec44a86ff5c"
+      "sha256": "79cb4f8a0e8604329a3a6e0cef225528cabbb97c5b89588ebe612350375f3ae6"
     },
     {
-      "filename": "context-desktop-query-display-07.png",
+      "filename": "context-desktop-query-display-08.png",
       "state": "query-display",
       "width": 1100,
       "height": 900,
@@ -345,6 +529,19 @@
             788.5,
             220,
             16
+          ],
+          "clipRect": [
+            171,
+            46,
+            929,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
@@ -360,13 +557,26 @@
             778,
             56,
             37
+          ],
+          "clipRect": [
+            171,
+            46,
+            929,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         }
       ],
-      "sha256": "63285a7a1f5d197b6f6359622f835de42d451c36df1ac350ef542f8a9f7e09f4"
+      "sha256": "c98306a99a11289328fcb229d7b8fe3f7cf4acaaf370ea67757c43cea4ef4450"
     },
     {
-      "filename": "context-desktop-overview-actions-08.png",
+      "filename": "context-desktop-overview-actions-09.png",
       "state": "overview-actions",
       "width": 1100,
       "height": 900,
@@ -384,6 +594,19 @@
             823,
             95,
             37
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
@@ -399,6 +622,19 @@
             105,
             82,
             37
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
@@ -414,13 +650,26 @@
             106,
             106,
             35
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         }
       ],
-      "sha256": "922565554b6b1fa50cd9c3ef3722675ef90e0962e5fa6644c7411f7a9b873a29"
+      "sha256": "1a8a42a81c10cff78dc8c8285257a1855a9051a19c2a29c6eba1d4e03ee63162"
     },
     {
-      "filename": "context-desktop-overview-row-09.png",
+      "filename": "context-desktop-overview-row-10.png",
       "state": "overview-row",
       "width": 1100,
       "height": 900,
@@ -429,22 +678,35 @@
           "control": "刪除總覽列",
           "rect": [
             963,
-            281,
+            469,
             54,
             39
           ],
           "sourceRect": [
             966,
-            284,
+            472,
             48,
             33
+          ],
+          "clipRect": [
+            46,
+            165,
+            1054,
+            813
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         }
       ],
-      "sha256": "a40cccf31f6d80a96f7308ee482bf3e5ced27198e2a4917b94a0694c511f3c61"
+      "sha256": "10896a0832e255215bfd22455ed144546ff7868a58623eaf00db50178ee8d287"
     },
     {
-      "filename": "context-desktop-field-create-10.png",
+      "filename": "context-desktop-field-create-11.png",
       "state": "field-create",
       "width": 1100,
       "height": 900,
@@ -453,52 +715,91 @@
           "control": "新增欄位名稱",
           "rect": [
             117,
-            718,
+            426,
             866,
             48
           ],
           "sourceRect": [
             120,
-            721,
+            429,
             860,
             42
+          ],
+          "clipRect": [
+            91,
+            46,
+            1009,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
           "control": "新增欄位",
           "rect": [
             117,
-            770,
+            478,
             88,
             43
           ],
           "sourceRect": [
             120,
-            773,
+            481,
             82,
             37
+          ],
+          "clipRect": [
+            91,
+            46,
+            1009,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
           "control": "套用欄位設定",
           "rect": [
             209,
-            771,
+            479,
             112,
             41
           ],
           "sourceRect": [
             212,
-            774,
+            482,
             106,
             35
+          ],
+          "clipRect": [
+            91,
+            46,
+            1009,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         }
       ],
-      "sha256": "98193c8586a95141ec9545dfe0e2a0ba663252eb16f4c7154c6bb5d1628e22dc"
+      "sha256": "8c4b9146d579c83cdde20613c375afcb7bfd2d08c1e33c28417c79430a564e2a"
     },
     {
-      "filename": "context-desktop-field-order-11.png",
+      "filename": "context-desktop-field-order-12.png",
       "state": "field-order",
       "width": 1100,
       "height": 900,
@@ -507,52 +808,91 @@
           "control": "欄位上移",
           "rect": [
             817,
-            719,
+            323,
             54,
             40
           ],
           "sourceRect": [
             820,
-            722.5,
+            326.5,
             48,
             33
+          ],
+          "clipRect": [
+            91,
+            46,
+            1009,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
           "control": "欄位下移",
           "rect": [
             873,
-            719,
+            323,
             54,
             40
           ],
           "sourceRect": [
             876,
-            722.5,
+            326.5,
             48,
             33
+          ],
+          "clipRect": [
+            91,
+            46,
+            1009,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
           "control": "刪除欄位",
           "rect": [
             929,
-            719,
+            323,
             54,
             40
           ],
           "sourceRect": [
             932,
-            722.5,
+            326.5,
             48,
             33
+          ],
+          "clipRect": [
+            91,
+            46,
+            1009,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         }
       ],
-      "sha256": "03be995a2bb543587cbd7cfb009cec489d23ce75237d394cd1bf93c8f3941180"
+      "sha256": "e3b3836a224d4dfae2d07064090a7e11848f37006f1bf8ffaf95d215f2731ed1"
     },
     {
-      "filename": "context-desktop-field-values-12.png",
+      "filename": "context-desktop-field-values-13.png",
       "state": "field-values",
       "width": 1100,
       "height": 900,
@@ -570,6 +910,19 @@
             428,
             796,
             43
+          ],
+          "clipRect": [
+            91,
+            46,
+            1009,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
@@ -585,13 +938,26 @@
             429,
             82,
             42
+          ],
+          "clipRect": [
+            91,
+            46,
+            1009,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         }
       ],
-      "sha256": "837d32c26b56fdf8ae4236edb5a5590ec35c19e36c8b411e4b14a89205a26db9"
+      "sha256": "80f363e3385e6d0c6ba2fc8a6b60dcf79068ec53957513a7e6bb50521bf754a1"
     },
     {
-      "filename": "context-desktop-field-values-13.png",
+      "filename": "context-desktop-field-values-14.png",
       "state": "field-values",
       "width": 1100,
       "height": 900,
@@ -609,13 +975,26 @@
             62,
             56,
             37
+          ],
+          "clipRect": [
+            91,
+            46,
+            1009,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         }
       ],
-      "sha256": "432ea06115587f5fc41d44c967de60fc5af56d6c323e8e8a23513ddd9384389a"
+      "sha256": "e3b3836a224d4dfae2d07064090a7e11848f37006f1bf8ffaf95d215f2731ed1"
     },
     {
-      "filename": "context-desktop-field-display-14.png",
+      "filename": "context-desktop-field-display-15.png",
       "state": "field-display",
       "width": 1100,
       "height": 900,
@@ -633,6 +1012,19 @@
             361.5,
             556,
             37
+          ],
+          "clipRect": [
+            241,
+            256.5,
+            859,
+            643.5
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
@@ -648,6 +1040,19 @@
             418.5,
             556,
             37
+          ],
+          "clipRect": [
+            241,
+            256.5,
+            859,
+            643.5
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
@@ -663,6 +1068,19 @@
             524.5,
             556,
             37
+          ],
+          "clipRect": [
+            241,
+            256.5,
+            859,
+            643.5
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
@@ -678,6 +1096,19 @@
             592.5,
             80,
             35
+          ],
+          "clipRect": [
+            241,
+            256.5,
+            859,
+            643.5
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
@@ -693,13 +1124,26 @@
             272.5,
             56,
             37
+          ],
+          "clipRect": [
+            241,
+            256.5,
+            859,
+            643.5
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         }
       ],
-      "sha256": "4042cd88fc5f3edf8e7cc4f008fa1cfaa918f4361bff1f3bf0b64da8fa297d7a"
+      "sha256": "c09704d9646db09b82e59348e22dcce10e154882adf957f45d136cc51bc7333b"
     },
     {
-      "filename": "context-desktop-photo-selection-15.png",
+      "filename": "context-desktop-photo-selection-16.png",
       "state": "photo-selection",
       "width": 1100,
       "height": 900,
@@ -717,6 +1161,19 @@
             140,
             503,
             43
+          ],
+          "clipRect": [
+            23,
+            46,
+            1077,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
@@ -732,21 +1189,47 @@
             140,
             503,
             43
+          ],
+          "clipRect": [
+            23,
+            46,
+            1077,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
           "control": "照片顯示欄位設定",
           "rect": [
             905,
-            482,
+            776,
             146,
             49
           ],
           "sourceRect": [
             908,
-            485,
+            779,
             140,
             43
+          ],
+          "clipRect": [
+            23,
+            46,
+            1077,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
@@ -762,6 +1245,19 @@
             230,
             253,
             21
+          ],
+          "clipRect": [
+            23,
+            46,
+            1077,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
@@ -777,62 +1273,123 @@
             62,
             56,
             37
+          ],
+          "clipRect": [
+            23,
+            46,
+            1077,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         }
       ],
-      "sha256": "e496f62760444613efc27103c32ccfcb902cf7ad831e39980d181d25ad680054"
+      "sha256": "4fb619f7374a67a2cee49e03d6b171ee8fc7c34a5d249d03d00a7ea1e98a82bd"
     },
     {
-      "filename": "context-desktop-photo-actions-16.png",
+      "filename": "context-desktop-photo-actions-01.png",
       "state": "photo-actions",
       "width": 1100,
       "height": 900,
       "marks": [
         {
-          "control": "刪除單張合成圖片",
+          "control": "刪除單張圖片",
           "rect": [
             58,
-            696,
+            430,
             198,
             39
           ],
           "sourceRect": [
             61,
-            699,
+            433,
             192,
             33
+          ],
+          "clipRect": [
+            23,
+            46,
+            1077,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
           "control": "圖片顯示勾選",
           "rect": [
-            213,
-            462,
-            20,
-            20
+            197,
+            201,
+            57,
+            25
           ],
           "sourceRect": [
-            216.984375,
-            465.5,
-            13,
-            13
+            200.984375,
+            204,
+            50.015625,
+            19
+          ],
+          "clipRect": [
+            23,
+            46,
+            1077,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
-          "control": "圖片裁切錨點",
+          "control": "圖片裁切範圍",
           "rect": [
-            54,
-            496,
-            18,
-            18
+            59,
+            235,
+            196,
+            154
           ],
           "sourceRect": [
-            57,
-            499,
-            12,
-            12
+            62,
+            238,
+            190,
+            148
+          ],
+          "clipRect": [
+            62,
+            238,
+            252,
+            386
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
-        },
+        }
+      ],
+      "sha256": "4c48d8f17e5de79de3ecccf1c62e27d01a9517bb399c3651360e9b71f255a2fb"
+    },
+    {
+      "filename": "context-desktop-photo-actions-02.png",
+      "state": "photo-actions",
+      "width": 1100,
+      "height": 900,
+      "marks": [
         {
           "control": "清除目前項目全部照片",
           "rect": [
@@ -846,13 +1403,26 @@
             259,
             199.671875,
             37
+          ],
+          "clipRect": [
+            23,
+            46,
+            1077,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         }
       ],
-      "sha256": "c9ebc2dc22517fd991987d5aab3ec6757b672fb9d8e65190b60689401768c872"
+      "sha256": "03d48be4d030472d52eb377b260fefa0b02b487abbfa496df24575027d0babf5"
     },
     {
-      "filename": "context-desktop-image-viewer-17.png",
+      "filename": "context-desktop-image-viewer-18.png",
       "state": "image-viewer",
       "width": 1100,
       "height": 900,
@@ -870,6 +1440,19 @@
             817,
             39,
             33
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
@@ -885,6 +1468,19 @@
             817,
             39,
             33
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
@@ -900,6 +1496,19 @@
             825.5,
             320,
             16
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
@@ -915,6 +1524,19 @@
             817,
             52,
             33
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         },
         {
@@ -930,129 +1552,35 @@
             20,
             41,
             33
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
           ]
         }
       ],
-      "sha256": "c67feb97a45f44809c42e53015aa83a95d430aa028412e77f3b32e0869fe9b8a"
-    },
-    {
-      "filename": "context-desktop-pdf-filter-18.png",
-      "state": "pdf-filter",
-      "width": 1100,
-      "height": 900,
-      "marks": [
-        {
-          "control": "PDF 頁面勾選",
-          "rect": [
-            629,
-            451,
-            156,
-            41
-          ],
-          "sourceRect": [
-            632.9375,
-            454,
-            149.0625,
-            35
-          ]
-        }
-      ],
-      "sha256": "bb154f432bcbcf4719a137396a46fd7226d74fb295174fc4a3d18c4d56d0babd"
-    },
-    {
-      "filename": "context-desktop-pdf-toggle-19.png",
-      "state": "pdf-toggle",
-      "width": 1100,
-      "height": 900,
-      "marks": [
-        {
-          "control": "PDF 單頁顯示勾選",
-          "rect": [
-            645,
-            502,
-            20,
-            19
-          ],
-          "sourceRect": [
-            648.9375,
-            505,
-            13,
-            13
-          ]
-        }
-      ],
-      "sha256": "90b405bcd60e0d66499350682ee067e3136553de9cab91c710531cb027403bfa"
-    },
-    {
-      "filename": "context-desktop-pdf-actions-20.png",
-      "state": "pdf-actions",
-      "width": 1100,
-      "height": 900,
-      "marks": [
-        {
-          "control": "PDF 頁面裁切錨點",
-          "rect": [
-            65,
-            500,
-            18,
-            18
-          ],
-          "sourceRect": [
-            68,
-            503,
-            12,
-            12
-          ]
-        },
-        {
-          "control": "刪除整份 PDF",
-          "rect": [
-            788,
-            452,
-            126,
-            39
-          ],
-          "sourceRect": [
-            791,
-            455,
-            120,
-            33
-          ]
-        }
-      ],
-      "sha256": "b8c3ddc72ac9b96825e5d2c857b409087fefac59618c0cca4b77393e3e302257"
-    },
-    {
-      "filename": "context-desktop-pdf-actions-21.png",
-      "state": "pdf-actions",
-      "width": 1100,
-      "height": 900,
-      "marks": [
-        {
-          "control": "刪除 PDF 單頁",
-          "rect": [
-            69,
-            430,
-            836,
-            39
-          ],
-          "sourceRect": [
-            72,
-            433,
-            830,
-            33
-          ]
-        }
-      ],
-      "sha256": "457e8b93495826ecab52b23b0ca789417f7fae992b5aaeffc0b85ca237446525"
+      "sha256": "666048ae75fc867d9956433ee68f548b3f22a9662882c7e28c6e18c6ece5e039"
     }
   ],
-  "captureArtifacts": [
+  "captureSources": [
     {
-      "run": 52125120964,
-      "artifact": 17982188252,
-      "sha256": "d4a89ca426c494722a6ea21eee1f37db722e53579a1ed923c53a1c707faf8a65",
-      "states": "all"
+      "artifact": 17985561118,
+      "manifestSHA": "24dbf73d1f2dc5d58b6e35f61276775bdedbf821e30bb2944874c2a9d78fb79f",
+      "selection": "except-photo-actions"
+    },
+    {
+      "artifact": 17986050604,
+      "manifestSHA": "e2f4a765aa7ede047fda293294069cd904c222c07d7d99259287ee255ce3ee2a",
+      "selection": "photo-actions"
     }
   ]
 }
