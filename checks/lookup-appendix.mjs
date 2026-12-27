@@ -57,7 +57,12 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
  await capture('photo-delete','刪除單張合成圖片',single);
  if(kind==='leak'){
   const toggle=loc('imgManageGrid').locator('[data-action="toggle-asset-visible"]').first();
-  await capture('asset-visible','圖片顯示勾選',toggle);const checked=await toggle.isChecked();await toggle.setChecked(!checked);await toggle.setChecked(checked);
+  await capture('asset-visible','圖片顯示勾選',toggle);const checked=await toggle.isChecked();
+  for(const want of [!checked,checked]){
+   const old=await toggle.elementHandle();assert.ok(old);await toggle.click();
+   await page.waitForFunction(e=>!e.isConnected,old);await old.dispose();
+   assert.equal(await toggle.isChecked(),want);
+  }
   await capture('image-crop','圖片裁切錨點',loc('imgManageGrid').locator('.crop-handle.nw').first());
  }
 
@@ -72,7 +77,7 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
  await shot('viewer-reset','圖片縮放重設','btnViewerZoomReset');await click('btnViewerZoomReset');assert.equal(await loc('viewerZoomPct').innerText(),'100%');
  await shot('viewer-close','關閉圖片檢視','btnCloseImageViewer');await click('btnCloseImageViewer');
  await click('btnPhotoManager');
- await loc('imgManageGrid').getByRole('button',{name:/刪除這張|刪除此照片/}).first().click();
+ const deleted=page.waitForEvent('dialog',d=>d.type()==='alert');await loc('imgManageGrid').getByRole('button',{name:/刪除這張|刪除此照片/}).first().click();assert.equal((await deleted).message(),'已刪除指定檔案');await single.waitFor({state:'hidden'});
  if(kind==='leak'){
   // Two invented text-only PDF pages; no private attachment or safety information.
   const parts=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 120] /Resources << /Font << /F1 7 0 R >> >> /Contents 4 0 R >>'];
@@ -96,7 +101,7 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
   await capture('pdf-crop','PDF 頁面裁切錨點',card.locator('.crop-handle.nw').first());
   const delPage=card.getByRole('button',{name:'刪除此頁',exact:true}).first();await capture('pdf-delete-page','刪除 PDF 單頁',delPage);
   const delFile=card.locator('button[data-action="delete-asset"]');await capture('pdf-delete-file','刪除整份 PDF',delFile);
-  await click('btnClearImgs');await card.waitFor({state:'hidden'});
+  const cleared=page.waitForEvent('dialog',d=>d.type()==='alert');await click('btnClearImgs');assert.equal((await cleared).message(),'已清除');await card.waitFor({state:'hidden'});
  }
  await click('btnClosePhotoModal');
  await loc('q1').fill('TEST-GAS');await click('btnSearch');assert.ok((await loc('resultGas').innerText()).includes('TEST-DETECTOR'));
