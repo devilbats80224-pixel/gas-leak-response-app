@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import {verifyContextSource} from './context-source.mjs';
 import assert from 'node:assert/strict';
 import { verifyGuideSource } from './guide-source.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -77,18 +78,18 @@ test('actual iPhone WebKit figures and red annotated desktop/mobile steps',()=>{
   assert.equal(createHash('sha256').update(bytes).digest('hex'),sha);
  }
  const figures=[...sop.matchAll(/<figure class="shot-panel"[^>]*>([\s\S]*?)<\/figure>/g)];
- assert.equal(figures.length,16);
+ assert.equal(figures.length,43);
  for(const [,f] of figures)assert.match(f,/class="red-box"/);
- assert.equal((sop.match(/手機操作/g)||[]).length,3);
- assert.equal((sop.match(/電腦操作/g)||[]).length,3);
+ assert.equal((sop.match(/手機操作/g)||[]).length,10);
+ assert.equal((sop.match(/電腦操作/g)||[]).length,10);
 });
 
 test('original image crop and exact named control rectangles; reject old broad/no-name outline',()=>{
  const root=new URL('../site/',import.meta.url),sop=readFileSync(new URL('sop/index.html',root),'utf8');
- assert.ok(verifyGuideSource(sop,root,3,16).boxes>=16);
- assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,3,16));
- assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,3,16));
- assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,3,16));
+ assert.ok(verifyGuideSource(sop,root,10,43).boxes>=100);
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,10,43));
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,10,43));
+ assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,10,43));
 });
 
 test('mobile query dialog separates accessible header and scrollable body',()=>{
@@ -98,3 +99,5 @@ test('mobile query dialog separates accessible header and scrollable body',()=>{
  assert.match(app,/#queryManagerModal \.modal-scroll-body[^{]*\{flex:1 1 auto;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain\}/s);
  assert.match(app,/<div id="queryManagerModal"[^>]*>[\s\S]*?id="btnCloseQueryManagerModal"[\s\S]*?<div class="modal-scroll-body">/);
 });
+
+test('all 43 exact previously demonstrated controls appear in full actual operation states on both devices',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,["清空查詢 ↻", "查詢管理", "查詢顯示欄位", "關閉查詢管理", "查詢結果字體大小", "重設字體", "新增空白列", "取消編輯", "儲存總覽編輯", "刪除總覽列", "新增欄位名稱", "新增欄位", "套用欄位設定", "欄位上移", "欄位下移", "刪除欄位", "欄位內容下拉選擇", "刪除所選欄位內容", "關閉欄位管理", "介面輸入方式（勾選）", "介面輸入方式（文字）", "查詢結果顏色顯示選項", "套用設定", "關閉欄位顯示設定", "照片管理欄位", "照片管理項目", "照片顯示欄位設定", "選擇本機圖片／附件", "關閉照片管理", "刪除單張合成圖片", "圖片顯示勾選", "圖片裁切錨點", "清除目前項目全部照片", "圖片縮小", "圖片放大", "圖片縮放滑桿", "圖片縮放重設", "關閉圖片檢視", "PDF 頁面勾選", "PDF 單頁顯示勾選", "PDF 頁面裁切錨點", "刪除整份 PDF", "刪除 PDF 單頁"]),34);});
