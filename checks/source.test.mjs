@@ -58,7 +58,7 @@ test('actual startup code: preset never auto-persists; original legacy read and 
 
 test('exact paired primary capture provenance, original workflow controls and all current assets',()=>{
  const expected={"desktop":["輸入 1 輸入處","查詢","查詢結果：氣體、偵測器、CLPX 紙帶與備註","可量測其他氣體","展開資料總覽","編輯資料總覽","欄位管理","危害欄位設定","照片與檔案管理","匯出完整設定(JSON)","匯入並覆蓋","還原預設"],"mobile":["輸入 1","查詢","查詢結果：氣體、偵測器、CLPX 紙帶與備註","可量測其他氣體","展開資料總覽","編輯資料總覽","欄位管理","危害欄位設定","照片與檔案管理","匯出完整設定(JSON)","匯入並覆蓋","還原預設"]};
- const pins={desktop:'ab004ba8fd01ed0d4948bb68798ea1a1fc1d893c0d885d8958684a2b84d95f65',mobile:'69867ffcd575c877656cf4bbfbeac326095006a39e5c7e0eabd863236fd27660'};
+ const pins={desktop:'ec27f4c905489acbf35b09cbd44f9c055730d0906baef58ec9064f26731632de',mobile:'3f70b475ba961c8dd81d01cb203582acfda2d781b856b290f77e295d07064486'};
  const allFiles=[];
  for(const d of ['desktop','mobile']){
   const bytes=readFileSync(new URL('sop/assets/context-'+d+'.json',root));
@@ -84,10 +84,10 @@ test('exact paired primary capture provenance, original workflow controls and al
 
 test('original image crop and exact named control rectangles; reject old broad/no-name outline',()=>{
  const root=new URL('../site/',import.meta.url),sop=readFileSync(new URL('sop/index.html',root),'utf8');
- assert.ok(verifyGuideSource(sop,root,10,39).boxes>=88);
- assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,10,39));
- assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,10,39));
- assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,10,39));
+ assert.ok(verifyGuideSource(sop,root,10,40).boxes>=88);
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,10,40));
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,10,40));
+ assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,10,40));
 });
 
 test('mobile query dialog separates accessible header and scrollable body',()=>{
@@ -98,7 +98,7 @@ test('mobile query dialog separates accessible header and scrollable body',()=>{
  assert.match(app,/<div id="queryManagerModal"[^>]*>[\s\S]*?id="btnCloseQueryManagerModal"[\s\S]*?<div class="modal-scroll-body">/);
 });
 
-test('all currently available real controls use genuine paired operation states; PDF controls remain documented but absent in preset',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,["清空查詢 ↻", "查詢管理", "查詢顯示欄位", "關閉查詢管理", "查詢結果字體大小", "重設字體", "新增空白列", "取消編輯", "儲存總覽編輯", "刪除總覽列", "新增欄位名稱", "新增欄位", "套用欄位設定", "欄位上移", "欄位下移", "刪除欄位", "欄位內容下拉選擇", "刪除所選欄位內容", "關閉欄位管理", "介面輸入方式（勾選）", "介面輸入方式（文字）", "查詢結果顏色顯示選項", "套用設定", "關閉欄位顯示設定", "照片管理欄位", "照片管理項目", "照片顯示欄位設定", "選擇本機圖片／附件", "關閉照片管理", "刪除單張圖片", "圖片顯示勾選", "圖片裁切範圍", "清除目前項目全部照片", "圖片縮小", "圖片放大", "圖片縮放滑桿", "圖片縮放重設", "關閉圖片檢視"]),39);});
+test('all currently available real controls use genuine paired operation states; PDF controls remain documented but absent in preset',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,["清空查詢 ↻", "查詢管理", "套用氣體", "查詢顯示欄位", "關閉查詢管理", "查詢結果字體大小", "重設字體", "新增空白列", "取消編輯", "儲存總覽編輯", "刪除總覽列", "新增欄位名稱", "新增欄位", "套用欄位設定", "欄位上移", "欄位下移", "刪除欄位", "欄位內容下拉選擇", "刪除所選欄位內容", "關閉欄位管理", "介面輸入方式（勾選）", "介面輸入方式（文字）", "查詢結果顏色顯示選項", "套用設定", "關閉欄位顯示設定", "照片管理欄位", "照片管理項目", "照片顯示欄位設定", "選擇本機圖片／附件", "關閉照片管理", "刪除單張圖片", "圖片顯示勾選", "圖片裁切範圍", "清除目前項目全部照片", "圖片縮小", "圖片放大", "圖片縮放滑桿", "圖片縮放重設", "關閉圖片檢視" ]),40);});
 
 test('guide footer follows the complete appendix',()=>{const sop=read('sop/index.html');assert.ok(sop.indexOf('功能與按鈕詳解')<sop.indexOf('下載自含單檔 HTML'));assert.ok(sop.lastIndexOf('</section>')<sop.indexOf('下載自含單檔 HTML'));});
 
@@ -108,4 +108,19 @@ test('the grouped management screenshot has an exact action and consequence walk
  assert.match(sop,/在步驟 3 管理區按「編輯資料總覽」/);
  assert.match(sop,/在步驟 3 管理區按「欄位管理」/);
  assert.match(sop,/在步驟 3 管理區按「照片與檔案管理」/);
+});
+
+test('per-gas query selection and relevant photo display field are explicit actual controls',()=>{
+ const sop=read('sop/index.html');assert.match(sop,/先從「套用氣體」選要調整的氣體（各自保存；例如 HNO3）/);
+ assert.match(sop,/找到與管理欄位相同的一列（示例：偵測器）/);
+ for(const d of ['desktop','mobile']){
+  const m=JSON.parse(read('sop/assets/context-'+d+'.json'));
+  const controls=m.records.filter(e=>e.state==='query-display').flatMap(e=>e.marks.map(r=>r.control));
+  assert.equal(controls.filter(label=>label==='套用氣體').length,1,d+' actual per-gas control');
+  assert.ok(m.records.some(e=>e.state==='photo-selection'&&e.marks.some(r=>r.control==='照片顯示欄位設定')));
+ }
+ const capture=readFileSync(new URL('./published-lookup-guide.mjs',import.meta.url),'utf8');
+ assert.match(capture,/queryFieldGasSelect'\)\.selectOption\(gas\)/);
+ assert.match(capture,/input\[data-query-field="detectors"\]/);
+ assert.match(capture,/select\[data-photo-field="detectors"\]/);
 });

@@ -446,22 +446,50 @@
       "sha256": "6d1ed43bf4eb68d807de0199fbdf4be87219553578d2ef24e03c335b9a2b1bd6"
     },
     {
-      "filename": "context-mobile-query-display-07.png",
+      "filename": "context-mobile-query-display-01.png",
       "state": "query-display",
       "width": 390,
       "height": 664,
       "marks": [
         {
+          "control": "套用氣體",
+          "rect": [
+            33,
+            170,
+            324,
+            31
+          ],
+          "sourceRect": [
+            36,
+            173,
+            318,
+            25
+          ],
+          "clipRect": [
+            12,
+            74,
+            378,
+            652
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
           "control": "查詢顯示欄位",
           "rect": [
             22,
-            218,
+            461,
             346,
             67
           ],
           "sourceRect": [
             25,
-            221,
+            464,
             340,
             61
           ],
@@ -508,10 +536,10 @@
           ]
         }
       ],
-      "sha256": "185b9ac68bfee5f09f7eb70408dfd6f5db0982746f54017b6ea84da0cf033321"
+      "sha256": "d07a3e36bed90bfa57e96a5549fac186b9ff22f3d67f31beb4bbaa5b89706c3c"
     },
     {
-      "filename": "context-mobile-query-display-08.png",
+      "filename": "context-mobile-query-display-02.png",
       "state": "query-display",
       "width": 390,
       "height": 664,
@@ -1143,7 +1171,7 @@
       "sha256": "6c7b2267a2d3b933a5ac035e78ddaed0e9709b38efaf2fb8b7f8f873eddc61ce"
     },
     {
-      "filename": "context-mobile-photo-selection-16.png",
+      "filename": "context-mobile-photo-selection-03.png",
       "state": "photo-selection",
       "width": 390,
       "height": 664,
@@ -1264,7 +1292,7 @@
       "sha256": "babb0c6a5369175df51e398812b3577747969730cc830c52148b5a3d5a9389b0"
     },
     {
-      "filename": "context-mobile-photo-selection-17.png",
+      "filename": "context-mobile-photo-selection-04.png",
       "state": "photo-selection",
       "width": 390,
       "height": 664,
@@ -1298,7 +1326,7 @@
           ]
         }
       ],
-      "sha256": "a2f5bf5d99b6f0a393332acde4f2e19c15a37dd60b6800504a27f0cb23ff54a9"
+      "sha256": "80486e88b1b38f1e39cf4d7be3eb33f444c5610ee15f911232fe1f1d957a7e78"
     },
     {
       "filename": "context-mobile-photo-actions-18.png",
