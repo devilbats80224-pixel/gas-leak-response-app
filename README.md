@@ -5,3 +5,5 @@
 獨立單檔為 site/index.html，無需另行模型或遠端資料下載。部署目標 GitHub Pages，最新 PR 全部必要 CI 和實際發布驗收後啟用；原入口目前保留。網頁操作圖文 SOP 位於 site/sop/，圖示只使用合成資料。
 
 完整預設移植後桌面實際合成圖來源：GitHub Actions 52093277402（原資料完整查詢通過）。
+
+Mobile real iPhone 13 viewport WebKit 26.0 synthetic captures: Actions run 52094091925, head 5644ec4059ce3ad832a2e547b2b711a11e879fc6, artifact 17969942743 ZIP SHA256 89dfcceba8a9dcd9a7d1a72482771d1a9ef52cbd7c522c5ee27b1513e557d427. Desktop/mobile red boxes are CSS overlays on unmodified actual PNGs.

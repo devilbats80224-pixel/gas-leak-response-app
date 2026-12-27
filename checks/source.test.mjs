@@ -32,7 +32,7 @@ test('exact approved original public catalogue and explicit restore; no cross-ap
   assert.ok(html.includes('不會在開啟時自動覆蓋'));
  }
 });
-test('actual startup code: blank default never persists; original legacy read and hydration retained', async()=>{
+test('actual startup code: preset never auto-persists; original legacy read and hydration retained', async()=>{
  const html=sources[0];
  const take=(name,end)=>html.slice(html.indexOf(name),html.indexOf(end,html.indexOf(name)));
  const load=take('function loadDB(){','function loadImageElementFromFile(');
@@ -65,4 +65,19 @@ test('illustrated SOP holds exact actual synthetic browser figures',()=>{
   assert.equal(createHash('sha256').update(bytes).digest('hex'),sha);
   assert.ok(readFileSync(new URL('sop/index.html',base),'utf8').includes('src="assets/'+name+'"'));
  }
+});
+
+test('actual iPhone WebKit figures and red annotated desktop/mobile steps',()=>{
+ const sop=read('sop/index.html');const pins=Object.entries({"mobile-01-source-empty.png": "a05b2d16e97dd0f9b675991d89ca24d88231314f9e9551f63e515322b8313b99", "mobile-02-synthetic-query.png": "6eef0d5ad67a1078dc491e5e8809ebd0abae14f3933b1870fcd521c1848a3623", "mobile-03-synthetic-overview.png": "2112e57dc19c897b9dd64051a0cdcef9860951184f9ffb40f87631bbaa4b776e", "mobile-03a-management-actions.png": "b4dd3363e5a16f3c18a6f1379d23fc69f425aba892ec8f3c2ed5f8661767f34a"});
+ assert.equal(pins.length,4);
+ for(const [name,sha] of pins){
+  const bytes=readFileSync(new URL('sop/assets/'+name,root));
+  assert.equal(bytes.readUInt32BE(16),390);assert.equal(bytes.readUInt32BE(20),664);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),sha);
+ }
+ const figures=[...sop.matchAll(/<figure class="shot-panel">([\s\S]*?)<\/figure>/g)];
+ assert.equal(figures.length,7);
+ for(const [,f] of figures)assert.match(f,/class="red-box"/);
+ assert.equal((sop.match(/手機版 · iPhone WebKit/g)||[]).length,3);
+ assert.equal((sop.match(/桌面版 · Chromium/g)||[]).length,3);
 });
