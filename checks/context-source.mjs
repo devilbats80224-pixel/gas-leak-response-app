@@ -7,7 +7,7 @@ export function verifyContextSource(html,site,expected){
  const figures=[...html.matchAll(/<figure class="shot-panel"[^>]*>([\s\S]*?)<\/figure>/g)];let count=0;
  for(const device of ['desktop','mobile']){
   const manifest=JSON.parse(readFileSync(new URL('sop/assets/context-'+device+'.json',site),'utf8'));
-  assert.equal(manifest.syntheticOnly,true);assert.equal(manifest.appHash,hash(readFileSync(new URL('index.html',site))));
+  assert.equal(manifest.publicPresetOnly,true);assert.match(manifest.presetSHA,/^[0-9a-f]{64}$/);assert.equal(manifest.appHash,hash(readFileSync(new URL('index.html',site))));
   const controls=[],names=new Set();
   for(const e of manifest.records){
    assert.ok(e.filename.startsWith('context-'+device+'-')&&!names.has(e.filename));names.add(e.filename);
@@ -17,7 +17,10 @@ export function verifyContextSource(html,site,expected){
    const found=figures.filter(f=>f[1].includes('src="assets/'+e.filename+'"'));assert.equal(found.length,1);
    assert.ok(found[0][1].includes('data-crop="0,0,'+e.width+','+e.height+'"'));
    assert.ok(e.marks.length>0);
-   for(const [i,m] of e.marks.entries()){assert.ok(Array.isArray(m.sourceRect)&&m.sourceRect.length===4,'genuine full control bounding receipt');const [x,y,w,h]=m.rect,[sx,sy,sw,sh]=m.sourceRect;assert.ok(x<=sx&&y<=sy&&x+w>=sx+sw-.001&&y+h>=sy+sh-.001,'complete source control covered');if(!e.state.startsWith("main-"))controls.push(m.control);assert.ok(found[0][1].includes('data-control="'+m.control+'" data-rect="'+m.rect.join(',')+'" data-number="'+(i+1)+'"'));}
+   for(const [i,m] of e.marks.entries()){assert.ok(Array.isArray(m.sourceRect)&&m.sourceRect.length===4,'genuine full control bounding receipt');const [x,y,w,h]=m.rect,[sx,sy,sw,sh]=m.sourceRect;assert.ok(x<=sx&&y<=sy&&x+w>=sx+sw-.001&&y+h>=sy+sh-.001,'complete source control covered');if(!e.state.startsWith("main-"))controls.push(m.control);if(e.state!=='main-management'||e.marks.length<=1)assert.ok(found[0][1].includes('data-control="'+m.control+'" data-rect="'+m.rect.join(',')+'" data-number="'+(i+1)+'"'));}
+   if(e.state==='main-management'&&e.marks.length>1){const boxes=e.marks.map(m=>m.rect),l=Math.min(...boxes.map(r=>r[0])),t=Math.min(...boxes.map(r=>r[1])),r=Math.max(...boxes.map(r=>r[0]+r[2])),b=Math.max(...boxes.map(r=>r[1]+r[3]));
+    assert.ok(found[0][1].includes('data-control="資料總覽管理區：修改與備份" data-rect="'+[l,t,r-l,b-t].join(',')+'" data-number="1"'));
+    assert.ok(found[0][1].includes('data-group="main-management"'));assert.equal((found[0][1].match(/class="red-box"/g)||[]).length,1);}
    count++;
   }
   assert.deepEqual(controls.sort(),[...expected].sort(),'all original controls preserved for '+device);
