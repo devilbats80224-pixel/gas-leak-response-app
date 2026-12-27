@@ -10,7 +10,7 @@ export function contextualCapture(page,site,device,publicPreset=null){
   if(!dir||process.env.SOP_CONTEXT_STATES&&!process.env.SOP_CONTEXT_STATES.split(",").includes(name))return;
   assert.match(name,/^[a-z0-9-]+$/);const pending=[...targets];
   while(pending.length){
-   const [first,locator,passive]=pending[0];await locator.waitFor({state:'visible'});if(passive)await locator.locator(passive).first().scrollIntoViewIfNeeded();else{await locator.scrollIntoViewIfNeeded();if(await locator.evaluate(e=>!!e.closest('.modal-card')))await locator.evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest'}));}
+   const [first,locator,passive]=pending[0];await locator.waitFor({state:'visible'});if(passive)await locator.locator(passive).first().scrollIntoViewIfNeeded();else{await locator.scrollIntoViewIfNeeded();if(await locator.evaluate(e=>!!e.closest('#fieldDeleteModal .modal-card')))await locator.evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest'}));}
    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
    const marks=[];
    for(const [control,target,passiveChildren] of [...pending]){
