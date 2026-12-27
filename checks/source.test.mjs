@@ -90,3 +90,11 @@ test('original image crop and exact named control rectangles; reject old broad/n
  assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,3,16));
  assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,3,16));
 });
+
+test('mobile query dialog separates accessible header and scrollable body',()=>{
+ const app=read('index.html');
+ assert.match(app,/#queryManagerModal \.modal-card[^{]*\{display:flex;flex-direction:column;overflow:hidden\}/s);
+ assert.match(app,/#queryManagerModal \.modal-head[^{]*\{position:static;flex:0 0 auto\}/s);
+ assert.match(app,/#queryManagerModal \.modal-scroll-body[^{]*\{flex:1 1 auto;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain\}/s);
+ assert.match(app,/<div id="queryManagerModal"[^>]*>[\s\S]*?id="btnCloseQueryManagerModal"[\s\S]*?<div class="modal-scroll-body">/);
+});
