@@ -32,8 +32,9 @@ export async function verifyPublishedLookupGuide(page,site,mobile){
  if(mobile)await loc('overviewTopRight').evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest'}));
  await state('main-management',['編輯資料總覽','btnEditOverview'],['欄位管理','btnFieldDelete'],['危害欄位設定','btnHazardSettings'],['照片與檔案管理','btnPhotoManager'],['匯出完整設定(JSON)','btnExportFull'],['匯入並覆蓋','btnImport'],['還原預設','btnPreset']);
  await state('query-actions',['清空查詢 ↻','btnResetSearch'],['查詢管理','btnQueryManager']);await click('btnResetSearch');await click('btnQueryManager');
- const check=loc('queryFieldSettingList').locator('input[type="checkbox"]').first();await check.waitFor();
- await state('query-display',['查詢顯示欄位',check.locator('..')],['查詢結果字體大小','queryFontRange'],['重設字體','btnQueryFontReset'],['關閉查詢管理','btnCloseQueryManagerModal']);await click('btnCloseQueryManagerModal');
+ await loc('queryFieldGasSelect').selectOption(gas);assert.equal(await loc('queryFieldGasSelect').inputValue(),gas);
+ const check=loc('queryFieldSettingList').locator('input[data-query-field="detectors"]');await check.waitFor();
+ await state('query-display',['套用氣體','queryFieldGasSelect'],['查詢顯示欄位',check.locator('..')],['查詢結果字體大小','queryFontRange'],['重設字體','btnQueryFontReset'],['關閉查詢管理','btnCloseQueryManagerModal']);await click('btnCloseQueryManagerModal');
  if(!(await loc('tableWrap').isVisible()))await click('btnToggleOverview');await click('btnEditOverview');
  const rows=loc('tableWrap').locator('tbody tr[data-edit-row]'),n=await rows.count();assert.equal(n,35);
  await state('overview-actions',['新增空白列','btnAddOverviewRow'],['取消編輯','btnCancelOverview'],['儲存總覽編輯','btnSaveOverview']);
@@ -49,7 +50,7 @@ export async function verifyPublishedLookupGuide(page,site,mobile){
  await state('field-display',['介面輸入方式（勾選）',loc('hazardModeCheckbox').locator('..')],['介面輸入方式（文字）',loc('hazardModeText').locator('..')],['查詢結果顏色顯示選項',loc('hazardColorizeToggle').locator('..')],['套用設定','btnSaveHazardSettings'],['關閉欄位顯示設定','btnCloseHazardSettingsModal']);await click('btnCloseHazardSettingsModal');
  await click('btnPhotoManager');await loc('photoModal').waitFor();
  await loc('selPhotoType').selectOption('detectors');await loc('selPhotoTarget').selectOption(detector);
- const display=loc('photoFieldSettingList').locator('select').first();
+ const display=loc('photoFieldSettingList').locator('select[data-photo-field="detectors"]');assert.equal(await display.count(),1);
  await state('photo-selection',['照片管理欄位','selPhotoType'],['照片管理項目','selPhotoTarget'],...(await display.count()?[['照片顯示欄位設定',display]]:[]),['選擇本機圖片／附件','assetInput'],['關閉照片管理','btnClosePhotoModal']);
  const single=loc('imgManageGrid').getByRole('button',{name:/刪除這張|刪除此照片/}).first();await single.waitFor();
  assert.equal(await loc('imgManageGrid').locator('img').first().getAttribute('src'),photo);

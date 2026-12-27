@@ -101,3 +101,11 @@ test('mobile query dialog separates accessible header and scrollable body',()=>{
 test('all currently available real controls use genuine paired operation states; PDF controls remain documented but absent in preset',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,["清空查詢 ↻", "查詢管理", "查詢顯示欄位", "關閉查詢管理", "查詢結果字體大小", "重設字體", "新增空白列", "取消編輯", "儲存總覽編輯", "刪除總覽列", "新增欄位名稱", "新增欄位", "套用欄位設定", "欄位上移", "欄位下移", "刪除欄位", "欄位內容下拉選擇", "刪除所選欄位內容", "關閉欄位管理", "介面輸入方式（勾選）", "介面輸入方式（文字）", "查詢結果顏色顯示選項", "套用設定", "關閉欄位顯示設定", "照片管理欄位", "照片管理項目", "照片顯示欄位設定", "選擇本機圖片／附件", "關閉照片管理", "刪除單張圖片", "圖片顯示勾選", "圖片裁切範圍", "清除目前項目全部照片", "圖片縮小", "圖片放大", "圖片縮放滑桿", "圖片縮放重設", "關閉圖片檢視"]),39);});
 
 test('guide footer follows the complete appendix',()=>{const sop=read('sop/index.html');assert.ok(sop.indexOf('功能與按鈕詳解')<sop.indexOf('下載自含單檔 HTML'));assert.ok(sop.lastIndexOf('</section>')<sop.indexOf('下載自含單檔 HTML'));});
+
+test('the grouped management screenshot has an exact action and consequence walkthrough',()=>{
+ const sop=read('sop/index.html');for(const label of ['匯出完整設定(JSON)','編輯資料總覽','欄位管理','照片與檔案管理','匯入並覆蓋','還原預設'])assert.ok(sop.includes('「'+label+'」'),label);
+ assert.match(sop,/紅框示範的「刪除氣體」會移除所選氣體紀錄，並非刪除欄位/);
+ assert.match(sop,/在步驟 3 管理區按「編輯資料總覽」/);
+ assert.match(sop,/在步驟 3 管理區按「欄位管理」/);
+ assert.match(sop,/在步驟 3 管理區按「照片與檔案管理」/);
+});

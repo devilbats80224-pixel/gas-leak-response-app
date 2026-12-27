@@ -41,7 +41,7 @@ jobs:
           fc-list :lang=zh-tw | grep 'Noto Sans TC' >/dev/null
       - name: Actual isolated desktop state captures
         env:
-          SOP_CONTEXT_STATES: ${{ contains(github.event.head_commit.message, '[mobile-context-only]') && 'photo-actions' || '' }}
+          SOP_CONTEXT_STATES: ${{ contains(github.event.head_commit.message, '[query-photo-only]') && 'query-display,photo-selection' || contains(github.event.head_commit.message, '[mobile-context-only]') && 'photo-actions' || '' }}
           SOP_CONTEXT_CAPTURE_DIR: ${{ runner.temp }}/context
           SOP_GUIDE_CAPTURE_DIR: ${{ runner.temp }}/context
           GUIDE_REVIEW_ONLY: ${{ contains(github.event.head_commit.message, '[guide-review-only]') }}
@@ -73,7 +73,7 @@ jobs:
         env:
           SOP_MOBILE: '1'
           SOP_CONTEXT_PRIMARY_ONLY: ${{ contains(github.event.head_commit.message, '[mobile-main-only]') && '1' || '0' }}
-          SOP_CONTEXT_STATES: ${{ contains(github.event.head_commit.message, '[mobile-main-only]') && 'main-management' || '' }}
+          SOP_CONTEXT_STATES: ${{ contains(github.event.head_commit.message, '[query-photo-only]') && 'query-display,photo-selection' || contains(github.event.head_commit.message, '[mobile-main-only]') && 'main-management' || '' }}
           SOP_CONTEXT_CAPTURE_DIR: ${{ runner.temp }}/context
           SOP_GUIDE_CAPTURE_DIR: ${{ runner.temp }}/context
           GUIDE_REVIEW_ONLY: ${{ contains(github.event.head_commit.message, '[guide-review-only]') }}
