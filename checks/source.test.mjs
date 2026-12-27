@@ -45,3 +45,16 @@ test('actual startup code: blank default never persists; original legacy read an
  hydrated=legacy;await ctx.bootstrapPersistentStorage();
  assert.equal(JSON.stringify(ctx.DB),JSON.stringify(legacy));assert.equal(redraw,3);assert.equal(writes,0);
 });
+
+test('illustrated SOP holds exact actual synthetic browser figures',()=>{
+ const base=new URL('../site/',import.meta.url);
+ const names=Object.entries({"01-source-empty.png": "51fb489dfaa6df01804b1e71472493247eb2b697b7df9c84298c4290635a97e9", "02-synthetic-query.png": "a64f3260616456eed8c23bd7696a60039c66199268f371cdddf53acf113f7f01", "03-synthetic-overview.png": "a1d2e59b37139fbdc973b87180c47241a7435c286ea5eedea80cfb5d72f93122"});
+ assert.equal(names.length,3);
+ for(const [name,sha] of names){
+  const bytes=readFileSync(new URL('sop/assets/'+name,base));
+  assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  assert.equal(bytes.readUInt32BE(16),1100);assert.equal(bytes.readUInt32BE(20),900);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),sha);
+  assert.ok(readFileSync(new URL('sop/index.html',base),'utf8').includes('src="assets/'+name+'"'));
+ }
+});
