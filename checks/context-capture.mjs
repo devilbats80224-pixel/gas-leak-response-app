@@ -17,17 +17,16 @@ export function contextualCapture(page,site,device){
     assert.equal(await target.count(),1);
     const rect=await target.evaluate(e=>{
      let r=e.getBoundingClientRect();const vw=innerWidth,vh=innerHeight;
-     if(r.width>Math.min(vw-16,470)){
-      if(['INPUT','SELECT','TEXTAREA'].includes(e.tagName))r={left:r.left,right:Math.min(r.right,r.left+Math.min(320,vw-12)),top:r.top,bottom:r.bottom};
-      else{const range=document.createRange();range.selectNodeContents(e);const t=range.getBoundingClientRect();if(t.width>0&&t.width<Math.min(vw-16,470)&&t.height>0)r=t;}
-     }
-     const l=Math.floor(r.left-3),t=Math.floor(r.top-3),rr=Math.ceil(r.right+3),b=Math.ceil(r.bottom+3);
+     // Full actionable DOM control, never an arbitrary text/left crop.
+     // If the complete rect is outside the actual viewport, scroll or hold.
+     if(r.left<0||r.top<0||r.right>vw||r.bottom>vh)return null;
+     const l=Math.max(0,Math.floor(r.left-3)),t=Math.max(0,Math.floor(r.top-3)),rr=Math.min(vw,Math.ceil(r.right+3)),b=Math.min(vh,Math.ceil(r.bottom+3));
      if(l<0||t<0||rr>vw||b>vh||rr-l<7||b-t<7)return null;
      const cx=(l+rr)/2,cy=(t+b)/2,hit=document.elementFromPoint(cx,cy);
      if(!hit||!(e.contains(hit)||hit.contains(e)))return null;
-     return [l,t,rr-l,b-t];
+     return {rect:[l,t,rr-l,b-t],sourceRect:[r.left,r.top,r.right-r.left,r.bottom-r.top]};
     });
-    if(rect){marks.push({control,rect});pending.splice(pending.findIndex(v=>v[0]===control),1);}
+    if(rect){marks.push({control,...rect});pending.splice(pending.findIndex(v=>v[0]===control),1);}
    }
    assert.ok(marks.some(v=>v.control===first),'actual visible source control '+first);
    const filename='context-'+device+'-'+name+'-'+String(records.length+1).padStart(2,'0')+'.png';

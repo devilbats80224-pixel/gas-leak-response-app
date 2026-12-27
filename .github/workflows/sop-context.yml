@@ -1,7 +1,7 @@
 name: Targeted synthetic SOP context capture
 on:
   push:
-    branches: ['sop/contextual-operation-states']
+    branches: ['sop/contextual-operation-states', 'sop/full-control-visual-annotation']
 permissions:
   contents: read
 jobs:
@@ -43,7 +43,7 @@ jobs:
           SOP_CONTEXT_CAPTURE_DIR: ${{ runner.temp }}/context
           SOP_GUIDE_CAPTURE_DIR: ${{ runner.temp }}/context
         run: |
-          if test -f site/sop/assets/context-desktop.json && test -f site/sop/assets/context-mobile.json; then
+          if test "$GITHUB_REF_NAME" != 'sop/full-control-visual-annotation' && test -f site/sop/assets/context-desktop.json && test -f site/sop/assets/context-mobile.json; then
             node checks/context-guide-only.mjs
           else
             node checks/context-only.mjs
@@ -72,7 +72,7 @@ jobs:
           SOP_CONTEXT_CAPTURE_DIR: ${{ runner.temp }}/context
           SOP_GUIDE_CAPTURE_DIR: ${{ runner.temp }}/context
         run: |
-          if test -f site/sop/assets/context-desktop.json && test -f site/sop/assets/context-mobile.json; then
+          if test "$GITHUB_REF_NAME" != 'sop/full-control-visual-annotation' && test -f site/sop/assets/context-desktop.json && test -f site/sop/assets/context-mobile.json; then
             node checks/context-guide-only.mjs
           else
             node checks/context-only.mjs
