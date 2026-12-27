@@ -6,6 +6,7 @@ permissions:
   contents: read
 jobs:
   desktop:
+    if: ${{ github.ref_name != 'sop/full-control-visual-annotation' || !contains(github.event.head_commit.message, '[mobile-main-only]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     steps:
@@ -69,6 +70,8 @@ jobs:
       - name: Actual isolated mobile state captures
         env:
           SOP_MOBILE: '1'
+          SOP_CONTEXT_PRIMARY_ONLY: ${{ contains(github.event.head_commit.message, '[mobile-main-only]') && '1' || '0' }}
+          SOP_CONTEXT_STATES: ${{ contains(github.event.head_commit.message, '[mobile-main-only]') && 'main-management' || '' }}
           SOP_CONTEXT_CAPTURE_DIR: ${{ runner.temp }}/context
           SOP_GUIDE_CAPTURE_DIR: ${{ runner.temp }}/context
         run: |

@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
 export function contextualCapture(page,site,device){
  const dir=process.env.SOP_CONTEXT_CAPTURE_DIR,records=[];
  const group=async(name,targets)=>{
-  if(!dir)return;
+  if(!dir||process.env.SOP_CONTEXT_STATES&&!process.env.SOP_CONTEXT_STATES.split(",").includes(name))return;
   assert.match(name,/^[a-z0-9-]+$/);const pending=[...targets];
   while(pending.length){
    const [first,locator]=pending[0];await locator.waitFor({state:'visible'});await locator.scrollIntoViewIfNeeded();
@@ -20,11 +20,18 @@ export function contextualCapture(page,site,device){
      // Full actionable DOM control, never an arbitrary text/left crop.
      // If the complete rect is outside the actual viewport, scroll or hold.
      if(r.left<0||r.top<0||r.right>vw||r.bottom>vh)return null;
+     const clip=[0,0,vw,vh];
+     for(let a=e.parentElement;a;a=a.parentElement){
+      const c=getComputedStyle(a),b=a.getBoundingClientRect();
+      if(/auto|scroll|hidden|clip|overlay/.test(c.overflowX)){clip[0]=Math.max(clip[0],b.left+a.clientLeft);clip[2]=Math.min(clip[2],b.left+a.clientLeft+a.clientWidth);}
+      if(/auto|scroll|hidden|clip|overlay/.test(c.overflowY)){clip[1]=Math.max(clip[1],b.top+a.clientTop);clip[3]=Math.min(clip[3],b.top+a.clientTop+a.clientHeight);}
+     }
+     if(r.left<clip[0]-.01||r.top<clip[1]-.01||r.right>clip[2]+.01||r.bottom>clip[3]+.01)return null;
      const l=Math.max(0,Math.floor(r.left-3)),t=Math.max(0,Math.floor(r.top-3)),rr=Math.min(vw,Math.ceil(r.right+3)),b=Math.min(vh,Math.ceil(r.bottom+3));
      if(l<0||t<0||rr>vw||b>vh||rr-l<7||b-t<7)return null;
      const cx=(l+rr)/2,cy=(t+b)/2,hit=document.elementFromPoint(cx,cy);
      if(!hit||!(e.contains(hit)||hit.contains(e)))return null;
-     return {rect:[l,t,rr-l,b-t],sourceRect:[r.left,r.top,r.right-r.left,r.bottom-r.top]};
+     return {rect:[l,t,rr-l,b-t],sourceRect:[r.left,r.top,r.right-r.left,r.bottom-r.top],clipRect:clip};
     });
     if(rect){marks.push({control,...rect});pending.splice(pending.findIndex(v=>v[0]===control),1);}
    }

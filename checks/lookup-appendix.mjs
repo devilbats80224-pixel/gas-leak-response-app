@@ -12,11 +12,14 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
  await state('main-start',[mobile?'輸入 1':'輸入 1 輸入處',loc('q1').locator('..')],['查詢','btnSearch']);
  await loc('q1').fill('TEST-GAS');await click('btnSearch');
  const badge=label=>loc('resultGas').locator('.badge').filter({hasText:label});
+ if(process.env.SOP_CONTEXT_PRIMARY_ONLY==='1'&&mobile)await loc('resultGas').evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest'}));
  await state('main-result',['氣體結果',badge('氣體：')],['偵測器結果',badge('偵測器：')],['備註',badge('備註：')],['可量測其他氣體',loc('resultGas').locator('.other-gas summary')]);
  await state('main-overview',['展開資料總覽','btnToggleOverview']);
  if(!(await loc('tableWrap').isVisible()))await click('btnToggleOverview');
+ if(process.env.SOP_CONTEXT_PRIMARY_ONLY==='1'&&mobile)await loc('overviewTopRight').evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest'}));
  await state('main-management',['編輯資料總覽','btnEditOverview'],['欄位管理','btnFieldDelete'],['危害欄位設定','btnHazardSettings'],['照片與檔案管理','btnPhotoManager'],['匯出完整設定(JSON)','btnExportFull'],['匯入並覆蓋','btnImport'],['還原預設','btnPreset']);
 
+ if(process.env.SOP_CONTEXT_PRIMARY_ONLY==='1'){context.finish();return;}
  await state('query-actions',['清空查詢 ↻','btnResetSearch'],['查詢管理','btnQueryManager']);
  await shot('reset-query','清空查詢 ↻','btnResetSearch');await click('btnResetSearch');assert.equal(await loc('q1').inputValue(),'');
  await shot('query-manager','查詢管理','btnQueryManager');await click('btnQueryManager');

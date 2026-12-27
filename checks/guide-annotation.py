@@ -6,6 +6,12 @@ def intersects(a,b,pad=0):
     return x<u+W+pad and x+w>u-pad and y<v+H+pad and y+h>v-pad
 
 def badge_positions(path,rects):
+    for size in (16,15,14):
+        try:return _badge_positions(path,rects,size)
+        except ValueError as err:last=err
+    raise last
+
+def _badge_positions(path,rects,SIZE):
     with Image.open(path) as opened:
         im=opened.convert('RGB')
     width,height=im.size
@@ -67,9 +73,21 @@ def badge_positions(path,rects):
             if leader[2] and leader[3]:
                 lx,ly,lw,lh=leader
                 if any(intersects(leader,r,1) for l,r in enumerate(rects) if l!=k) or any(intersects(leader,r,2) for r in placed+leaders if r[2] and r[3]):continue
-                ink=im.crop((lx,ly,lx+lw,ly+lh)).getextrema()
-                spread=max(hi-lo for lo,hi in ink)
-                if spread>45 and not (min(lo for lo,_ in ink)>=180 and spread<=75):continue
+                # Check a padded actual source strip as well as the red leader.
+                # This rejects crossing the anti-aliased edge of a glyph even
+                # when a 2px centerline by chance has a pale gap.
+                strip=im.crop((max(0,lx-3),max(0,ly-3),min(width,lx+lw+3),min(height,ly+lh+3)))
+                ink=strip.getextrema();spread=max(hi-lo for lo,hi in ink)
+                # A modal's flat neutral frame edge is not text. Permit
+                # only an actual light neutral perpendicular gradient with
+                # uniform cross-sections; any glyph/icon texture rejects.
+                if spread>45 and not (min(lo for lo,_ in ink)>=180 and spread<=75):
+                    if min(lo for lo,_ in ink)<90 or any(max(pixel)-min(pixel)>60 for pixel in strip.getdata()):continue
+                    groups=[strip.crop((u,0,u+1,strip.height)) for u in range(strip.width)] if lw>lh else [strip.crop((0,v,strip.width,v+1)) for v in range(strip.height)]
+                    if any(max(hi-lo for lo,hi in section.getextrema())>10 for section in groups):continue
+                    levels=[sum(lo+hi for lo,hi in section.getextrema())/6 for section in groups]
+                    rise=all(b>=a-15 for a,b in zip(levels,levels[1:]));fall=all(b<=a+15 for a,b in zip(levels,levels[1:]))
+                    if not(rise or fall):continue
             distance=abs(i-x)+abs(j-y)
             valid.append((overlap, bool(leader[2]),contrast,distance,i,j,leader))
         if not valid:
