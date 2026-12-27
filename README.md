@@ -11,3 +11,5 @@ Mobile real iPhone 13 viewport WebKit 26.0 synthetic captures: Actions run 52094
 圖文 SOP：原始桌面與手機合成實測 PNG 不變；以實際截圖像素範圍裁切並以 5px 紅框標註各自操作項目。電腦操作／手機操作直接顯示，手機 375、390、430px 寬度以實際 WebKit 驗證裁切、紅框位置、厚度、可讀尺寸和整頁無橫向溢出；完整原圖可另開。
 
 手機相容性驗收：實際 Playwright iPhone WebKit 與 Android Pixel Chromium 模擬裝置，沿用完整操作測試，另外在 320、375、390、430px 直向及 844×390 橫向實際操作，確認頁面、對話框、圖片或表格內部捲動；清楚區分裝置模擬與實體手機。
+
+手機 Safari 相容性使用 Playwright 1.58.2 WebKit、macOS Intel hosted runner 與 iPhone 13 模擬視窗，並非實體手機。原 ARM runner 排隊後取消（run 52101903032，0 steps）；保留全部原有查詢、匯入/匯出、離線、資料、responsive、CSP 圖文測試。
