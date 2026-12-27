@@ -41,8 +41,8 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
   await capture('hazard-input','介面輸入方式（勾選）',loc('hazardModeCheckbox').locator('..').locator('span').first());
   await capture('hazard-text','介面輸入方式（文字）',loc('hazardModeText').locator('..').locator('span').first());
   await capture('hazard-display','查詢結果顏色顯示選項',loc('hazardColorizeToggle').locator('..').locator('span').first());
-  await shot('hazard-apply','套用設定','btnSaveHazardSettings');await click('btnSaveHazardSettings');
-  if(!(await loc('hazardSettingsModal').isVisible()))await click('btnHazardSettings');
+  await shot('hazard-apply','套用設定','btnSaveHazardSettings');const updated=page.waitForEvent('dialog',d=>d.type()==='alert');await click('btnSaveHazardSettings');assert.equal((await updated).message(),'危害欄位設定已更新');
+  await loc('hazardSettingsModal').waitFor({state:'hidden'});await click('btnHazardSettings');await loc('hazardSettingsModal').waitFor({state:'visible'});
   await shot('hazard-close','關閉欄位顯示設定','btnCloseHazardSettingsModal');await click('btnCloseHazardSettingsModal');
  }
  await click('btnPhotoManager');await loc('photoModal').waitFor();
