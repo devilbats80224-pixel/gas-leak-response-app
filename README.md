@@ -9,3 +9,5 @@
 Mobile real iPhone 13 viewport WebKit 26.0 synthetic captures: Actions run 52094091925, head 5644ec4059ce3ad832a2e547b2b711a11e879fc6, artifact 17969942743 ZIP SHA256 89dfcceba8a9dcd9a7d1a72482771d1a9ef52cbd7c522c5ee27b1513e557d427. Desktop/mobile red boxes are CSS overlays on unmodified actual PNGs.
 
 圖文 SOP：原始桌面與手機合成實測 PNG 不變；以實際截圖像素範圍裁切並以 5px 紅框標註各自操作項目。電腦操作／手機操作直接顯示，手機 375、390、430px 寬度以實際 WebKit 驗證裁切、紅框位置、厚度、可讀尺寸和整頁無橫向溢出；完整原圖可另開。
+
+手機相容性驗收：實際 Playwright iPhone WebKit 與 Android Pixel Chromium 模擬裝置，沿用完整操作測試，另外在 320、375、390、430px 直向及 844×390 橫向實際操作，確認頁面、對話框、圖片或表格內部捲動；清楚區分裝置模擬與實體手機。
