@@ -4,19 +4,21 @@ import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 // Each photo shows one genuinely visible application state. Related marks share
 // the frame when visible together; an actual scroll creates a separate section.
-export function contextualCapture(page,site,device){
+export function contextualCapture(page,site,device,publicPreset=null){
  const dir=process.env.SOP_CONTEXT_CAPTURE_DIR,records=[];
  const group=async(name,targets)=>{
   if(!dir||process.env.SOP_CONTEXT_STATES&&!process.env.SOP_CONTEXT_STATES.split(",").includes(name))return;
   assert.match(name,/^[a-z0-9-]+$/);const pending=[...targets];
   while(pending.length){
-   const [first,locator]=pending[0];await locator.waitFor({state:'visible'});await locator.scrollIntoViewIfNeeded();
+   const [first,locator,passive]=pending[0];await locator.waitFor({state:'visible'});if(passive)await locator.locator(passive).first().scrollIntoViewIfNeeded();else{await locator.scrollIntoViewIfNeeded();if(await locator.evaluate(e=>!!e.closest('.modal-card')))await locator.evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest'}));}
    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
    const marks=[];
-   for(const [control,target] of [...pending]){
+   for(const [control,target,passiveChildren] of [...pending]){
     assert.equal(await target.count(),1);
-    const rect=await target.evaluate(e=>{
+    const rect=await target.evaluate((e,passiveChildren)=>{
      let r=e.getBoundingClientRect();const vw=innerWidth,vh=innerHeight;
+     if(passiveChildren){const boxes=[...e.querySelectorAll(passiveChildren)].map(x=>x.getBoundingClientRect());if(!boxes.length||boxes.some(b=>b.width<=0||b.height<=0))return null;
+      const left=Math.min(...boxes.map(b=>b.left)),top=Math.min(...boxes.map(b=>b.top)),right=Math.max(...boxes.map(b=>b.right)),bottom=Math.max(...boxes.map(b=>b.bottom));r={left,top,right,bottom,width:right-left,height:bottom-top};}
      // Full actionable DOM control, never an arbitrary text/left crop.
      // If the complete rect is outside the actual viewport, scroll or hold.
      if(r.left<0||r.top<0||r.right>vw||r.bottom>vh)return null;
@@ -30,12 +32,15 @@ export function contextualCapture(page,site,device){
      const l=Math.max(0,Math.floor(r.left-3)),t=Math.max(0,Math.floor(r.top-3)),rr=Math.min(vw,Math.ceil(r.right+3)),b=Math.min(vh,Math.ceil(r.bottom+3));
      if(l<0||t<0||rr>vw||b>vh||rr-l<7||b-t<7)return null;
      const cx=(l+rr)/2,cy=(t+b)/2,hit=document.elementFromPoint(cx,cy);
-     if(!hit||!(e.contains(hit)||hit.contains(e)))return null;
+     if(!passiveChildren&&(!hit||!(e.contains(hit)||hit.contains(e))))return null;
      return {rect:[l,t,rr-l,b-t],sourceRect:[r.left,r.top,r.right-r.left,r.bottom-r.top],clipRect:clip};
-    });
-    if(rect){marks.push({control,...rect});pending.splice(pending.findIndex(v=>v[0]===control),1);}
+    },passiveChildren);
+    if(rect){marks.push({control,...rect,...(passiveChildren?{passive:true}: {})});pending.splice(pending.findIndex(v=>v[0]===control),1);}
    }
-   assert.ok(marks.some(v=>v.control===first),'actual visible source control '+first);
+   if(!marks.some(v=>v.control===first)){
+    const d=await locator.evaluate(e=>{const r=e.getBoundingClientRect(),m=e.closest('.modal-card'),q=m?.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return {rect:[r.left,r.top,r.width,r.height],viewport:[innerWidth,innerHeight],modal:q?[q.left,q.top,q.width,q.height,m.scrollTop,m.clientHeight]:null,hit:h?.id||h?.tagName||null};});
+    assert.fail('actual visible source control '+first+' '+JSON.stringify(d));
+   }
    const filename='context-'+device+'-'+name+'-'+String(records.length+1).padStart(2,'0')+'.png';
    mkdirSync(dir,{recursive:true});const bytes=await page.screenshot({path:resolve(dir,filename),scale:'css',animations:'disabled'});
    const width=bytes.readUInt32BE(16),height=bytes.readUInt32BE(20);
@@ -43,6 +48,6 @@ export function contextualCapture(page,site,device){
    records.push({filename,state:name,width,height,marks,sha256:createHash('sha256').update(bytes).digest('hex')});
   }
  };
- const finish=()=>{if(!dir)return;assert.ok(records.length);writeFileSync(resolve(dir,'context-'+device+'.json'),JSON.stringify({syntheticOnly:true,appHash:createHash('sha256').update(readFileSync(resolve(site,'index.html'))).digest('hex'),records},null,2)+'\n');};
+ const finish=()=>{if(!dir)return;assert.ok(records.length);writeFileSync(resolve(dir,'context-'+device+'.json'),JSON.stringify({...(publicPreset?{publicPresetOnly:true,presetSHA:publicPreset}:{syntheticOnly:true}),appHash:createHash('sha256').update(readFileSync(resolve(site,'index.html'))).digest('hex'),records},null,2)+'\n');};
  return {group,finish};
 }
