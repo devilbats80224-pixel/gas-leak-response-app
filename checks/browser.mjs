@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { verifyGuideBrowser } from './guide-browser.mjs';
+import { verifyResponsiveApp } from './responsive-browser.mjs';
 import { createServer } from 'node:http';
 import { createHash } from 'node:crypto';
 import { readFileSync, mkdirSync } from 'node:fs';
@@ -57,12 +59,16 @@ async function confirmCompletePreset(page){
 }
 
 const capture=process.env.SOP_CAPTURE_DIR;
-const mobile=process.env.SOP_MOBILE==='1';
-const mobileOpts=mobile?{...devices['iPhone 13']}:{ };
+const android=process.env.SOP_ANDROID==='1';
+const ios=process.env.SOP_MOBILE==='1';
+assert.ok(!(android&&ios));
+const mobile=android||ios;
+const device=android?'android':ios?'ios':'desktop';
+const mobileOpts=android?{...devices['Pixel 7']}:ios?{...devices['iPhone 13']}:{ };
 async function image(page,name){if(capture){mkdirSync(capture,{recursive:true});await page.screenshot({path:resolve(capture,(mobile?'mobile-':'')+name),scale:mobile?'css':'device'});}}
 try{
- browser=await (mobile?webkit:chromium).launch({headless:true});
- console.log('Browser device',mobile?'iPhone 13 emulated WebKit':'desktop Chromium',browser.version());
+ browser=await (ios?webkit:chromium).launch({headless:true});
+ console.log('Browser device',android?'Android Pixel 7 emulated Chromium':ios?'iPhone 13 emulated WebKit':'desktop Chromium',browser.version());
  const context=await browser.newContext({...mobileOpts,...(mobile?{}:{viewport:{width:1100,height:900}}),acceptDownloads:true});
  await context.route('**/*',async route=>{
  const url=route.request().url();
@@ -118,6 +124,7 @@ try{
  const downloaded=page.waitForEvent('download');await page.locator('#btnExportFull').click();const d=await downloaded;
  assert.match(d.suggestedFilename(),/\.json$/);
  // An explicit confirmed restore is the only default-preset write path.
+ if(mobile)await verifyResponsiveApp(page,'leak',device);
  const restored=page.waitForEvent('dialog',d=>d.type()==='alert');
  await page.locator('#btnPreset').click();assert.match((await restored).message(),/^已還原預設$/);
  await page.reload();
@@ -127,14 +134,14 @@ try{
  assert.deepEqual(egress,[],'unexpected external request');
  assert.deepEqual(browserErrors,[],'uncaught UI script error');
  await context.close();
- const offline=await browser.newContext({...mobileOpts,...(mobile?{}:{viewport:{width:900,height:780}}),offline:!mobile});
+ const offline=await browser.newContext({...mobileOpts,...(mobile?{}:{viewport:{width:900,height:780}}),offline:!ios});
  // WebKit 26 headless cannot navigate a local file while Playwright offline emulation is enabled.
  // Keep ALL network schemes denied from the start; then emulate offline after actual local-file load.
  const offlineEgress=[];
- if(mobile)await offline.route('**/*',async route=>{const u=route.request().url();if(u.startsWith('file:')||u.startsWith('blob:')||u.startsWith('data:'))await route.continue();else{offlineEgress.push('blocked');await route.abort();}});
+ if(ios)await offline.route('**/*',async route=>{const u=route.request().url();if(u.startsWith('file:')||u.startsWith('blob:')||u.startsWith('data:'))await route.continue();else{offlineEgress.push('blocked');await route.abort();}});
  const offlinePage=await offline.newPage();
  await offlinePage.goto(pathToFileURL(resolve(site,'index.html')).href);
- if(mobile)await offline.setOffline(true);
+ if(ios)await offline.setOffline(true);
  await offlinePage.locator('#btnSearch').waitFor({state:'visible'});
  const offlineName=Object.keys(preset.gases)[0];
  await offlinePage.locator('#q1').fill(offlineName);await offlinePage.locator('#btnSearch').click();
@@ -142,5 +149,6 @@ try{
 
  assert.deepEqual(offlineEgress,[],'local single-file made an external request');
  await offline.close();
+ await verifyGuideBrowser(browser,site,mobile,mobileOpts,16);
  console.log('Actual 35 public query rows / 26 notes / 6 displayed photos / 9 export mappings, retained storage, explicit restore, synthetic import and offline browser PASS');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
