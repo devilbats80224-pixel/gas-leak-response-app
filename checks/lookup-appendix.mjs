@@ -10,7 +10,7 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
  await shot('reset-query','清空查詢 ↻','btnResetSearch');await click('btnResetSearch');assert.equal(await loc('q1').inputValue(),'');
  await shot('query-manager','查詢管理','btnQueryManager');await click('btnQueryManager');
  const check=loc('queryFieldSettingList').locator('input[type="checkbox"]').first();await check.waitFor();
- await capture('query-fields','查詢顯示欄位',check.locator('..'));const before=await check.isChecked();await check.setChecked(!before);await check.setChecked(before);
+ await capture('query-fields','查詢顯示欄位',check.locator('..').locator('span').first());const before=await check.isChecked();await check.setChecked(!before);await check.setChecked(before);
  await shot('query-font','查詢結果字體大小','queryFontRange');
  await loc('queryFontRange').focus();await loc('queryFontRange').press('ArrowRight');
  await shot('query-font-reset','重設字體','btnQueryFontReset');await click('btnQueryFontReset');assert.equal(await loc('queryFontPct').innerText(),'100%');
@@ -33,12 +33,13 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
  if(!(await loc('fieldDeleteModal').isVisible()))await click('btnFieldDelete');
  const valueChoice=loc('deleteFieldRows').locator('select').first();await valueChoice.waitFor();
  await capture('field-value','欄位內容下拉選擇',valueChoice);
+ await capture('field-delete-value','刪除所選欄位內容',loc('deleteFieldRows').locator('.btn-delete-value').first());
  await shot('field-close','關閉欄位管理','btnCloseFieldDeleteModal');await click('btnCloseFieldDeleteModal');
  if(kind==='leak'){
   await click('btnHazardSettings');
-  await capture('hazard-input','介面輸入方式（勾選）',loc('hazardModeCheckbox').locator('..'));
-  await capture('hazard-text','介面輸入方式（文字）',loc('hazardModeText').locator('..'));
-  await capture('hazard-display','查詢結果顏色顯示選項',loc('hazardColorizeToggle').locator('..'));
+  await capture('hazard-input','介面輸入方式（勾選）',loc('hazardModeCheckbox').locator('..').locator('span').first());
+  await capture('hazard-text','介面輸入方式（文字）',loc('hazardModeText').locator('..').locator('span').first());
+  await capture('hazard-display','查詢結果顏色顯示選項',loc('hazardColorizeToggle').locator('..').locator('span').first());
   await shot('hazard-apply','套用設定','btnSaveHazardSettings');await click('btnSaveHazardSettings');
   if(!(await loc('hazardSettingsModal').isVisible()))await click('btnHazardSettings');
   await shot('hazard-close','關閉欄位顯示設定','btnCloseHazardSettingsModal');await click('btnCloseHazardSettingsModal');
@@ -47,10 +48,11 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
  await shot('photo-field','照片管理欄位','selPhotoType');await shot('photo-target','照片管理項目','selPhotoTarget');
  const display=loc('photoFieldSettingList').locator('select').first();
  if(await display.count())await capture('photo-display','照片顯示欄位設定',display);
- await shot('photo-file',kind==='leak'?'選擇本機圖片／附件':'選擇本機圖片檔','imgInput');
+ const fileInput=kind==='leak'?'assetInput':'imgInput';
+ await shot('photo-file',kind==='leak'?'選擇本機圖片／附件':'選擇本機圖片檔',fileInput);
  const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aL3sAAAAASUVORK5CYII=','base64');
- await loc('imgInput').setInputFiles({name:'TEST-PIXEL.png',mimeType:'image/png',buffer:png});
- const single=loc('imgManageGrid').getByRole('button',{name:/刪除這張|刪除這個/}).first();await single.waitFor();
+ await loc(fileInput).setInputFiles({name:'TEST-PIXEL.png',mimeType:'image/png',buffer:png});
+ const single=loc('imgManageGrid').getByRole('button',{name:/刪除這張|刪除此照片/}).first();await single.waitFor();
  await capture('photo-delete','刪除單張合成圖片',single);
  await shot('photo-clear','清除目前項目全部照片','btnClearImgs');
  await shot('photo-close','關閉照片管理','btnClosePhotoModal');await click('btnClosePhotoModal');
@@ -63,7 +65,7 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
  await shot('viewer-reset','圖片縮放重設','btnViewerZoomReset');await click('btnViewerZoomReset');assert.equal(await loc('viewerZoomPct').innerText(),'100%');
  await shot('viewer-close','關閉圖片檢視','btnCloseImageViewer');await click('btnCloseImageViewer');
  await click('btnPhotoManager');
- await loc('imgManageGrid').getByRole('button',{name:/刪除這張|刪除這個/}).first().click();
+ await loc('imgManageGrid').getByRole('button',{name:/刪除這張|刪除此照片/}).first().click();
  await click('btnClosePhotoModal');
  await loc('q1').fill('TEST-GAS');await click('btnSearch');assert.ok((await loc('resultGas').innerText()).includes('TEST-DETECTOR'));
  finish();
