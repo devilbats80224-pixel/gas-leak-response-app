@@ -127,14 +127,20 @@ try{
  assert.deepEqual(egress,[],'unexpected external request');
  assert.deepEqual(browserErrors,[],'uncaught UI script error');
  await context.close();
- const offline=await browser.newContext({...mobileOpts,...(mobile?{}:{viewport:{width:900,height:780}}),offline:true});
+ const offline=await browser.newContext({...mobileOpts,...(mobile?{}:{viewport:{width:900,height:780}}),offline:!mobile});
+ // WebKit 26 headless cannot navigate a local file while Playwright offline emulation is enabled.
+ // Keep ALL network schemes denied from the start; then emulate offline after actual local-file load.
+ const offlineEgress=[];
+ if(mobile)await offline.route('**/*',async route=>{const u=route.request().url();if(u.startsWith('file:')||u.startsWith('blob:')||u.startsWith('data:'))await route.continue();else{offlineEgress.push('blocked');await route.abort();}});
  const offlinePage=await offline.newPage();
  await offlinePage.goto(pathToFileURL(resolve(site,'index.html')).href);
+ if(mobile)await offline.setOffline(true);
  await offlinePage.locator('#btnSearch').waitFor({state:'visible'});
  const offlineName=Object.keys(preset.gases)[0];
  await offlinePage.locator('#q1').fill(offlineName);await offlinePage.locator('#btnSearch').click();
  assert.ok(normalized(await offlinePage.locator('#resultGas').innerText()).includes('氣體：'+normalized(offlineName)),'single file retains preset offline');
 
+ assert.deepEqual(offlineEgress,[],'local single-file made an external request');
  await offline.close();
  console.log('Actual 35 public query rows / 26 notes / 6 displayed photos / 9 export mappings, retained storage, explicit restore, synthetic import and offline browser PASS');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
