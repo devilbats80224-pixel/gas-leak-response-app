@@ -56,7 +56,7 @@ test('actual startup code: blank default never persists; original legacy read an
 
 test('illustrated SOP holds exact actual synthetic browser figures',()=>{
  const base=new URL('../site/',import.meta.url);
- const names=Object.entries({"01-source-empty.png": "51fb489dfaa6df01804b1e71472493247eb2b697b7df9c84298c4290635a97e9", "02-synthetic-query.png": "a64f3260616456eed8c23bd7696a60039c66199268f371cdddf53acf113f7f01", "03-synthetic-overview.png": "a1d2e59b37139fbdc973b87180c47241a7435c286ea5eedea80cfb5d72f93122"});
+ const names=Object.entries({"01-source-empty.png": "a1875d499aeb606c362b1f42fd9c75acf75a3e55f6d18594fdee02965e41c934", "02-synthetic-query.png": "0d3f2e7eb68448bd2f03c96a1bb4e1ea5020fe34d885d68fe7908053e79d945c", "03-synthetic-overview.png": "ace5736ce2df03661154db7303de749cb894bcbcb456de765b07bd16778731b0"});
  assert.equal(names.length,3);
  for(const [name,sha] of names){
   const bytes=readFileSync(new URL('sop/assets/'+name,base));
