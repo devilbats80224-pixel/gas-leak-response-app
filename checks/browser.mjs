@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { verifyGuideBrowser } from './guide-browser.mjs';
 import { createServer } from 'node:http';
 import { createHash } from 'node:crypto';
 import { readFileSync, mkdirSync } from 'node:fs';
@@ -142,5 +143,6 @@ try{
 
  assert.deepEqual(offlineEgress,[],'local single-file made an external request');
  await offline.close();
+ await verifyGuideBrowser(browser,site,mobile,mobileOpts,16);
  console.log('Actual 35 public query rows / 26 notes / 6 displayed photos / 9 export mappings, retained storage, explicit restore, synthetic import and offline browser PASS');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}

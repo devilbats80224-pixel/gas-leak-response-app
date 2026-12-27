@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { verifyGuideSource } from './guide-source.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
 import { createHash } from 'node:crypto';
@@ -75,9 +76,17 @@ test('actual iPhone WebKit figures and red annotated desktop/mobile steps',()=>{
   assert.equal(bytes.readUInt32BE(16),390);assert.equal(bytes.readUInt32BE(20),664);
   assert.equal(createHash('sha256').update(bytes).digest('hex'),sha);
  }
- const figures=[...sop.matchAll(/<figure class="shot-panel">([\s\S]*?)<\/figure>/g)];
- assert.equal(figures.length,7);
+ const figures=[...sop.matchAll(/<figure class="shot-panel"[^>]*>([\s\S]*?)<\/figure>/g)];
+ assert.equal(figures.length,16);
  for(const [,f] of figures)assert.match(f,/class="red-box"/);
- assert.equal((sop.match(/手機版 · iPhone WebKit/g)||[]).length,3);
- assert.equal((sop.match(/桌面版 · Chromium/g)||[]).length,3);
+ assert.equal((sop.match(/手機操作/g)||[]).length,3);
+ assert.equal((sop.match(/電腦操作/g)||[]).length,3);
+});
+
+test('original image crop and exact named control rectangles; reject old broad/no-name outline',()=>{
+ const root=new URL('../site/',import.meta.url),sop=readFileSync(new URL('sop/index.html',root),'utf8');
+ assert.ok(verifyGuideSource(sop,root,3,16).boxes>=16);
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,3,16));
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,3,16));
+ assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,3,16));
 });
