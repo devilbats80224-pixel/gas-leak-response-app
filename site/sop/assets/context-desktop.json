@@ -1,0 +1,546 @@
+{
+  "syntheticOnly": true,
+  "appHash": "537d0f0312cdce048b2111a7cc3968e5be28082d96a98f444cf16422537815cc",
+  "records": [
+    {
+      "filename": "context-desktop-query-actions-01.png",
+      "state": "query-actions",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "清空查詢 ↻",
+          "rect": [
+            94,
+            171,
+            48,
+            44
+          ]
+        },
+        {
+          "control": "查詢管理",
+          "rect": [
+            146,
+            171,
+            88,
+            44
+          ]
+        }
+      ],
+      "sha256": "1ac533bd42680b3a8241e7666f3cb92bcba08d9fd881468cb8987757183fc734"
+    },
+    {
+      "filename": "context-desktop-query-display-02.png",
+      "state": "query-display",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "查詢顯示欄位",
+          "rect": [
+            210,
+            230,
+            29,
+            21
+          ]
+        },
+        {
+          "control": "關閉查詢管理",
+          "rect": [
+            854,
+            59,
+            62,
+            43
+          ]
+        }
+      ],
+      "sha256": "260afdd86bfbbb6fdcb7008a3562331c14fc9429c2242bd2027bef703ba98a90"
+    },
+    {
+      "filename": "context-desktop-query-display-03.png",
+      "state": "query-display",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "查詢結果字體大小",
+          "rect": [
+            199,
+            785,
+            226,
+            23
+          ]
+        },
+        {
+          "control": "重設字體",
+          "rect": [
+            497,
+            775,
+            62,
+            43
+          ]
+        }
+      ],
+      "sha256": "b397407e2a70736a42ca9f8d5268c27c06b33b6970eb192b550685e185b48adb"
+    },
+    {
+      "filename": "context-desktop-overview-actions-04.png",
+      "state": "overview-actions",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "新增空白列",
+          "rect": [
+            43,
+            820,
+            101,
+            43
+          ]
+        },
+        {
+          "control": "取消編輯",
+          "rect": [
+            490,
+            102,
+            89,
+            43
+          ]
+        },
+        {
+          "control": "儲存總覽編輯",
+          "rect": [
+            374,
+            103,
+            113,
+            41
+          ]
+        }
+      ],
+      "sha256": "6e480591846d6fe6109b1a30d6dfdd060a805e4ccc820f4ed6bc52ef68ccb7d3"
+    },
+    {
+      "filename": "context-desktop-overview-row-05.png",
+      "state": "overview-row",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "刪除總覽列",
+          "rect": [
+            963,
+            281,
+            54,
+            39
+          ]
+        }
+      ],
+      "sha256": "025424aafa2d06aa7cca94a1459903607fd438484b58c72efabdae42c26be5e7"
+    },
+    {
+      "filename": "context-desktop-field-create-06.png",
+      "state": "field-create",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "新增欄位名稱",
+          "rect": [
+            117,
+            718,
+            326,
+            48
+          ]
+        },
+        {
+          "control": "新增欄位",
+          "rect": [
+            117,
+            770,
+            88,
+            43
+          ]
+        },
+        {
+          "control": "套用欄位設定",
+          "rect": [
+            209,
+            771,
+            112,
+            41
+          ]
+        }
+      ],
+      "sha256": "98193c8586a95141ec9545dfe0e2a0ba663252eb16f4c7154c6bb5d1628e22dc"
+    },
+    {
+      "filename": "context-desktop-field-order-07.png",
+      "state": "field-order",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "欄位上移",
+          "rect": [
+            817,
+            719,
+            54,
+            40
+          ]
+        },
+        {
+          "control": "欄位下移",
+          "rect": [
+            873,
+            719,
+            54,
+            40
+          ]
+        },
+        {
+          "control": "刪除欄位",
+          "rect": [
+            929,
+            719,
+            54,
+            40
+          ]
+        }
+      ],
+      "sha256": "03be995a2bb543587cbd7cfb009cec489d23ce75237d394cd1bf93c8f3941180"
+    },
+    {
+      "filename": "context-desktop-field-values-08.png",
+      "state": "field-values",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "欄位內容下拉選擇",
+          "rect": [
+            104,
+            425,
+            326,
+            49
+          ]
+        },
+        {
+          "control": "刪除所選欄位內容",
+          "rect": [
+            908,
+            426,
+            88,
+            48
+          ]
+        }
+      ],
+      "sha256": "837d32c26b56fdf8ae4236edb5a5590ec35c19e36c8b411e4b14a89205a26db9"
+    },
+    {
+      "filename": "context-desktop-field-values-09.png",
+      "state": "field-values",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "關閉欄位管理",
+          "rect": [
+            934,
+            59,
+            62,
+            43
+          ]
+        }
+      ],
+      "sha256": "432ea06115587f5fc41d44c967de60fc5af56d6c323e8e8a23513ddd9384389a"
+    },
+    {
+      "filename": "context-desktop-field-display-10.png",
+      "state": "field-display",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "介面輸入方式（勾選）",
+          "rect": [
+            280,
+            370,
+            111,
+            22
+          ]
+        },
+        {
+          "control": "介面輸入方式（文字）",
+          "rect": [
+            280,
+            427,
+            137,
+            22
+          ]
+        },
+        {
+          "control": "查詢結果顏色顯示選項",
+          "rect": [
+            280,
+            533,
+            150,
+            22
+          ]
+        },
+        {
+          "control": "套用設定",
+          "rect": [
+            254,
+            589,
+            86,
+            42
+          ]
+        },
+        {
+          "control": "關閉欄位顯示設定",
+          "rect": [
+            784,
+            269,
+            62,
+            44
+          ]
+        }
+      ],
+      "sha256": "4042cd88fc5f3edf8e7cc4f008fa1cfaa918f4361bff1f3bf0b64da8fa297d7a"
+    },
+    {
+      "filename": "context-desktop-photo-selection-11.png",
+      "state": "photo-selection",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "照片管理欄位",
+          "rect": [
+            36,
+            137,
+            326,
+            49
+          ]
+        },
+        {
+          "control": "照片管理項目",
+          "rect": [
+            555,
+            137,
+            326,
+            49
+          ]
+        },
+        {
+          "control": "照片顯示欄位設定",
+          "rect": [
+            905,
+            482,
+            146,
+            49
+          ]
+        },
+        {
+          "control": "選擇本機圖片／附件",
+          "rect": [
+            36,
+            227,
+            259,
+            27
+          ]
+        },
+        {
+          "control": "關閉照片管理",
+          "rect": [
+            1002,
+            59,
+            62,
+            43
+          ]
+        }
+      ],
+      "sha256": "5656f0f06dfb8848e85033d204876be3b53ec37c2c25bddacc92817db8a21f2f"
+    },
+    {
+      "filename": "context-desktop-photo-actions-12.png",
+      "state": "photo-actions",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "刪除單張合成圖片",
+          "rect": [
+            58,
+            696,
+            198,
+            39
+          ]
+        },
+        {
+          "control": "圖片顯示勾選",
+          "rect": [
+            213,
+            462,
+            20,
+            20
+          ]
+        },
+        {
+          "control": "圖片裁切錨點",
+          "rect": [
+            54,
+            496,
+            18,
+            18
+          ]
+        },
+        {
+          "control": "清除目前項目全部照片",
+          "rect": [
+            36,
+            256,
+            206,
+            43
+          ]
+        }
+      ],
+      "sha256": "9e0c3427392dfccf931f29e35cf5cfe9272a6f8e6318c7eceba1aac650486a74"
+    },
+    {
+      "filename": "context-desktop-image-viewer-13.png",
+      "state": "image-viewer",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "圖片縮小",
+          "rect": [
+            272,
+            814,
+            45,
+            39
+          ]
+        },
+        {
+          "control": "圖片放大",
+          "rect": [
+            655,
+            814,
+            45,
+            39
+          ]
+        },
+        {
+          "control": "圖片縮放滑桿",
+          "rect": [
+            323,
+            822,
+            326,
+            23
+          ]
+        },
+        {
+          "control": "圖片縮放重設",
+          "rect": [
+            770,
+            814,
+            58,
+            39
+          ]
+        },
+        {
+          "control": "關閉圖片檢視",
+          "rect": [
+            1036,
+            17,
+            47,
+            39
+          ]
+        }
+      ],
+      "sha256": "64096b205ab9c1cb0fcf4415f6106cbc3d3edfbeef7fffa55130c7128888db9d"
+    },
+    {
+      "filename": "context-desktop-pdf-filter-14.png",
+      "state": "pdf-filter",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "PDF 頁面勾選",
+          "rect": [
+            629,
+            451,
+            156,
+            41
+          ]
+        }
+      ],
+      "sha256": "47b936f3ef52647262b866ef8f58804f9f697bcafd7bcdd65dc6f32238baf2a0"
+    },
+    {
+      "filename": "context-desktop-pdf-toggle-15.png",
+      "state": "pdf-toggle",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "PDF 單頁顯示勾選",
+          "rect": [
+            645,
+            502,
+            20,
+            19
+          ]
+        }
+      ],
+      "sha256": "800db972dd2b13c7fa4362f7ce19e05d1c87468b432f0ab075b5941d1ffbc936"
+    },
+    {
+      "filename": "context-desktop-pdf-actions-16.png",
+      "state": "pdf-actions",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "PDF 頁面裁切錨點",
+          "rect": [
+            65,
+            500,
+            18,
+            18
+          ]
+        },
+        {
+          "control": "刪除整份 PDF",
+          "rect": [
+            788,
+            452,
+            126,
+            39
+          ]
+        }
+      ],
+      "sha256": "1bd0d63b6e81e496c585cba7ce16bfdab55e3b2fb5e2e82c8dd1d9da695d4fde"
+    },
+    {
+      "filename": "context-desktop-pdf-actions-17.png",
+      "state": "pdf-actions",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "刪除 PDF 單頁",
+          "rect": [
+            458,
+            440,
+            58,
+            21
+          ]
+        }
+      ],
+      "sha256": "457e8b93495826ecab52b23b0ca789417f7fae992b5aaeffc0b85ca237446525"
+    }
+  ]
+}

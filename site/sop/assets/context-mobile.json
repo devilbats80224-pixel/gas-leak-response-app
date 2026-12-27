@@ -1,0 +1,546 @@
+{
+  "syntheticOnly": true,
+  "appHash": "537d0f0312cdce048b2111a7cc3968e5be28082d96a98f444cf16422537815cc",
+  "records": [
+    {
+      "filename": "context-mobile-query-actions-01.png",
+      "state": "query-actions",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "清空查詢 ↻",
+          "rect": [
+            308,
+            205,
+            62,
+            50
+          ]
+        },
+        {
+          "control": "查詢管理",
+          "rect": [
+            20,
+            257,
+            350,
+            50
+          ]
+        }
+      ],
+      "sha256": "8fa5a5497543f6222861c8e824e42e5be8180f6f4fd106deca83b8f32927725c"
+    },
+    {
+      "filename": "context-mobile-query-display-02.png",
+      "state": "query-display",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "查詢顯示欄位",
+          "rect": [
+            33,
+            227,
+            324,
+            23
+          ]
+        },
+        {
+          "control": "關閉查詢管理",
+          "rect": [
+            318,
+            9,
+            63,
+            50
+          ]
+        }
+      ],
+      "sha256": "2b5f5f4b26fdc2524a26da53228cecbb97f118b9725fc3f7d8aa0e71b03c5ef4"
+    },
+    {
+      "filename": "context-mobile-query-display-03.png",
+      "state": "query-display",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "查詢結果字體大小",
+          "rect": [
+            22,
+            555,
+            346,
+            23
+          ]
+        },
+        {
+          "control": "重設字體",
+          "rect": [
+            86,
+            584,
+            63,
+            50
+          ]
+        }
+      ],
+      "sha256": "fd1d2be6d18d40c074cbf9f1709dfd9a626febc62c6e44ba3bc1619e070dd3a4"
+    },
+    {
+      "filename": "context-mobile-overview-actions-04.png",
+      "state": "overview-actions",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "新增空白列",
+          "rect": [
+            29,
+            547,
+            109,
+            51
+          ]
+        }
+      ],
+      "sha256": "3997c50e19a36f181bed1952fbc29f488026f51a5c9cfa539488b57aa21aa4e9"
+    },
+    {
+      "filename": "context-mobile-overview-actions-05.png",
+      "state": "overview-actions",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "取消編輯",
+          "rect": [
+            20,
+            307,
+            350,
+            50
+          ]
+        },
+        {
+          "control": "儲存總覽編輯",
+          "rect": [
+            20,
+            255,
+            350,
+            50
+          ]
+        }
+      ],
+      "sha256": "9e0f31cfafe89ab508d67fea26cd693e8021dd027d2aa0b9b5a5c04122274b14"
+    },
+    {
+      "filename": "context-mobile-overview-row-06.png",
+      "state": "overview-row",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "刪除總覽列",
+          "rect": [
+            267,
+            265,
+            50,
+            34
+          ]
+        }
+      ],
+      "sha256": "f82d8a4e44f2216646443c786e9598e833fdf18e3dda4edbef29b4c008c8bfb7"
+    },
+    {
+      "filename": "context-mobile-field-create-07.png",
+      "state": "field-create",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "新增欄位名稱",
+          "rect": [
+            20,
+            306,
+            350,
+            52
+          ]
+        },
+        {
+          "control": "新增欄位",
+          "rect": [
+            20,
+            362,
+            94,
+            50
+          ]
+        },
+        {
+          "control": "套用欄位設定",
+          "rect": [
+            117,
+            362,
+            123,
+            50
+          ]
+        }
+      ],
+      "sha256": "fff1f57a8cfafd15abc13b0e8abf4b4d371d2432cd2ac26bfd0c9255ffc0301c"
+    },
+    {
+      "filename": "context-mobile-field-order-08.png",
+      "state": "field-order",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "欄位上移",
+          "rect": [
+            20,
+            352,
+            350,
+            50
+          ]
+        },
+        {
+          "control": "欄位下移",
+          "rect": [
+            20,
+            404,
+            350,
+            50
+          ]
+        },
+        {
+          "control": "刪除欄位",
+          "rect": [
+            20,
+            456,
+            350,
+            50
+          ]
+        }
+      ],
+      "sha256": "017997b8a89a767c9b29210b7cdf09aea28b40ff92d93e13364129d496c01324"
+    },
+    {
+      "filename": "context-mobile-field-values-09.png",
+      "state": "field-values",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "欄位內容下拉選擇",
+          "rect": [
+            9,
+            316,
+            372,
+            31
+          ]
+        },
+        {
+          "control": "刪除所選欄位內容",
+          "rect": [
+            9,
+            349,
+            372,
+            50
+          ]
+        },
+        {
+          "control": "關閉欄位管理",
+          "rect": [
+            318,
+            9,
+            63,
+            50
+          ]
+        }
+      ],
+      "sha256": "8f57ea96c02a4c65346d544b79c3262225078a414c6cdbb1363791dc9fad6c2d"
+    },
+    {
+      "filename": "context-mobile-field-display-10.png",
+      "state": "field-display",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "介面輸入方式（勾選）",
+          "rect": [
+            33,
+            131,
+            324,
+            23
+          ]
+        },
+        {
+          "control": "介面輸入方式（文字）",
+          "rect": [
+            33,
+            212,
+            324,
+            23
+          ]
+        },
+        {
+          "control": "查詢結果顏色顯示選項",
+          "rect": [
+            33,
+            339,
+            324,
+            23
+          ]
+        },
+        {
+          "control": "套用設定",
+          "rect": [
+            9,
+            420,
+            92,
+            50
+          ]
+        },
+        {
+          "control": "關閉欄位顯示設定",
+          "rect": [
+            318,
+            9,
+            63,
+            50
+          ]
+        }
+      ],
+      "sha256": "6c7b2267a2d3b933a5ac035e78ddaed0e9709b38efaf2fb8b7f8f873eddc61ce"
+    },
+    {
+      "filename": "context-mobile-photo-selection-11.png",
+      "state": "photo-selection",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "照片管理欄位",
+          "rect": [
+            9,
+            100,
+            372,
+            31
+          ]
+        },
+        {
+          "control": "照片管理項目",
+          "rect": [
+            9,
+            170,
+            372,
+            31
+          ]
+        },
+        {
+          "control": "照片顯示欄位設定",
+          "rect": [
+            20,
+            581,
+            350,
+            31
+          ]
+        },
+        {
+          "control": "選擇本機圖片／附件",
+          "rect": [
+            9,
+            242,
+            244,
+            24
+          ]
+        },
+        {
+          "control": "關閉照片管理",
+          "rect": [
+            318,
+            9,
+            63,
+            50
+          ]
+        }
+      ],
+      "sha256": "9c9341378d0556bb1f3c512f85ebad17f06964ac3aa1c9c9a0b1193ba124f335"
+    },
+    {
+      "filename": "context-mobile-photo-actions-12.png",
+      "state": "photo-actions",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "刪除單張合成圖片",
+          "rect": [
+            29,
+            315,
+            332,
+            33
+          ]
+        },
+        {
+          "control": "圖片顯示勾選",
+          "rect": [
+            309,
+            139,
+            19,
+            18
+          ]
+        },
+        {
+          "control": "圖片裁切錨點",
+          "rect": [
+            25,
+            164,
+            18,
+            18
+          ]
+        }
+      ],
+      "sha256": "b831702bec56b77d23d15f5fcfaa467eea8495670707246992db2b52752ddbee"
+    },
+    {
+      "filename": "context-mobile-photo-actions-13.png",
+      "state": "photo-actions",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "清除目前項目全部照片",
+          "rect": [
+            9,
+            268,
+            232,
+            50
+          ]
+        }
+      ],
+      "sha256": "f7a418267cd9663ba899d450520b49098d5a3210c4545245c948038c90a5a6da"
+    },
+    {
+      "filename": "context-mobile-image-viewer-14.png",
+      "state": "image-viewer",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "圖片縮小",
+          "rect": [
+            27,
+            564,
+            43,
+            33
+          ]
+        },
+        {
+          "control": "圖片放大",
+          "rect": [
+            114,
+            599,
+            43,
+            33
+          ]
+        },
+        {
+          "control": "圖片縮放滑桿",
+          "rect": [
+            73,
+            569,
+            288,
+            23
+          ]
+        },
+        {
+          "control": "圖片縮放重設",
+          "rect": [
+            222,
+            599,
+            54,
+            33
+          ]
+        },
+        {
+          "control": "關閉圖片檢視",
+          "rect": [
+            340,
+            7,
+            43,
+            38
+          ]
+        }
+      ],
+      "sha256": "e059d0a095a0e4fdbf0a924b6f0af2d793d25a0e7b7abe44d31f431f68455bdf"
+    },
+    {
+      "filename": "context-mobile-pdf-filter-15.png",
+      "state": "pdf-filter",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "PDF 頁面勾選",
+          "rect": [
+            32,
+            161,
+            149,
+            38
+          ]
+        }
+      ],
+      "sha256": "ce118a0ad970f86b1fb47e34d6ab45e59434b1abd1402f59df84b92828008bdf"
+    },
+    {
+      "filename": "context-mobile-pdf-toggle-16.png",
+      "state": "pdf-toggle",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "PDF 單頁顯示勾選",
+          "rect": [
+            46,
+            209,
+            18,
+            18
+          ]
+        }
+      ],
+      "sha256": "623237916587a0f5ff4d3f280089234ce1e57df1becddca87501a4ef3626a5b7"
+    },
+    {
+      "filename": "context-mobile-pdf-actions-17.png",
+      "state": "pdf-actions",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "PDF 頁面裁切錨點",
+          "rect": [
+            36,
+            207,
+            18,
+            18
+          ]
+        },
+        {
+          "control": "刪除 PDF 單頁",
+          "rect": [
+            235,
+            505,
+            49,
+            19
+          ]
+        },
+        {
+          "control": "刪除整份 PDF",
+          "rect": [
+            183,
+            163,
+            127,
+            34
+          ]
+        }
+      ],
+      "sha256": "b5a2a309583ad4891616d8a0ac2a051d3c8570eafba31f2966cc54d9b45f6833"
+    }
+  ]
+}
