@@ -17,12 +17,12 @@ export function verifyContextSource(html,site,expected){
    const found=figures.filter(f=>f[1].includes('src="assets/'+e.filename+'"'));assert.equal(found.length,1);
    assert.ok(found[0][1].includes('data-crop="0,0,'+e.width+','+e.height+'"'));
    assert.ok(e.marks.length>0);
-   for(const [i,m] of e.marks.entries()){controls.push(m.control);assert.ok(found[0][1].includes('data-control="'+m.control+'" data-rect="'+m.rect.join(',')+'" data-number="'+(i+1)+'"'));}
+   for(const [i,m] of e.marks.entries()){assert.ok(Array.isArray(m.sourceRect)&&m.sourceRect.length===4,'genuine full control bounding receipt');const [x,y,w,h]=m.rect,[sx,sy,sw,sh]=m.sourceRect;assert.ok(x<=sx&&y<=sy&&x+w>=sx+sw-.001&&y+h>=sy+sh-.001,'complete source control covered');if(!e.state.startsWith("main-"))controls.push(m.control);assert.ok(found[0][1].includes('data-control="'+m.control+'" data-rect="'+m.rect.join(',')+'" data-number="'+(i+1)+'"'));}
    count++;
   }
   assert.deepEqual(controls.sort(),[...expected].sort(),'all original controls preserved for '+device);
   assert.ok(manifest.records.some(e=>e.marks.length>=3),'related controls share actual context image');
-  assert.ok(manifest.records.length<expected.length,'do not fragment each isolated control into separate screenshot');
+  assert.ok(manifest.records.filter(e=>!e.state.startsWith('main-')).length<expected.length,'do not fragment each isolated control into separate screenshot');
  }
  return count;
 }

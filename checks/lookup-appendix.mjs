@@ -9,13 +9,23 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
  const shot=(name,label,id)=>capture(name,label,loc(id));
  const click=id=>loc(id).click();
  const state=(name,...targets)=>context.group(name,targets.map(([label,v])=>[label,typeof v==='string'?loc(v):v]));
+ await state('main-start',[mobile?'輸入 1':'輸入 1 輸入處',loc('q1').locator('..')],['查詢','btnSearch']);
  await loc('q1').fill('TEST-GAS');await click('btnSearch');
+ const badge=label=>loc('resultGas').locator('.badge').filter({hasText:label});
+ if(process.env.SOP_CONTEXT_PRIMARY_ONLY==='1'&&mobile)await loc('resultGas').evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest'}));
+ await state('main-result',['氣體結果',badge('氣體：')],['偵測器結果',badge('偵測器：')],['備註',badge('備註：')],['可量測其他氣體',loc('resultGas').locator('.other-gas summary')]);
+ await state('main-overview',['展開資料總覽','btnToggleOverview']);
+ if(!(await loc('tableWrap').isVisible()))await click('btnToggleOverview');
+ if(process.env.SOP_CONTEXT_PRIMARY_ONLY==='1'&&mobile)await loc('overviewTopRight').evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest'}));
+ await state('main-management',['編輯資料總覽','btnEditOverview'],['欄位管理','btnFieldDelete'],['危害欄位設定','btnHazardSettings'],['照片與檔案管理','btnPhotoManager'],['匯出完整設定(JSON)','btnExportFull'],['匯入並覆蓋','btnImport'],['還原預設','btnPreset']);
+
+ if(process.env.SOP_CONTEXT_PRIMARY_ONLY==='1'){context.finish();return;}
  await state('query-actions',['清空查詢 ↻','btnResetSearch'],['查詢管理','btnQueryManager']);
  await shot('reset-query','清空查詢 ↻','btnResetSearch');await click('btnResetSearch');assert.equal(await loc('q1').inputValue(),'');
  await shot('query-manager','查詢管理','btnQueryManager');await click('btnQueryManager');
  const check=loc('queryFieldSettingList').locator('input[type="checkbox"]').first();await check.waitFor();
- await state('query-display',['查詢顯示欄位',check.locator('..').locator('span').first()],['查詢結果字體大小','queryFontRange'],['重設字體','btnQueryFontReset'],['關閉查詢管理','btnCloseQueryManagerModal']);
- await capture('query-fields','查詢顯示欄位',check.locator('..').locator('span').first());const before=await check.isChecked();await check.setChecked(!before);await check.setChecked(before);
+ await state('query-display',['查詢顯示欄位',check.locator('..')],['查詢結果字體大小','queryFontRange'],['重設字體','btnQueryFontReset'],['關閉查詢管理','btnCloseQueryManagerModal']);
+ await capture('query-fields','查詢顯示欄位',check.locator('..'));const before=await check.isChecked();await check.setChecked(!before);await check.setChecked(before);
  await shot('query-font','查詢結果字體大小','queryFontRange');
  await loc('queryFontRange').focus();await loc('queryFontRange').press('ArrowRight');
  await shot('query-font-reset','重設字體','btnQueryFontReset');await click('btnQueryFontReset');assert.equal(await loc('queryFontPct').innerText(),'100%');
@@ -46,10 +56,10 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
  await shot('field-close','關閉欄位管理','btnCloseFieldDeleteModal');await click('btnCloseFieldDeleteModal');
  if(kind==='leak'){
   await click('btnHazardSettings');
-  await state('field-display',['介面輸入方式（勾選）',loc('hazardModeCheckbox').locator('..').locator('span').first()],['介面輸入方式（文字）',loc('hazardModeText').locator('..').locator('span').first()],['查詢結果顏色顯示選項',loc('hazardColorizeToggle').locator('..').locator('span').first()],['套用設定','btnSaveHazardSettings'],['關閉欄位顯示設定','btnCloseHazardSettingsModal']);
-  await capture('hazard-input','介面輸入方式（勾選）',loc('hazardModeCheckbox').locator('..').locator('span').first());
-  await capture('hazard-text','介面輸入方式（文字）',loc('hazardModeText').locator('..').locator('span').first());
-  await capture('hazard-display','查詢結果顏色顯示選項',loc('hazardColorizeToggle').locator('..').locator('span').first());
+  await state('field-display',['介面輸入方式（勾選）',loc('hazardModeCheckbox').locator('..')],['介面輸入方式（文字）',loc('hazardModeText').locator('..')],['查詢結果顏色顯示選項',loc('hazardColorizeToggle').locator('..')],['套用設定','btnSaveHazardSettings'],['關閉欄位顯示設定','btnCloseHazardSettingsModal']);
+  await capture('hazard-input','介面輸入方式（勾選）',loc('hazardModeCheckbox').locator('..'));
+  await capture('hazard-text','介面輸入方式（文字）',loc('hazardModeText').locator('..'));
+  await capture('hazard-display','查詢結果顏色顯示選項',loc('hazardColorizeToggle').locator('..'));
   await shot('hazard-apply','套用設定','btnSaveHazardSettings');const updated=page.waitForEvent('dialog',d=>d.type()==='alert');await click('btnSaveHazardSettings');assert.equal((await updated).message(),'危害欄位設定已更新');
   await loc('hazardSettingsModal').waitFor({state:'hidden'});await click('btnHazardSettings');await loc('hazardSettingsModal').waitFor({state:'visible'});
   await shot('hazard-close','關閉欄位顯示設定','btnCloseHazardSettingsModal');await click('btnCloseHazardSettingsModal');
@@ -61,8 +71,11 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
  const fileInput=kind==='leak'?'assetInput':'imgInput';
  await state('photo-selection',['照片管理欄位','selPhotoType'],['照片管理項目','selPhotoTarget'],...(await display.count()?[['照片顯示欄位設定',display]]:[]),[kind==='leak'?'選擇本機圖片／附件':'選擇本機圖片檔',fileInput],['關閉照片管理','btnClosePhotoModal']);
  await shot('photo-file',kind==='leak'?'選擇本機圖片／附件':'選擇本機圖片檔',fileInput);
- const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aL3sAAAAASUVORK5CYII=','base64');
- await loc(fileInput).setInputFiles({name:'TEST-PIXEL.png',mimeType:'image/png',buffer:png});
+ // A real visible, neutral synthetic image so image-viewer captures teach actual scaling.
+ const png=await page.evaluate(async()=>{const c=document.createElement('canvas');c.width=320;c.height=200;
+  const ctx=c.getContext('2d');ctx.fillStyle='#f0f5ff';ctx.fillRect(0,0,320,200);ctx.fillStyle='#2e72be';ctx.fillRect(25,25,115,145);ctx.fillStyle='#e0a02c';ctx.beginPath();ctx.arc(229,95,56,0,2*Math.PI);ctx.fill();ctx.fillStyle='#20384a';ctx.font='16px sans-serif';ctx.fillText('SYNTHETIC IMAGE',167,177);return c.toDataURL('image/png').split(',')[1];});
+ const imageBytes=Buffer.from(png,'base64');
+ await loc(fileInput).setInputFiles({name:'TEST-IMAGE.png',mimeType:'image/png',buffer:imageBytes});
  const single=loc('imgManageGrid').getByRole('button',{name:/刪除這張|刪除此照片/}).first();await single.waitFor();
  await capture('photo-delete','刪除單張合成圖片',single);
  if(kind==='leak'){
@@ -82,6 +95,7 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
  await loc('q1').fill('TEST-GAS');await click('btnSearch');
  const img=loc('resultGas').locator('img[src^="data:image/"]').first();await img.waitFor({state:'visible'});await img.click();
  await loc('imageViewerModal').waitFor({state:'visible'});
+ await page.waitForFunction(()=>{const i=document.querySelector('#imageViewerImg');return i&&i.complete&&i.naturalWidth>=320&&i.naturalHeight>=200&&i.getBoundingClientRect().width>=100;});
  await state('image-viewer',['圖片縮小','btnViewerZoomOut'],['圖片放大','btnViewerZoomIn'],['圖片縮放滑桿','viewerZoomRange'],['圖片縮放重設','btnViewerZoomReset'],['關閉圖片檢視','btnCloseImageViewer']);
  await shot('viewer-out','圖片縮小','btnViewerZoomOut');await click('btnViewerZoomOut');
  await shot('viewer-in','圖片放大','btnViewerZoomIn');await click('btnViewerZoomIn');
@@ -111,6 +125,17 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
   await summary.click();await pageToggle.click();
   await page.waitForFunction(want=>{const c=document.querySelector('.pdf-manage-card');return c&&!c.querySelector('details').open&&c.querySelector('.asset-float-toggle input')?.checked===want;},selected);
   assert.equal(await floating.isChecked(),selected);
+  if(mobile){
+   const pageDelete=card.getByRole('button',{name:'刪除此頁',exact:true}).first();
+   await pageDelete.scrollIntoViewIfNeeded();
+   const proof=await pageDelete.evaluate(e=>{
+    const page=e.closest('.pdf-page-manage-item'),preview=page.closest('.pdf-pages-preview'),card=page.closest('.pdf-manage-card');
+    const contained=x=>{const r=x.getBoundingClientRect();return r.width>0&&r.left>=-.5&&r.right<=innerWidth+.5;};
+    const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+    return {page:contained(page),preview:contained(preview),card:contained(card),image:contained(page.querySelector('.thumb-crop-box')),button:contained(e),hit:!!hit&&(e===hit||e.contains(hit))};
+   });
+   assert.deepEqual(proof,{page:true,preview:true,card:true,image:true,button:true,hit:true},'mobile PDF page and full single-page delete control fit viewport');
+  }
   await state('pdf-actions',['PDF 頁面裁切錨點',card.locator('.crop-handle.nw').first()],['刪除 PDF 單頁',card.getByRole('button',{name:'刪除此頁',exact:true}).first()],['刪除整份 PDF',card.locator('button[data-action="delete-asset"]')]);
   await capture('pdf-crop','PDF 頁面裁切錨點',card.locator('.crop-handle.nw').first());
   const delPage=card.getByRole('button',{name:'刪除此頁',exact:true}).first();await capture('pdf-delete-page','刪除 PDF 單頁',delPage);

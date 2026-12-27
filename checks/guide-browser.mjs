@@ -43,6 +43,8 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
      if(a.width<Math.min(w,f.clientWidth)-1||a.left<0||a.right>innerWidth+.5||getComputedStyle(c).overflow!=='hidden')mistakes.push(id+':phone-readable');
      for(const r of c.querySelectorAll('.red-box')){
       const [rx,ry,rw,rh]=rect(r.dataset.rect),z=r.getBoundingClientRect(),style=getComputedStyle(r);
+      if(!r.dataset.badge||!r.dataset.leader)mistakes.push(id+':missing-safe-number-placement');
+      else {const [bx,by,bw,bh]=rect(r.dataset.badge),badge=getComputedStyle(r,'::before');if(bx<0||by<0||bx+bw>w||by+bh>h||!near(parseFloat(badge.left),(bx-rx)*scale)||!near(parseFloat(badge.top),(by-ry)*scale)||!near(parseFloat(badge.width),bw*scale)||!near(parseFloat(badge.height),bh*scale))mistakes.push(id+':number-placement');}
       if(!r.dataset.control||!r.dataset.number||!near(z.left,a.left+(rx-x)*scale)||!near(z.top,a.top+(ry-y)*scale)||!near(z.width,rw*scale)||!near(z.height,rh*scale))mistakes.push(id+':control-rect');
       if(parseFloat(style.outlineWidth)<4||style.outlineColor!=='rgb(240, 0, 32)'||style.display==='none'||style.visibility==='hidden'||z.left<a.left-.5||z.top<a.top-.5||z.right>a.right+.5||z.bottom>a.bottom+.5)mistakes.push(id+':red-visibility');
       boxes++;
@@ -54,7 +56,7 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
    assert.deepEqual(result.mistakes,[], 'actual guide geometry at '+width+'px');
    console.log('Actual guide crop / named red controls',width,'px',result.count,'figures',result.boxes,'boxes');
    // One temporary visual review artifact, only guide crops, not repeat app screenshots.
-   if(((mobile&&width===375)||(!mobile&&width===1280))&&process.env.SOP_GUIDE_CAPTURE_DIR){
+   if(((mobile&&width===390)||(!mobile&&width===1280))&&process.env.SOP_GUIDE_CAPTURE_DIR){
     mkdirSync(process.env.SOP_GUIDE_CAPTURE_DIR,{recursive:true});
     for(const id of result.ids.filter(id=>id.startsWith(mobile?'mobile-':'desktop-'))){
      assert.match(id,/^(desktop|mobile)-[0-9]{2}-[0-9]{2}$/);

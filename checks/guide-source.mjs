@@ -20,7 +20,17 @@ export function verifyGuideSource(html,site,expectedSteps,expectedFigures){
    const src=figure.match(/<img src="assets\/([a-z0-9-]+\.png)"/);
    assert.ok(src);const p=readFileSync(new URL('sop/assets/'+src[1],site));
    assert.equal(p.readUInt32BE(16),sw);assert.equal(p.readUInt32BE(20),sh);
-   const marks=[...figure.matchAll(/class="red-box" data-control="([^"]+)" data-rect="([^"]+)"/g)];
+   const marks=[...figure.matchAll(/class="red-box" data-control="([^"]+)" data-rect="([^"]+)" data-number="([^"]+)" data-badge="([^"]+)" data-leader="([^"]+)"/g)];
+   const overlaps=(a,b)=>a[0]<b[0]+b[2]&&a[0]+a[2]>b[0]&&a[1]<b[1]+b[3]&&a[1]+a[3]>b[1];
+   const inside=a=>a[0]>=0&&a[1]>=0&&a[2]>=0&&a[3]>=0&&a[0]+a[2]<=sw&&a[1]+a[3]<=sh;
+   const full=marks.map(m=>({rect:numbers(m[2],4),badge:numbers(m[4],4),leader:numbers(m[5],4)}));
+   for(const [i,m] of full.entries()){
+    assert.equal(marks[i][3],String(i+1),'number maps to actual control '+id);
+    assert.ok(inside(m.badge)&&m.badge[2]>=12&&m.badge[3]>=12&&inside(m.leader),'visible number/leader within source '+id);
+    for(const [j,o] of full.entries())if(i!==j){
+     assert.ok(!overlaps(m.badge,o.rect)&&!overlaps(m.badge,o.badge)&&(!m.leader[2]||!m.leader[3]||!overlaps(m.leader,o.rect)),'number/leader does not cover another actual control '+id);
+    }
+   }
    assert.equal(marks.length,(figure.match(/class="red-box"/g)||[]).length,'every rectangle must name exact control '+id);
    assert.ok(marks.length>=1&&marks.length<=12,'one rectangle per named control '+id);
    const labels=new Set();

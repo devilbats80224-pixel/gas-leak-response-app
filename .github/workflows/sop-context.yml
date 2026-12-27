@@ -1,11 +1,12 @@
 name: Targeted synthetic SOP context capture
 on:
   push:
-    branches: ['sop/contextual-operation-states']
+    branches: ['sop/contextual-operation-states', 'sop/full-control-visual-annotation']
 permissions:
   contents: read
 jobs:
   desktop:
+    if: ${{ github.ref_name != 'sop/full-control-visual-annotation' || !contains(github.event.head_commit.message, '[mobile-main-only]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     steps:
@@ -42,8 +43,9 @@ jobs:
         env:
           SOP_CONTEXT_CAPTURE_DIR: ${{ runner.temp }}/context
           SOP_GUIDE_CAPTURE_DIR: ${{ runner.temp }}/context
+          GUIDE_REVIEW_ONLY: ${{ contains(github.event.head_commit.message, '[guide-review-only]') }}
         run: |
-          if test -f site/sop/assets/context-desktop.json && test -f site/sop/assets/context-mobile.json; then
+          if { test "$GITHUB_REF_NAME" != 'sop/full-control-visual-annotation' || test "$GUIDE_REVIEW_ONLY" = true; } && test -f site/sop/assets/context-desktop.json && test -f site/sop/assets/context-mobile.json; then
             node checks/context-guide-only.mjs
           else
             node checks/context-only.mjs
@@ -69,10 +71,13 @@ jobs:
       - name: Actual isolated mobile state captures
         env:
           SOP_MOBILE: '1'
+          SOP_CONTEXT_PRIMARY_ONLY: ${{ contains(github.event.head_commit.message, '[mobile-main-only]') && '1' || '0' }}
+          SOP_CONTEXT_STATES: ${{ contains(github.event.head_commit.message, '[mobile-main-only]') && 'main-management' || '' }}
           SOP_CONTEXT_CAPTURE_DIR: ${{ runner.temp }}/context
           SOP_GUIDE_CAPTURE_DIR: ${{ runner.temp }}/context
+          GUIDE_REVIEW_ONLY: ${{ contains(github.event.head_commit.message, '[guide-review-only]') }}
         run: |
-          if test -f site/sop/assets/context-desktop.json && test -f site/sop/assets/context-mobile.json; then
+          if { test "$GITHUB_REF_NAME" != 'sop/full-control-visual-annotation' || test "$GUIDE_REVIEW_ONLY" = true; } && test -f site/sop/assets/context-desktop.json && test -f site/sop/assets/context-mobile.json; then
             node checks/context-guide-only.mjs
           else
             node checks/context-only.mjs

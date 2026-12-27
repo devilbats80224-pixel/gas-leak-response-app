@@ -874,7 +874,12 @@ body.modal-open{overflow:hidden}
   .doc-page{width:100%}
   .doc-page img{height:min(52vh,520px)}
   .doc-page .pdf-frame-box{min-height:260px}
-  .pdf-page-manage-item .thumb-crop-box{min-height:260px}
+  /* PDF attachment previews and their full-width page controls must fit
+     the available mobile track; the authored page aspect determines height. */
+  .pdf-manage-card{min-width:0;max-width:100%}
+  .pdf-pages-preview{min-width:0;max-width:100%;grid-template-columns:minmax(0,1fr)}
+  .pdf-page-manage-item{width:100%;min-width:0;max-width:100%}
+  .pdf-page-manage-item .thumb-crop-box{min-width:0;max-width:100%;min-height:0}
 
   .modal{padding:0}
   .modal .modal-card{
