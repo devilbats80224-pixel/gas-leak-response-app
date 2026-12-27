@@ -53,7 +53,7 @@ export async function verifyPublishedLookupGuide(page,site,mobile){
  await state('photo-selection',['照片管理欄位','selPhotoType'],['照片管理項目','selPhotoTarget'],...(await display.count()?[['照片顯示欄位設定',display]]:[]),['選擇本機圖片／附件','assetInput'],['關閉照片管理','btnClosePhotoModal']);
  const single=loc('imgManageGrid').getByRole('button',{name:/刪除這張|刪除此照片/}).first();await single.waitFor();
  assert.equal(await loc('imgManageGrid').locator('img').first().getAttribute('src'),photo);
- await state('photo-actions',['刪除單張圖片',single],['圖片顯示勾選',loc('imgManageGrid').locator('[data-action="toggle-asset-visible"]').first()],['圖片裁切範圍',loc('imgManageGrid').locator('.crop-box').first()],['清除目前項目全部照片','btnClearImgs']);
+ await state('photo-actions',['刪除單張圖片',single],['圖片顯示勾選',loc('imgManageGrid').locator('[data-action="toggle-asset-visible"]').first().locator('..')],['圖片裁切範圍',loc('imgManageGrid').locator('.crop-box').first()],['清除目前項目全部照片','btnClearImgs']);
  assert.equal(await loc('imgManageGrid').locator('.pdf-manage-card').count(),0,'published original has no PDF attachment');await click('btnClosePhotoModal');
  await loc('q1').fill(gas);await click('btnSearch');
  const img=loc('resultGas').locator('img[src^="data:image/"]').first();await img.waitFor({state:'visible'});assert.equal(await img.getAttribute('src'),photo);await img.click();
