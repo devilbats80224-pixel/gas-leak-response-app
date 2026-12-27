@@ -49,7 +49,9 @@ def badge_positions(path,rects):
             # Avoid text and icons, not merely other numbered boxes. Reject
             # nonuniform candidate surfaces; no silent arbitrary fallback.
             contrast=max(ranges)
-            if contrast>35:continue
+            # Neutral pale surfaces may cross a faint card border without
+            # touching a glyph or icon. Dark/colored ink still rejects.
+            if contrast>35 and not (min(lo for lo,_ in tile.getextrema())>=210 and contrast<=60):continue
             overlap=intersects(rect,(x,y,w,h))
             leader=(0,0,0,0)
             if i+SIZE<x and j<y+h and j+SIZE>y:
@@ -65,7 +67,9 @@ def badge_positions(path,rects):
             if leader[2] and leader[3]:
                 lx,ly,lw,lh=leader
                 if any(intersects(leader,r,1) for l,r in enumerate(rects) if l!=k) or any(intersects(leader,r,2) for r in placed+leaders if r[2] and r[3]):continue
-                if max(hi-lo for lo,hi in im.crop((lx,ly,lx+lw,ly+lh)).getextrema())>45:continue
+                ink=im.crop((lx,ly,lx+lw,ly+lh)).getextrema()
+                spread=max(hi-lo for lo,hi in ink)
+                if spread>45 and not (min(lo for lo,_ in ink)>=180 and spread<=75):continue
             distance=abs(i-x)+abs(j-y)
             valid.append((overlap, bool(leader[2]),contrast,distance,i,j,leader))
         if not valid:

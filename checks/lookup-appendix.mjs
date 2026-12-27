@@ -122,6 +122,17 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
   await summary.click();await pageToggle.click();
   await page.waitForFunction(want=>{const c=document.querySelector('.pdf-manage-card');return c&&!c.querySelector('details').open&&c.querySelector('.asset-float-toggle input')?.checked===want;},selected);
   assert.equal(await floating.isChecked(),selected);
+  if(mobile){
+   const pageDelete=card.getByRole('button',{name:'刪除此頁',exact:true}).first();
+   await pageDelete.scrollIntoViewIfNeeded();
+   const proof=await pageDelete.evaluate(e=>{
+    const page=e.closest('.pdf-page-manage-item'),preview=page.closest('.pdf-pages-preview'),card=page.closest('.pdf-manage-card');
+    const contained=x=>{const r=x.getBoundingClientRect();return r.width>0&&r.left>=-.5&&r.right<=innerWidth+.5;};
+    const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+    return {page:contained(page),preview:contained(preview),card:contained(card),image:contained(page.querySelector('.thumb-crop-box')),button:contained(e),hit:!!hit&&(e===hit||e.contains(hit))};
+   });
+   assert.deepEqual(proof,{page:true,preview:true,card:true,image:true,button:true,hit:true},'mobile PDF page and full single-page delete control fit viewport');
+  }
   await state('pdf-actions',['PDF 頁面裁切錨點',card.locator('.crop-handle.nw').first()],['刪除 PDF 單頁',card.getByRole('button',{name:'刪除此頁',exact:true}).first()],['刪除整份 PDF',card.locator('button[data-action="delete-asset"]')]);
   await capture('pdf-crop','PDF 頁面裁切錨點',card.locator('.crop-handle.nw').first());
   const delPage=card.getByRole('button',{name:'刪除此頁',exact:true}).first();await capture('pdf-delete-page','刪除 PDF 單頁',delPage);
