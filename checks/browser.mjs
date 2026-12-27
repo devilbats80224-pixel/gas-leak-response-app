@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { verifyLookupAppendix } from './lookup-appendix.mjs';
 import { verifyGuideBrowser } from './guide-browser.mjs';
 import { verifyResponsiveApp } from './responsive-browser.mjs';
 import { createServer } from 'node:http';
@@ -124,6 +125,7 @@ try{
  const downloaded=page.waitForEvent('download');await page.locator('#btnExportFull').click();const d=await downloaded;
  assert.match(d.suggestedFilename(),/\.json$/);
  // An explicit confirmed restore is the only default-preset write path.
+ await verifyLookupAppendix(page,site,mobile,'leak');
  if(mobile)await verifyResponsiveApp(page,'leak',device);
  const restored=page.waitForEvent('dialog',d=>d.type()==='alert');
  await page.locator('#btnPreset').click();assert.match((await restored).message(),/^已還原預設$/);
