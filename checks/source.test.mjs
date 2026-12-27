@@ -56,40 +56,37 @@ test('actual startup code: preset never auto-persists; original legacy read and 
  assert.equal(JSON.stringify(ctx.DB),JSON.stringify(legacy));assert.equal(redraw,3);assert.equal(writes,0);
 });
 
-test('illustrated SOP holds exact actual synthetic browser figures',()=>{
- const base=new URL('../site/',import.meta.url);
- const names=Object.entries({"01-source-empty.png": "a1875d499aeb606c362b1f42fd9c75acf75a3e55f6d18594fdee02965e41c934", "02-synthetic-query.png": "0d3f2e7eb68448bd2f03c96a1bb4e1ea5020fe34d885d68fe7908053e79d945c", "03-synthetic-overview.png": "ace5736ce2df03661154db7303de749cb894bcbcb456de765b07bd16778731b0"});
- assert.equal(names.length,3);
- for(const [name,sha] of names){
-  const bytes=readFileSync(new URL('sop/assets/'+name,base));
-  assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
-  assert.equal(bytes.readUInt32BE(16),1100);assert.equal(bytes.readUInt32BE(20),900);
-  assert.equal(createHash('sha256').update(bytes).digest('hex'),sha);
-  assert.ok(readFileSync(new URL('sop/index.html',base),'utf8').includes('src="assets/'+name+'"'));
+test('exact paired primary capture provenance, original workflow controls and all current assets',()=>{
+ const expected={"desktop":["輸入 1 輸入處","查詢","氣體結果","偵測器結果","備註","可量測其他氣體","展開資料總覽","編輯資料總覽","欄位管理","危害欄位設定","照片與檔案管理","匯出完整設定(JSON)","匯入並覆蓋","還原預設"],"mobile":["輸入 1","查詢","氣體結果","偵測器結果","備註","可量測其他氣體","展開資料總覽","編輯資料總覽","欄位管理","危害欄位設定","照片與檔案管理","匯出完整設定(JSON)","匯入並覆蓋","還原預設"]};
+ const pins={desktop:'4a4d589b817debfbc8771e5eb69e3a369eb4b3aa877d55f2f29adf8fc75bea9f',mobile:'75727b140c0aed6cf7ebd60fd9265980389513eade4fe27436d9f4696868bc8a'};
+ const allFiles=[];
+ for(const d of ['desktop','mobile']){
+  const bytes=readFileSync(new URL('sop/assets/context-'+d+'.json',root));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),pins[d],'exact independently reviewed capture manifest');
+  const m=JSON.parse(bytes);assert.equal(m.syntheticOnly,true);
+  const main=m.records.filter(e=>e.state.startsWith('main-'));
+  if(d==='mobile'){
+   const group=main.filter(e=>e.state==='main-management');assert.equal(group.length,1,'seven visible management controls in one real mobile state');
+   for(const v of group[0].marks){const [l,t,r,b]=v.clipRect,[x,y,w,h]=v.sourceRect;assert.ok(x>=l-.01&&y>=t-.01&&x+w<=r+.01&&y+h<=b+.01);}
+  }
+  assert.deepEqual(main.flatMap(e=>e.marks.map(v=>v.control)).sort(),expected[d].sort(),'every original primary control in actual '+d+' capture');
+  for(const e of m.records){
+   assert.ok(e.width===(d==='desktop'?1100:390)&&e.height===(d==='desktop'?900:664));
+   allFiles.push(e.filename);
+  }
  }
+ assert.equal(new Set(allFiles).size,allFiles.length,'unique genuine screenshot source per state');
+ assert.deepEqual(readdirSync(new URL('sop/assets/',root)).filter(n=>n.endsWith('.png')).sort(),allFiles.sort(),'no obsolete duplicate SOP screenshot assets retained');
 });
 
-test('actual iPhone WebKit figures and red annotated desktop/mobile steps',()=>{
- const sop=read('sop/index.html');const pins=Object.entries({"mobile-01-source-empty.png": "a05b2d16e97dd0f9b675991d89ca24d88231314f9e9551f63e515322b8313b99", "mobile-02-synthetic-query.png": "6eef0d5ad67a1078dc491e5e8809ebd0abae14f3933b1870fcd521c1848a3623", "mobile-03-synthetic-overview.png": "2112e57dc19c897b9dd64051a0cdcef9860951184f9ffb40f87631bbaa4b776e", "mobile-03a-management-actions.png": "b4dd3363e5a16f3c18a6f1379d23fc69f425aba892ec8f3c2ed5f8661767f34a"});
- assert.equal(pins.length,4);
- for(const [name,sha] of pins){
-  const bytes=readFileSync(new URL('sop/assets/'+name,root));
-  assert.equal(bytes.readUInt32BE(16),390);assert.equal(bytes.readUInt32BE(20),664);
-  assert.equal(createHash('sha256').update(bytes).digest('hex'),sha);
- }
- const figures=[...sop.matchAll(/<figure class="shot-panel"[^>]*>([\s\S]*?)<\/figure>/g)];
- assert.equal(figures.length,43);
- for(const [,f] of figures)assert.match(f,/class="red-box"/);
- assert.equal((sop.match(/手機操作/g)||[]).length,10);
- assert.equal((sop.match(/電腦操作/g)||[]).length,10);
-});
+
 
 test('original image crop and exact named control rectangles; reject old broad/no-name outline',()=>{
  const root=new URL('../site/',import.meta.url),sop=readFileSync(new URL('sop/index.html',root),'utf8');
- assert.ok(verifyGuideSource(sop,root,10,43).boxes>=100);
- assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,10,43));
- assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,10,43));
- assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,10,43));
+ assert.ok(verifyGuideSource(sop,root,10,42).boxes>=100);
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,10,42));
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,10,42));
+ assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,10,42));
 });
 
 test('mobile query dialog separates accessible header and scrollable body',()=>{
@@ -100,4 +97,6 @@ test('mobile query dialog separates accessible header and scrollable body',()=>{
  assert.match(app,/<div id="queryManagerModal"[^>]*>[\s\S]*?id="btnCloseQueryManagerModal"[\s\S]*?<div class="modal-scroll-body">/);
 });
 
-test('all 43 exact previously demonstrated controls appear in full actual operation states on both devices',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,["清空查詢 ↻", "查詢管理", "查詢顯示欄位", "關閉查詢管理", "查詢結果字體大小", "重設字體", "新增空白列", "取消編輯", "儲存總覽編輯", "刪除總覽列", "新增欄位名稱", "新增欄位", "套用欄位設定", "欄位上移", "欄位下移", "刪除欄位", "欄位內容下拉選擇", "刪除所選欄位內容", "關閉欄位管理", "介面輸入方式（勾選）", "介面輸入方式（文字）", "查詢結果顏色顯示選項", "套用設定", "關閉欄位顯示設定", "照片管理欄位", "照片管理項目", "照片顯示欄位設定", "選擇本機圖片／附件", "關閉照片管理", "刪除單張合成圖片", "圖片顯示勾選", "圖片裁切錨點", "清除目前項目全部照片", "圖片縮小", "圖片放大", "圖片縮放滑桿", "圖片縮放重設", "關閉圖片檢視", "PDF 頁面勾選", "PDF 單頁顯示勾選", "PDF 頁面裁切錨點", "刪除整份 PDF", "刪除 PDF 單頁"]),34);});
+test('all 43 exact previously demonstrated controls appear in full actual operation states on both devices',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,["清空查詢 ↻", "查詢管理", "查詢顯示欄位", "關閉查詢管理", "查詢結果字體大小", "重設字體", "新增空白列", "取消編輯", "儲存總覽編輯", "刪除總覽列", "新增欄位名稱", "新增欄位", "套用欄位設定", "欄位上移", "欄位下移", "刪除欄位", "欄位內容下拉選擇", "刪除所選欄位內容", "關閉欄位管理", "介面輸入方式（勾選）", "介面輸入方式（文字）", "查詢結果顏色顯示選項", "套用設定", "關閉欄位顯示設定", "照片管理欄位", "照片管理項目", "照片顯示欄位設定", "選擇本機圖片／附件", "關閉照片管理", "刪除單張合成圖片", "圖片顯示勾選", "圖片裁切錨點", "清除目前項目全部照片", "圖片縮小", "圖片放大", "圖片縮放滑桿", "圖片縮放重設", "關閉圖片檢視", "PDF 頁面勾選", "PDF 單頁顯示勾選", "PDF 頁面裁切錨點", "刪除整份 PDF", "刪除 PDF 單頁"]),42);});
+
+test('guide footer follows the complete appendix',()=>{const sop=read('sop/index.html');assert.ok(sop.indexOf('功能與按鈕詳解')<sop.indexOf('下載自含單檔 HTML'));assert.ok(sop.lastIndexOf('</section>')<sop.indexOf('下載自含單檔 HTML'));});

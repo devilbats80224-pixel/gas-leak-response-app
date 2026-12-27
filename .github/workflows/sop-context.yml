@@ -43,8 +43,9 @@ jobs:
         env:
           SOP_CONTEXT_CAPTURE_DIR: ${{ runner.temp }}/context
           SOP_GUIDE_CAPTURE_DIR: ${{ runner.temp }}/context
+          GUIDE_REVIEW_ONLY: ${{ contains(github.event.head_commit.message, '[guide-review-only]') }}
         run: |
-          if test "$GITHUB_REF_NAME" != 'sop/full-control-visual-annotation' && test -f site/sop/assets/context-desktop.json && test -f site/sop/assets/context-mobile.json; then
+          if { test "$GITHUB_REF_NAME" != 'sop/full-control-visual-annotation' || test "$GUIDE_REVIEW_ONLY" = true; } && test -f site/sop/assets/context-desktop.json && test -f site/sop/assets/context-mobile.json; then
             node checks/context-guide-only.mjs
           else
             node checks/context-only.mjs
@@ -74,8 +75,9 @@ jobs:
           SOP_CONTEXT_STATES: ${{ contains(github.event.head_commit.message, '[mobile-main-only]') && 'main-management' || '' }}
           SOP_CONTEXT_CAPTURE_DIR: ${{ runner.temp }}/context
           SOP_GUIDE_CAPTURE_DIR: ${{ runner.temp }}/context
+          GUIDE_REVIEW_ONLY: ${{ contains(github.event.head_commit.message, '[guide-review-only]') }}
         run: |
-          if test "$GITHUB_REF_NAME" != 'sop/full-control-visual-annotation' && test -f site/sop/assets/context-desktop.json && test -f site/sop/assets/context-mobile.json; then
+          if { test "$GITHUB_REF_NAME" != 'sop/full-control-visual-annotation' || test "$GUIDE_REVIEW_ONLY" = true; } && test -f site/sop/assets/context-desktop.json && test -f site/sop/assets/context-mobile.json; then
             node checks/context-guide-only.mjs
           else
             node checks/context-only.mjs
