@@ -29,7 +29,8 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
  await capture('field-down','欄位下移',row.getByRole('button',{name:'下移',exact:true}));await row.getByRole('button',{name:'下移',exact:true}).click();
  await capture('field-remove','刪除欄位',row.getByRole('button',{name:'刪除',exact:true}));await row.getByRole('button',{name:'刪除',exact:true}).click();
  await loc('newFieldName').fill('合成欄位');await click('btnAddField');
- await shot('field-save','套用欄位設定','btnSaveFieldLayout');await click('btnSaveFieldLayout');
+ await shot('field-save','套用欄位設定','btnSaveFieldLayout');
+ const applied=page.waitForEvent('dialog',d=>d.type()==='alert');await click('btnSaveFieldLayout');assert.equal((await applied).message(),'欄位設定已更新');
  if(!(await loc('fieldDeleteModal').isVisible()))await click('btnFieldDelete');
  const valueChoice=loc('deleteFieldRows').locator('select').first();await valueChoice.waitFor();
  await capture('field-value','欄位內容下拉選擇',valueChoice);
@@ -85,7 +86,13 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
   const summary=card.locator('.pdf-page-filter summary');await capture('pdf-page-filter','PDF 頁面勾選',summary);await summary.click();
   const pageToggle=card.locator('.pdf-page-filter-list [data-action="toggle-page"]').first();
   await capture('pdf-page-toggle','PDF 單頁顯示勾選',pageToggle);
-  const selected=await pageToggle.isChecked();await pageToggle.setChecked(!selected);await pageToggle.setChecked(selected);
+  const selected=await pageToggle.isChecked();
+  const floating=card.locator('.asset-float-toggle input[data-action="toggle-page"]').first();
+  await pageToggle.click();
+  await page.waitForFunction(want=>{const c=document.querySelector('.pdf-manage-card');return c&&!c.querySelector('details').open&&c.querySelector('.asset-float-toggle input')?.checked===want;},!selected);
+  await summary.click();await pageToggle.click();
+  await page.waitForFunction(want=>{const c=document.querySelector('.pdf-manage-card');return c&&!c.querySelector('details').open&&c.querySelector('.asset-float-toggle input')?.checked===want;},selected);
+  assert.equal(await floating.isChecked(),selected);
   await capture('pdf-crop','PDF 頁面裁切錨點',card.locator('.crop-handle.nw').first());
   const delPage=card.getByRole('button',{name:'刪除此頁',exact:true}).first();await capture('pdf-delete-page','刪除 PDF 單頁',delPage);
   const delFile=card.locator('button[data-action="delete-asset"]');await capture('pdf-delete-file','刪除整份 PDF',delFile);
