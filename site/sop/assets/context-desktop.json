@@ -446,22 +446,50 @@
       "sha256": "b1311e50a918bfd2054cd85562f60a13eb09add151bdd6a57baa8e266fa01d21"
     },
     {
-      "filename": "context-desktop-query-display-07.png",
+      "filename": "context-desktop-query-display-01.png",
       "state": "query-display",
       "width": 1100,
       "height": 900,
       "marks": [
         {
+          "control": "套用氣體",
+          "rect": [
+            348,
+            153,
+            542,
+            49
+          ],
+          "sourceRect": [
+            351,
+            156,
+            536,
+            43
+          ],
+          "clipRect": [
+            171,
+            46,
+            929,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
           "control": "查詢顯示欄位",
           "rect": [
             199,
-            219,
+            390,
             702,
             43
           ],
           "sourceRect": [
             202,
-            222,
+            393,
             696,
             37
           ],
@@ -508,10 +536,10 @@
           ]
         }
       ],
-      "sha256": "79cb4f8a0e8604329a3a6e0cef225528cabbb97c5b89588ebe612350375f3ae6"
+      "sha256": "05a40e731cb78a334911bceaefb04410acb384ac7f024e7d2e11e98d542a12df"
     },
     {
-      "filename": "context-desktop-query-display-08.png",
+      "filename": "context-desktop-query-display-02.png",
       "state": "query-display",
       "width": 1100,
       "height": 900,
@@ -1143,7 +1171,7 @@
       "sha256": "c09704d9646db09b82e59348e22dcce10e154882adf957f45d136cc51bc7333b"
     },
     {
-      "filename": "context-desktop-photo-selection-16.png",
+      "filename": "context-desktop-photo-selection-03.png",
       "state": "photo-selection",
       "width": 1100,
       "height": 900,
@@ -1188,34 +1216,6 @@
             558,
             140,
             503,
-            43
-          ],
-          "clipRect": [
-            23,
-            46,
-            1077,
-            854
-          ],
-          "hitCenterVerified": true,
-          "hitInnerCorners": [
-            true,
-            true,
-            true,
-            true
-          ]
-        },
-        {
-          "control": "照片顯示欄位設定",
-          "rect": [
-            905,
-            776,
-            146,
-            49
-          ],
-          "sourceRect": [
-            908,
-            779,
-            140,
             43
           ],
           "clipRect": [
@@ -1289,7 +1289,44 @@
           ]
         }
       ],
-      "sha256": "4fb619f7374a67a2cee49e03d6b171ee8fc7c34a5d249d03d00a7ea1e98a82bd"
+      "sha256": "e921939ec01e8e1229d85689bd800c2c3c677d036cce30c952282c58573aa7d3"
+    },
+    {
+      "filename": "context-desktop-photo-selection-04.png",
+      "state": "photo-selection",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "照片顯示欄位設定",
+          "rect": [
+            905,
+            425,
+            146,
+            49
+          ],
+          "sourceRect": [
+            908,
+            428,
+            140,
+            43
+          ],
+          "clipRect": [
+            23,
+            46,
+            1077,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "f0646d4f9e89a9614d4f93ac916673f5b435514c552af4af9c58ab4ebbe14cf3"
     },
     {
       "filename": "context-desktop-photo-actions-01.png",
