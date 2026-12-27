@@ -48,10 +48,10 @@ jobs:
       - name: Actual hosted and single-file browser regression
         id: browser
         env:
-          CAPTURE_REQUESTED: ${{ github.event_name == 'pull_request' && github.head_ref == 'migration/synthetic-sop-capture' }}
+          CAPTURE_REQUESTED: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'synthetic-sop-capture') }}
         run: |
           set -o pipefail
-          if [ "$CAPTURE_REQUESTED" = true ] && [ ! -d site/sop/assets ]; then
+          if [ "$CAPTURE_REQUESTED" = true ]; then
             export SOP_CAPTURE_DIR="$RUNNER_TEMP/synthetic-sop"
             echo "capture=true" >> "$GITHUB_OUTPUT"
           fi

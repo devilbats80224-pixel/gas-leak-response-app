@@ -1,5 +1,5 @@
 # 氣體洩漏資訊查詢（獨立單檔網頁）
 
-來源：LYWU 705866f6d8a887d301d3ecd13ff5c8558a97aa25 的 gas-leak-response-app/index.single.html；保留原查詢、資料總覽、欄位、附件、匯入／匯出與同來源 LocalStorage/IndexedDB。只保留一份 canonical 可下載 HTML。不含未核對的內嵌原資料庫及照片；新裝置預設空白，不自動覆寫舊資料，不清理其他 App 的快取或註冊。使用者已有的同來源資料可讀取，或從保留的原入口自行匯出 JSON 再匯入。此介面不是現場作業指引或安全判斷工具。未經核對舊資料表和附件來源之前不得聲稱完整遷移、合併、部署或切換原入口。
+來源：原 LYWU 入口主線 705866f6d8a887d301d3ecd13ff5c8558a97aa25 的 gas-leak-response-app/index.single.html。保留原自含 HTML、同網站來源 LocalStorage/IndexedDB、資料查詢、欄位、照片、匯入/匯出與手動確認後還原預設。原先已公開且經使用者確認可公開的完整預設資料原樣移植：35 筆、9 紙帶對照、6 偵測器、26 非空備註及6原圖；PRESET exact SHA256 7ef66ba7e628f8194d452d0abccd84377529b86f6f90cb5ffad23fb2198c744d。無額外資料來源，沒有新增實際個人或公司作業紀錄。新裝置可直接使用內嵌預設；優先讀取既有同源儲存，不會在開啟時自動覆寫或清空。本工具內容是查詢資料介面，不提供安全核准或事故處置作業指引。
 
-預定 GitHub Pages，待資料範圍與同版驗收。SOP 位於 site/sop/，圖示為實際合成介面；GitHub Actions run 52092264041 head c9d67d65581a0cfccff90e5f18803bd288199377 artifact 17969351808（ZIP SHA256 fafd3812c3b085d57d6988b028a4e5c8d050946d5bf39df69cda4d5e93938c22）。原始下載與匯出測試均為合成資料。
+獨立單檔為 site/index.html，無需另行模型或遠端資料下載。部署目標 GitHub Pages，最新 PR 全部必要 CI 和實際發布驗收後啟用；原入口目前保留。網頁操作圖文 SOP 位於 site/sop/，圖示只使用合成資料。
