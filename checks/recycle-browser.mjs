@@ -1,6 +1,7 @@
 
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-import {readFileSync,mkdirSync} from 'node:fs';
+import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
 import {createServer} from 'node:http';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -46,7 +47,12 @@ let browser;try{
  if(capture){
   mkdirSync(capture,{recursive:true});
   await list.scrollIntoViewIfNeeded();
-  await page.screenshot({path:resolve(capture,'recycle-'+(mobile?'mobile':'desktop')+'.png')});
+  const device=mobile?'mobile':'desktop', filename='recycle-'+device+'.png';
+  const rects={restore:await list.locator('[data-recycle-action="restore"]').boundingBox(),purge:await list.locator('[data-recycle-action="purge"]').boundingBox()};
+  const png=await page.screenshot({path:resolve(capture,filename),scale:'css'});
+  const viewport=page.viewportSize();
+  for(const r of Object.values(rects)) assert.ok(r.x>=0&&r.y>=0&&r.x+r.width<=viewport.width+1&&r.y+r.height<=viewport.height+1);
+  writeFileSync(resolve(capture,'recycle-'+device+'.json'),JSON.stringify({filename,device,viewport,rects,sha256:createHash('sha256').update(png).digest('hex'),appHash:createHash('sha256').update(bytes).digest('hex')},null,2));
  }
  await list.locator('[data-recycle-action="restore"]').click();
  await page.waitForFunction(()=>DB.gases['LOCAL-RECORD-01']?.note==='自行新增的測試備註'&&DB.recycleEntries.length===0);
