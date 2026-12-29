@@ -173,3 +173,9 @@
 [data-figure="mobile-10-01"] .red-box:nth-of-type(3){left:5.641026%;top:49.698795%;width:88.717949%;height:10.090361%;--badge-x:21.676301%;--badge-y:-23.880597%;--badge-w:4.624277%;--badge-h:23.880597%;--badge-font:3.076923cqw;--leader-x:-6.358382%;--leader-y:-492.537313%;--leader-w:0.000000%;--leader-h:0.000000%}
 [data-figure="mobile-10-01"] .red-box:nth-of-type(4){left:2.307692%;top:63.253012%;width:23.589744%;height:7.530120%;--badge-x:100.000000%;--badge-y:0.000000%;--badge-w:17.391304%;--badge-h:32.000000%;--badge-font:3.076923cqw;--leader-x:-9.782609%;--leader-y:-840.000000%;--leader-w:0.000000%;--leader-h:0.000000%}
 [data-figure="mobile-10-01"] .red-box:nth-of-type(5){left:81.538462%;top:1.355422%;width:16.153846%;height:7.530120%;--badge-x:-25.396825%;--badge-y:0.000000%;--badge-w:25.396825%;--badge-h:32.000000%;--badge-font:3.076923cqw;--leader-x:-504.761905%;--leader-y:-18.000000%;--leader-w:0.000000%;--leader-h:0.000000%}
+
+.recycle-guide{padding:1rem;background:#fff;border-radius:12px}.recycle-capture{position:relative;width:100%;margin:0 auto}.recycle-capture img{display:block;width:100%;height:auto}.recycle-capture span{position:absolute;border:3px solid #d50000;box-sizing:border-box;pointer-events:none}.recycle-mobile{max-width:390px}.recycle-desktop{max-width:1100px}
+.recycle-desktop .recycle-restore{left:10.90909%;top:87.66667%;width:5.09091%;height:4.11111%}
+.recycle-desktop .recycle-purge{left:16.90909%;top:87.66667%;width:7.45455%;height:4.11111%}
+.recycle-mobile .recycle-restore{left:5.89744%;top:93.37349%;width:14.53526%;height:6.62651%}
+.recycle-mobile .recycle-purge{left:22.99679%;top:93.37349%;width:22.39984%;height:6.62651%}

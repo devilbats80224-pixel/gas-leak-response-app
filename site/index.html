@@ -1039,6 +1039,7 @@ body.modal-open{overflow:hidden}
       <hr class="sep">
       <div class="small">欄位值刪除：下方每個欄位都可下拉刪除欄位內容，會連動整份資料總覽。</div>
       <div id="deleteFieldRows" class="delete-grid"></div>
+      <details id="recyclePanel" class="card" style="margin-top:12px"><summary style="font-weight:bold;cursor:pointer">回收區</summary><p class="small">保留自行建立或修改的已刪除資料。可還原；永久刪除前再確認。</p><div id="recycleList" class="delete-grid"></div></details>
       <div class="card" style="margin-top:10px">
         <div class="small" id="deleteFieldPreview">目前可刪除項目數量讀取中。</div>
       </div>
@@ -4078,6 +4079,7 @@ function makeFieldId(label){
 }
 async function applyFieldLayoutDraft(){
   if(!fieldLayoutDraft||fieldLayoutDraft.length===0)return;
+  const recycleBefore=cloneForStorage(DB);
 
   const cleaned=[];
   const seen=new Set();
@@ -4146,8 +4148,10 @@ async function applyFieldLayoutDraft(){
   DB.fieldDefs=newDefs;
   DB.fieldOrder=newOrder;
   DB=normalizeDB(DB);
+  rememberRecycle(recycleBefore,'欄位設定刪除');
 
   if(!await saveDB()){
+    DB=normalizeDB(recycleBefore);
     alert('儲存失敗：欄位設定未成功寫入。');
     return;
   }
@@ -4159,6 +4163,149 @@ async function applyFieldLayoutDraft(){
   runSearch();
   alert('欄位設定已更新');
 }
+
+/* RECYCLE_CORE_START */
+function recycleClone(v){return v===undefined?undefined:JSON.parse(JSON.stringify(v));}
+function recycleEqual(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+function recyclePlain(v){return v!==null&&typeof v==='object'&&!Array.isArray(v);}
+function recycleSafePath(path){
+  return Array.isArray(path)&&path.length>=1&&['gases','fieldDefs','fieldOrder','fieldImages','fieldAssets','photoDisplay','queryDisplay'].includes(path[0])&&path.every(k=>typeof k==='string'&&!['__proto__','prototype','constructor'].includes(k));
+}
+function recycleRead(db,path){
+  let value=db;
+  for(const key of path){
+    if(!recyclePlain(value)||!Object.prototype.hasOwnProperty.call(value,key))return {present:false};
+    value=value[key];
+  }
+  return {present:true,value};
+}
+function recycleComparable(value){
+  if(Array.isArray(value))return value.map(recycleComparable);
+  if(!recyclePlain(value))return value;
+  // IDs generated when a legacy stock image migrates are not user edits.
+  if(value.kind==='image'&&typeof value.src==='string'){
+    const copy={...value};delete copy.id;return copy;
+  }
+  return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,recycleComparable(v)]));
+}
+function recycleIsRemoved(before,after){
+  if(after===undefined)return before!==undefined;
+  if(typeof before==='string')return before!==''&&after==='';
+  if(Array.isArray(before)&&Array.isArray(after))return before.some(v=>!after.some(w=>recycleEqual(v,w)));
+  return false;
+}
+function collectRecycleEntry(before,after,preset,title,includeChanged=false){
+  const patches=[];
+  function walk(a,b,p,path){
+    if(!recycleSafePath(path)||recycleEqual(a,b)||recycleEqual(recycleComparable(a),recycleComparable(p)))return;
+    if(recyclePlain(a)&&recyclePlain(b)){
+      for(const k of Object.keys(a))walk(a[k],Object.prototype.hasOwnProperty.call(b,k)?b[k]:undefined,recyclePlain(p)&&Object.prototype.hasOwnProperty.call(p,k)?p[k]:undefined,[...path,k]);
+      return;
+    }
+    if(!recycleIsRemoved(a,b)&&!includeChanged)return;
+    if(Array.isArray(a)&&Array.isArray(b)){
+      // Restore an exact removed subset, excluding any unchanged built-in item.
+      const remaining=b.map((v,i)=>({v,i,used:false}));
+      const removed=[];
+      a.forEach((v,index)=>{
+        const hit=remaining.find(x=>!x.used&&recycleEqual(v,x.v));
+        if(hit){hit.used=true;return;}
+        if(Array.isArray(p)&&p.some(w=>recycleEqual(recycleComparable(v),recycleComparable(w))))return;
+        removed.push({index,value:recycleClone(v)});
+      });
+      if(removed.length&&remaining.every(x=>x.used)){
+        patches.push({path,after:{present:true,value:recycleClone(b)},insert:removed});
+        return;
+      }
+      if(!removed.length)return;
+    }
+    patches.push({path,before:{present:a!==undefined,value:recycleClone(a)},after:{present:b!==undefined,value:recycleClone(b)}});
+  }
+  for(const k of ['gases','fieldDefs','fieldOrder','fieldImages','fieldAssets','photoDisplay','queryDisplay']){
+    if(Object.prototype.hasOwnProperty.call(before,k))walk(before[k],after[k],preset[k],[k]);
+  }
+  return {id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),title:String(title||'已刪除資料'),at:new Date().toISOString(),patches};
+}
+function restoreRecycleEntry(db,entry){
+  if(!entry||!Array.isArray(entry.patches)||!entry.patches.length)throw new Error('回收資料無效');
+  const next=recycleClone(db);
+  for(const p of entry.patches){
+    if(!recycleSafePath(p.path)||!p.after||!recycleEqual(recycleRead(next,p.path),p.after))throw new Error('與目前資料衝突，未還原或覆蓋任何資料');
+  }
+  for(const p of entry.patches){
+    let target=next;
+    for(const k of p.path.slice(0,-1)){
+      if(!Object.prototype.hasOwnProperty.call(target,k))target[k]={};
+      if(!recyclePlain(target[k]))throw new Error('與目前資料衝突');
+      target=target[k];
+    }
+    const key=p.path.at(-1);
+    if(Array.isArray(p.insert)){
+      if(!Array.isArray(target[key]))throw new Error('與目前資料衝突');
+      const restored=recycleClone(target[key]); for(const item of p.insert){if(!Number.isInteger(item.index)||item.index<0)throw new Error('回收資料無效');restored.splice(item.index,0,recycleClone(item.value));}
+      target[key]=restored;
+    }else if(p.before?.present)target[key]=recycleClone(p.before.value);
+    else delete target[key];
+  }
+  return next;
+}
+/* RECYCLE_CORE_END */
+
+function recycleListEntries(){return Array.isArray(DB.recycleEntries)?DB.recycleEntries:[];}
+function rememberRecycle(before,title,includeChanged=false){
+  const entry=collectRecycleEntry(before,DB,normalizeDB(cloneForStorage(PRESET)),title,includeChanged);
+  if(!entry.patches.length)return false;
+  DB.recycleEntries=[entry,...recycleListEntries()];
+  DB.recycleChangedAt=new Date().toISOString();
+  return true;
+}
+function renderRecycle(){
+  const el=document.getElementById('recycleList'); if(!el)return;
+  const entries=recycleListEntries();
+  el.replaceChildren();
+  if(!entries.length){el.textContent='目前沒有回收資料';return;}
+  for(const entry of entries){
+    const row=document.createElement('div'); row.className='recycle-row';
+    const details=document.createElement('div');details.textContent=entry.title+' ｜ '+new Date(entry.at).toLocaleString('zh-TW');
+    const buttons=document.createElement('div');buttons.className='flex';
+    for(const [label,action] of [['還原','restore'],['永久刪除','purge']]){
+      const b=document.createElement('button');b.type='button';b.className='btn '+(action==='purge'?'danger':'');b.textContent=label;b.dataset.recycleAction=action;b.dataset.recycleId=entry.id;buttons.append(b);
+    }
+    row.append(details,buttons);el.append(row);
+  }
+}
+function recycleRefresh(){refreshDatalists();renderTable();runSearch();renderRecycle();}
+async function handleRecycleClick(e){
+  const b=e.target.closest('button[data-recycle-action]');if(!b||b.disabled)return;
+  const entry=recycleListEntries().find(v=>v.id===b.dataset.recycleId);if(!entry)return;
+  const old=cloneForStorage(DB);
+  if(b.dataset.recycleAction==='purge'){
+    if(!confirm('確定永久刪除「'+entry.title+'」？此動作無法還原。'))return;
+  }else{
+    if(!confirm('將這筆回收資料還原到原本位置？'))return;
+    try{DB=normalizeDB(restoreRecycleEntry(DB,entry));}
+    catch(err){alert(err.message);return;}
+  }
+  DB.recycleEntries=recycleListEntries().filter(v=>v.id!==entry.id);
+  DB.recycleChangedAt=new Date().toISOString();
+  if(!await saveDB()){DB=normalizeDB(old);alert('儲存失敗，回收資料未變更。');return;}
+  recycleRefresh();
+}
+function preserveRecycleOnReplace(incoming){
+  const current=recycleListEntries();
+  if(DB.recycleChangedAt||current.length){
+    // Old backups have no deletion history; explicit confirmation required before replacing live contents.
+    if(incoming.recycleChangedAt!==DB.recycleChangedAt&&!confirm('此備份與目前回收紀錄不同，可能重新帶入先前刪除的資料。確定覆蓋目前資料？'))return null;
+    if(incoming.recycleChangedAt!==DB.recycleChangedAt){
+      // Keep the current recoverable records; stale backups must not restore a purged trash entry.
+      incoming.recycleEntries=cloneForStorage(current);
+      incoming.recycleChangedAt=DB.recycleChangedAt;
+    }
+  }
+  return incoming;
+}
+document.getElementById('recycleList').addEventListener('click',handleRecycleClick);
+document.getElementById('recyclePanel').addEventListener('toggle',renderRecycle);
 
 function renderDeleteFieldPreview(){
   const pieces=getFieldOrder().map(fieldId=>`${getFieldLabel(fieldId)} ${getAllValuesForField(fieldId).length}`);
@@ -4182,6 +4329,7 @@ function renderDeleteSelectors(){
   }).join('');
   deleteFieldRows.innerHTML=rows;
   renderDeleteFieldPreview();
+  renderRecycle();
 }
 async function deleteFieldValue(fieldId,value){
   const target=String(value||'').trim();
@@ -4232,6 +4380,7 @@ async function deleteFieldValue(fieldId,value){
 
   rebuildDerivedFromGases();
   DB=normalizeDB(DB);
+  rememberRecycle(snapshot,'刪除：'+getFieldLabel(fieldId)+'｜'+target);
   if(!await saveDB()){
     DB=normalizeDB(snapshot);
     alert('儲存失敗：瀏覽器儲存空間不足或寫入失敗，已自動還原。');
@@ -6241,12 +6390,11 @@ async function loadDBFromIndexedDB(){
 }
 async function saveDB({silent=false}={}){
   const snapshot=cloneForStorage(DB);
-  saveLiteSnapshotToLocalStorage(snapshot);
 
   if(!('indexedDB' in window))return saveFullSnapshotToLocalStorage(snapshot);
 
   const idbOk=await queueSaveToIndexedDB(snapshot);
-  if(idbOk)return true;
+  if(idbOk){saveLiteSnapshotToLocalStorage(snapshot);return true;}
 
   const fallbackOk=saveFullSnapshotToLocalStorage(snapshot);
   if(!fallbackOk&&!silent){
@@ -6970,6 +7118,7 @@ imgManageGrid.addEventListener('click',async e=>{
   }
 
   let successMessage='';
+  const recycleBefore=cloneForStorage(DB);
   if(action==='delete-asset'){
     const assetId=String(btn.dataset.assetId||'').trim();
     const idx=assets.findIndex(item=>item.id===assetId);
@@ -7005,9 +7154,10 @@ imgManageGrid.addEventListener('click',async e=>{
 
   setTargetAssets(fieldId,target,assets);
   DB=normalizeDB(DB);
+  rememberRecycle(recycleBefore,'刪除照片或檔案頁｜'+target,true);
 
   if(!await saveDB()){
-    setTargetAssets(fieldId,target,prev);
+    DB=normalizeDB(recycleBefore);
     alert('儲存失敗：瀏覽器儲存空間不足或寫入失敗，無法刪除後寫入。');
     return;
   }
@@ -7092,11 +7242,13 @@ btnClearImgs.addEventListener('click',async ()=>{
 
   if(!confirm(`清除「${target}」的全部照片與檔案頁面（PDF/Word/PPT）？`))return;
 
+  const recycleBefore=cloneForStorage(DB);
   prev.filter(item=>item.kind==='pdf').forEach(item=>releasePdfAssetObjectUrl(item.id));
   setTargetAssets(fieldId,target,[]);
   DB=normalizeDB(DB);
+  rememberRecycle(recycleBefore,'刪除全部照片與檔案｜'+target);
   if(!await saveDB()){
-    setTargetAssets(fieldId,target,prev);
+    DB=normalizeDB(recycleBefore);
     alert('儲存失敗：瀏覽器儲存空間不足或寫入失敗，無法清除後寫入。');
     return;
   }
@@ -7197,6 +7349,7 @@ btnCancelOverview.addEventListener('click',()=>{
   renderTable();
 });
 btnSaveOverview.addEventListener('click',async ()=>{
+  const recycleBefore=cloneForStorage(DB);
   const rows=[...document.querySelectorAll('#tableWrap tbody tr[data-edit-row]')];
   const nextGases={};
 
@@ -7234,7 +7387,9 @@ btnSaveOverview.addEventListener('click',async ()=>{
   DB.gases=nextGases;
   rebuildDerivedFromGases();
   DB=normalizeDB(DB);
+  rememberRecycle(recycleBefore,'資料總覽刪除');
   if(!await saveDB()){
+    DB=normalizeDB(recycleBefore);
     alert('儲存失敗：瀏覽器儲存空間不足或寫入失敗，請先整理部分照片後再試。');
     return;
   }
@@ -7347,7 +7502,9 @@ document.getElementById('fileIn').addEventListener('change',e=>{
       ))?rawIncoming.db:rawIncoming;
 
       clearPdfObjectUrlCache();
-      DB=normalizeDB(incoming);
+      const guarded=preserveRecycleOnReplace(normalizeDB(incoming));
+      if(!guarded)return;
+      DB=guarded;
       const ok=await saveDB();
       refreshDatalists();
       renderTable();
@@ -7369,7 +7526,11 @@ document.getElementById('fileIn').addEventListener('change',e=>{
 document.getElementById('btnPreset').addEventListener('click',async ()=>{
   if(!confirm('還原內建預設？將覆蓋目前本機資料。'))return;
   clearPdfObjectUrlCache();
+  const recycleBefore=cloneForStorage(DB);
   DB=normalizeDB(JSON.parse(JSON.stringify(PRESET)));
+  DB.recycleEntries=recycleBefore.recycleEntries||[];
+  DB.recycleChangedAt=recycleBefore.recycleChangedAt;
+  rememberRecycle(recycleBefore,'還原預設前自建資料',true);
   const ok=await saveDB();
   refreshDatalists();
   renderTable();

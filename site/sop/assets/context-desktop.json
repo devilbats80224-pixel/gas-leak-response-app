@@ -1,7 +1,7 @@
 {
   "publicPresetOnly": true,
   "presetSHA": "7ef66ba7e628f8194d452d0abccd84377529b86f6f90cb5ffad23fb2198c744d",
-  "appHash": "667311a829d4267b070eb7e06edd42fa518a9d9080570c6cb44e0409f3be2a82",
+  "appHash": "a7606609d0d069f98fcae1721b27bbba5a7687ea450fb6f37912e5567a4d4991",
   "records": [
     {
       "filename": "context-desktop-main-start-01.png",
@@ -446,7 +446,7 @@
       "sha256": "b1311e50a918bfd2054cd85562f60a13eb09add151bdd6a57baa8e266fa01d21"
     },
     {
-      "filename": "context-desktop-query-display-01.png",
+      "filename": "context-desktop-query-display-07.png",
       "state": "query-display",
       "width": 1100,
       "height": 900,
@@ -539,7 +539,7 @@
       "sha256": "05a40e731cb78a334911bceaefb04410acb384ac7f024e7d2e11e98d542a12df"
     },
     {
-      "filename": "context-desktop-query-display-02.png",
+      "filename": "context-desktop-query-display-08.png",
       "state": "query-display",
       "width": 1100,
       "height": 900,
@@ -1171,7 +1171,7 @@
       "sha256": "c09704d9646db09b82e59348e22dcce10e154882adf957f45d136cc51bc7333b"
     },
     {
-      "filename": "context-desktop-photo-selection-03.png",
+      "filename": "context-desktop-photo-selection-16.png",
       "state": "photo-selection",
       "width": 1100,
       "height": 900,
@@ -1289,10 +1289,10 @@
           ]
         }
       ],
-      "sha256": "e921939ec01e8e1229d85689bd800c2c3c677d036cce30c952282c58573aa7d3"
+      "sha256": "6075d2171c1420c8981bba24aa6f1976f2a795c37e9b9f6a3ec9c5d733c0a933"
     },
     {
-      "filename": "context-desktop-photo-selection-04.png",
+      "filename": "context-desktop-photo-selection-17.png",
       "state": "photo-selection",
       "width": 1100,
       "height": 900,
@@ -1326,10 +1326,10 @@
           ]
         }
       ],
-      "sha256": "f0646d4f9e89a9614d4f93ac916673f5b435514c552af4af9c58ab4ebbe14cf3"
+      "sha256": "7297c10e143d886d0ad576dd19613c1ea95e5b2d29c945672d22660ecc627270"
     },
     {
-      "filename": "context-desktop-photo-actions-01.png",
+      "filename": "context-desktop-photo-actions-18.png",
       "state": "photo-actions",
       "width": 1100,
       "height": 900,
@@ -1419,10 +1419,10 @@
           ]
         }
       ],
-      "sha256": "4c48d8f17e5de79de3ecccf1c62e27d01a9517bb399c3651360e9b71f255a2fb"
+      "sha256": "1e89eec5da05c9e3ae2a09c03076875340ab4a39dbbb9125f22c5f257e83705b"
     },
     {
-      "filename": "context-desktop-photo-actions-02.png",
+      "filename": "context-desktop-photo-actions-19.png",
       "state": "photo-actions",
       "width": 1100,
       "height": 900,
@@ -1456,10 +1456,10 @@
           ]
         }
       ],
-      "sha256": "03d48be4d030472d52eb377b260fefa0b02b487abbfa496df24575027d0babf5"
+      "sha256": "b17aeae04e47eb8bcd173f676660a80e04cf9f729edb813f310a2dff86b0200d"
     },
     {
-      "filename": "context-desktop-image-viewer-18.png",
+      "filename": "context-desktop-image-viewer-20.png",
       "state": "image-viewer",
       "width": 1100,
       "height": 900,
@@ -1606,18 +1606,6 @@
         }
       ],
       "sha256": "666048ae75fc867d9956433ee68f548b3f22a9662882c7e28c6e18c6ece5e039"
-    }
-  ],
-  "captureSources": [
-    {
-      "artifact": 17985561118,
-      "manifestSHA": "24dbf73d1f2dc5d58b6e35f61276775bdedbf821e30bb2944874c2a9d78fb79f",
-      "selection": "except-photo-actions"
-    },
-    {
-      "artifact": 17986050604,
-      "manifestSHA": "e2f4a765aa7ede047fda293294069cd904c222c07d7d99259287ee255ce3ee2a",
-      "selection": "photo-actions"
     }
   ]
 }

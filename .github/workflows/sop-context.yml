@@ -1,7 +1,7 @@
 name: Targeted synthetic SOP context capture
 on:
   push:
-    branches: ['sop/contextual-operation-states', 'sop/full-control-visual-annotation']
+    branches: ['sop/contextual-operation-states', 'sop/full-control-visual-annotation', 'feat/local-recycle-20261229']
 permissions:
   contents: read
 jobs:
@@ -46,11 +46,16 @@ jobs:
           SOP_GUIDE_CAPTURE_DIR: ${{ runner.temp }}/context
           GUIDE_REVIEW_ONLY: ${{ contains(github.event.head_commit.message, '[guide-review-only]') }}
         run: |
-          if { test "$GITHUB_REF_NAME" != 'sop/full-control-visual-annotation' || test "$GUIDE_REVIEW_ONLY" = true; } && test -f site/sop/assets/context-desktop.json && test -f site/sop/assets/context-mobile.json; then
+          if { test "$GITHUB_REF_NAME" != 'feat/local-recycle-20261229' && test "$GITHUB_REF_NAME" != 'sop/full-control-visual-annotation' || test "$GUIDE_REVIEW_ONLY" = true; } && test -f site/sop/assets/context-desktop.json && test -f site/sop/assets/context-mobile.json; then
             node checks/context-guide-only.mjs
           else
             node checks/context-only.mjs
           fi
+      - name: Real recycle action and isolated SOP screenshot
+        env:
+          RECYCLE_CAPTURE_DIR: ${{ runner.temp }}/context
+          SOP_MOBILE: '0'
+        run: node checks/recycle-browser.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: context-desktop
@@ -78,11 +83,16 @@ jobs:
           SOP_GUIDE_CAPTURE_DIR: ${{ runner.temp }}/context
           GUIDE_REVIEW_ONLY: ${{ contains(github.event.head_commit.message, '[guide-review-only]') }}
         run: |
-          if { test "$GITHUB_REF_NAME" != 'sop/full-control-visual-annotation' || test "$GUIDE_REVIEW_ONLY" = true; } && test -f site/sop/assets/context-desktop.json && test -f site/sop/assets/context-mobile.json; then
+          if { test "$GITHUB_REF_NAME" != 'feat/local-recycle-20261229' && test "$GITHUB_REF_NAME" != 'sop/full-control-visual-annotation' || test "$GUIDE_REVIEW_ONLY" = true; } && test -f site/sop/assets/context-desktop.json && test -f site/sop/assets/context-mobile.json; then
             node checks/context-guide-only.mjs
           else
             node checks/context-only.mjs
           fi
+      - name: Real recycle action and isolated SOP screenshot
+        env:
+          RECYCLE_CAPTURE_DIR: ${{ runner.temp }}/context
+          SOP_MOBILE: '1'
+        run: node checks/recycle-browser.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: context-mobile

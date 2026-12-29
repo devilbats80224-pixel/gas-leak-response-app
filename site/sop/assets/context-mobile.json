@@ -1,7 +1,7 @@
 {
   "publicPresetOnly": true,
   "presetSHA": "7ef66ba7e628f8194d452d0abccd84377529b86f6f90cb5ffad23fb2198c744d",
-  "appHash": "667311a829d4267b070eb7e06edd42fa518a9d9080570c6cb44e0409f3be2a82",
+  "appHash": "a7606609d0d069f98fcae1721b27bbba5a7687ea450fb6f37912e5567a4d4991",
   "records": [
     {
       "filename": "context-mobile-main-start-01.png",
@@ -446,7 +446,7 @@
       "sha256": "6d1ed43bf4eb68d807de0199fbdf4be87219553578d2ef24e03c335b9a2b1bd6"
     },
     {
-      "filename": "context-mobile-query-display-01.png",
+      "filename": "context-mobile-query-display-07.png",
       "state": "query-display",
       "width": 390,
       "height": 664,
@@ -539,7 +539,7 @@
       "sha256": "d07a3e36bed90bfa57e96a5549fac186b9ff22f3d67f31beb4bbaa5b89706c3c"
     },
     {
-      "filename": "context-mobile-query-display-02.png",
+      "filename": "context-mobile-query-display-08.png",
       "state": "query-display",
       "width": 390,
       "height": 664,
@@ -1171,7 +1171,7 @@
       "sha256": "6c7b2267a2d3b933a5ac035e78ddaed0e9709b38efaf2fb8b7f8f873eddc61ce"
     },
     {
-      "filename": "context-mobile-photo-selection-03.png",
+      "filename": "context-mobile-photo-selection-16.png",
       "state": "photo-selection",
       "width": 390,
       "height": 664,
@@ -1292,7 +1292,7 @@
       "sha256": "babb0c6a5369175df51e398812b3577747969730cc830c52148b5a3d5a9389b0"
     },
     {
-      "filename": "context-mobile-photo-selection-04.png",
+      "filename": "context-mobile-photo-selection-17.png",
       "state": "photo-selection",
       "width": 390,
       "height": 664,
