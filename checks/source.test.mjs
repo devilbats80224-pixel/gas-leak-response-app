@@ -165,5 +165,7 @@ test('Pages deployment uses a unique attempt-scoped artifact and waits for exact
  assert.match(workflow,/steps\.pages_artifact\.outputs\.artifact_id/);
  assert.match(workflow,/Wait for the exact uploaded Pages artifact/);
  assert.match(workflow,/EXPECTED_ARTIFACT_ID/);
- assert.match(workflow,/\.id\|tostring/);
+ const gate=readFileSync(new URL('./pages-artifact-ready.sh',import.meta.url),'utf8');
+ assert.match(gate,/\.id\|tostring/);
+ assert.equal((workflow.match(/run: bash checks\/pages-artifact-ready\.sh/g)||[]).length,2);
 });
