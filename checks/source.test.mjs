@@ -124,3 +124,25 @@ test('per-gas query selection and relevant photo display field are explicit actu
  assert.match(capture,/input\[data-query-field="detectors"\]/);
  assert.match(capture,/select\[data-photo-field="detectors"\]/);
 });
+
+test('user-created removals enter recoverable trash, preset and cache do not; no stale overwrite',()=>{
+ const html=sources[0], code=html.match(/\/\* RECYCLE_CORE_START \*\/([\s\S]*?)\/\* RECYCLE_CORE_END \*\//)?.[1];
+ assert.ok(code,'missing recycle mechanism');
+ const ctx=vm.createContext({JSON,Date,Math,Set});
+ vm.runInContext(code,ctx);
+ const sample={gases:{PRESET:{note:'built-in'},OWN:{note:'user note'},KEEP:{note:'keep'}},fieldImages:{photo:{OWN:['preset-photo','own-photo']}},fieldOrder:['gas','photo']};
+ const preset={gases:{PRESET:{note:'built-in'}},fieldImages:{photo:{OWN:['preset-photo']}},fieldOrder:['gas','photo']};
+ const after={gases:{KEEP:{note:'keep'}},fieldImages:{photo:{OWN:['preset-photo']}},fieldOrder:['gas','photo']};
+ const entry=ctx.collectRecycleEntry(sample,after,preset,'Test');
+ assert.equal(entry.patches.length,2);
+ assert.equal(JSON.stringify(entry).includes('built-in'),false);
+ const later=JSON.parse(JSON.stringify(after));later.gases.KEEP.note='edited later';
+ const restored=ctx.restoreRecycleEntry(later,entry);
+ assert.equal(restored.gases.OWN.note,'user note');
+ assert.equal(restored.gases.KEEP.note,'edited later');
+ assert.equal(JSON.stringify(restored.fieldImages.photo.OWN),'["preset-photo","own-photo"]');
+ assert.equal(restored.gases.PRESET,undefined);
+ later.gases.OWN={note:'different'};
+ assert.throws(()=>ctx.restoreRecycleEntry(later,entry),/衝突/);
+ assert.ok(html.includes('id="recycleList"'));
+});
