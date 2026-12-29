@@ -58,7 +58,7 @@ test('actual startup code: preset never auto-persists; original legacy read and 
 
 test('exact paired primary capture provenance, original workflow controls and all current assets',()=>{
  const expected={"desktop":["輸入 1 輸入處","查詢","查詢結果：氣體、偵測器、CLPX 紙帶與備註","可量測其他氣體","展開資料總覽","編輯資料總覽","欄位管理","危害欄位設定","照片與檔案管理","匯出完整設定(JSON)","匯入並覆蓋","還原預設"],"mobile":["輸入 1","查詢","查詢結果：氣體、偵測器、CLPX 紙帶與備註","可量測其他氣體","展開資料總覽","編輯資料總覽","欄位管理","危害欄位設定","照片與檔案管理","匯出完整設定(JSON)","匯入並覆蓋","還原預設"]};
- const pins={desktop:'ec27f4c905489acbf35b09cbd44f9c055730d0906baef58ec9064f26731632de',mobile:'3f70b475ba961c8dd81d01cb203582acfda2d781b856b290f77e295d07064486'};
+ const pins={desktop:'467311659c2a5dba6dcefbf4783064e2565a25cc5a794542c87ce46c6351b452',mobile:'d2400af938cd2fde0bdbbece52b90a68111f611c59da4db4886b92b013ea68b5'};
  const allFiles=[];
  for(const d of ['desktop','mobile']){
   const bytes=readFileSync(new URL('sop/assets/context-'+d+'.json',root));
@@ -145,4 +145,15 @@ test('user-created removals enter recoverable trash, preset and cache do not; no
  later.gases.OWN={note:'different'};
  assert.throws(()=>ctx.restoreRecycleEntry(later,entry),/衝突/);
  assert.ok(html.includes('id="recycleList"'));
+});
+
+test('new recycle SOP screenshots are exact candidate captures with both named action bounds',()=>{
+ for(const d of ['desktop','mobile']){
+  const p=new URL('sop/recycle-assets/',root),m=JSON.parse(readFileSync(new URL('recycle-'+d+'.json',p))),b=readFileSync(new URL(m.filename,p));
+  assert.equal(createHash('sha256').update(b).digest('hex'),m.sha256);
+  const candidate=readFileSync(new URL('index.html',root));assert.equal(createHash('sha256').update(candidate).digest('hex'),m.appHash);
+  assert.equal(b.readUInt32BE(16),m.viewport.width);assert.equal(b.readUInt32BE(20),m.viewport.height);
+  for(const k of ['restore','purge']){const r=m.rects[k];assert.ok(r.x>=0&&r.y>=0&&r.x+r.width<=m.viewport.width+1&&r.y+r.height<=m.viewport.height+1);}
+  assert.match(read('sop/index.html'),new RegExp('recycle-assets/'+m.filename));
+ }
 });
