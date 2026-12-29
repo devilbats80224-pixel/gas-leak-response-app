@@ -63,7 +63,12 @@ jobs:
             export SOP_CAPTURE_DIR="$RUNNER_TEMP/synthetic-sop"
             echo "capture=true" >> "$GITHUB_OUTPUT"
           fi
-          node checks/recycle-browser.mjs
+          node checks/recycle-browser.mjs 2>&1 | tee "$RUNNER_TEMP/recycle.log" || {
+            printf '### Recycle regression failed\nExpected: isolated local deletion, reload, restore, confirmation and stale import guard.\nActual / first failure:\n```\n' >> "$GITHUB_STEP_SUMMARY"
+            head -100 "$RUNNER_TEMP/recycle.log" >> "$GITHUB_STEP_SUMMARY"
+            printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
           node checks/browser.mjs 2>&1 | tee "$RUNNER_TEMP/browser.log" || {
             printf '### Browser regression failed\nExpected: real isolated synthetic UI, existing storage and offline single-file route.\nActual / first failed assertion:\n```\n' >> "$GITHUB_STEP_SUMMARY"
             head -100 "$RUNNER_TEMP/browser.log" >> "$GITHUB_STEP_SUMMARY"
@@ -75,7 +80,12 @@ jobs:
           SOP_ANDROID: '1'
         run: |
           set -o pipefail
-          node checks/recycle-browser.mjs
+          node checks/recycle-browser.mjs 2>&1 | tee "$RUNNER_TEMP/recycle.log" || {
+            printf '### Recycle regression failed\nExpected: isolated local deletion, reload, restore, confirmation and stale import guard.\nActual / first failure:\n```\n' >> "$GITHUB_STEP_SUMMARY"
+            head -100 "$RUNNER_TEMP/recycle.log" >> "$GITHUB_STEP_SUMMARY"
+            printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
           node checks/browser.mjs 2>&1 | tee "$RUNNER_TEMP/android.log" || {
             printf '### Android mobile browser regression failed\nExpected: actual emulated Android Chromium app interactions and responsive viewport at 320,375,390,430px plus landscape.\nActual / first failed assertion:\n```\n' >> "$GITHUB_STEP_SUMMARY"
             head -100 "$RUNNER_TEMP/android.log" >> "$GITHUB_STEP_SUMMARY"
@@ -130,7 +140,12 @@ jobs:
             export SOP_GUIDE_CAPTURE_DIR="$RUNNER_TEMP/guide-review"
             echo "guide=true" >> "$GITHUB_OUTPUT"
           fi
-          node checks/recycle-browser.mjs
+          node checks/recycle-browser.mjs 2>&1 | tee "$RUNNER_TEMP/recycle.log" || {
+            printf '### Recycle regression failed\nExpected: isolated local deletion, reload, restore, confirmation and stale import guard.\nActual / first failure:\n```\n' >> "$GITHUB_STEP_SUMMARY"
+            head -100 "$RUNNER_TEMP/recycle.log" >> "$GITHUB_STEP_SUMMARY"
+            printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
           node checks/browser.mjs 2>&1 | tee "$RUNNER_TEMP/mobile.log" || {
             printf '### Mobile browser regression failed\nExpected: actual iPhone viewport WebKit app and self-contained offline path.\nActual / first failed assertion:\n```\n' >> "$GITHUB_STEP_SUMMARY"
             head -100 "$RUNNER_TEMP/mobile.log" >> "$GITHUB_STEP_SUMMARY"

@@ -7,7 +7,7 @@ import { resolve } from 'node:path';
 export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expectedFigures){
  const server=createServer((req,res)=>{
   const path=new URL(req.url,'http://127.0.0.1').pathname;
-  const file=path==='/sop/'?'sop/index.html':path==='/sop/guide.css'?'sop/guide.css':/^\/sop\/assets\/[a-z0-9-]+\.png$/.test(path)?path.slice(1):null;
+  const file=path==='/sop/'?'sop/index.html':path==='/sop/guide.css'?'sop/guide.css':(/^\/sop\/assets\/[a-z0-9-]+\.png$/.test(path)||/^\/sop\/recycle-assets\/recycle-(desktop|mobile)\.png$/.test(path))?path.slice(1):null;
   if(!file){res.writeHead(404);res.end();return;}
   try{res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'");res.setHeader('content-type',file.endsWith('.png')?'image/png':file.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8');res.end(readFileSync(resolve(site,file)));}
   catch{res.writeHead(404);res.end();}
@@ -26,6 +26,9 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
   await page.evaluate(async()=>{await Promise.all([...document.images].map(i=>i.decode()));});
   for(const width of mobile?[375,390,430]:[1280]){
    await page.setViewportSize({width,height:mobile?664:900});
+   assert.equal(await page.locator('.recycle-capture img').count(),2);
+   assert.equal(await page.locator('.recycle-capture span').count(),4);
+   assert.equal(await page.locator('.recycle-capture').evaluateAll(es=>es.every(e=>{const b=e.getBoundingClientRect();return b.width>0&&b.right<=innerWidth+1&&[...e.querySelectorAll('span')].every(s=>{const x=s.getBoundingClientRect();return x.width>0&&x.left>=b.left-1&&x.right<=b.right+1&&x.top>=b.top-1&&x.bottom<=b.bottom+1})})),true,'recycle guide images and red control boxes fit actual viewport');
    const result=await page.evaluate(()=>{
     const mistakes=[];const rect=(s)=>s.split(',').map(Number);
     const near=(a,b)=>Math.abs(a-b)<=1.0;
