@@ -157,3 +157,15 @@ test('new recycle SOP screenshots are exact candidate captures with both named a
   assert.match(read('sop/index.html'),new RegExp('recycle-assets/'+m.filename));
  }
 });
+
+test('Pages deployment uses a unique attempt-scoped artifact and waits for exact artifact metadata',()=>{
+ const workflow=readFileSync(new URL('../.github/workflows/pages.yml',import.meta.url),'utf8');
+ assert.match(workflow,/name: github-pages-\$\{\{ github\.run_attempt \}\}/);
+ assert.match(workflow,/artifact_name: github-pages-\$\{\{ github\.run_attempt \}\}/);
+ assert.match(workflow,/steps\.pages_artifact\.outputs\.artifact_id/);
+ assert.match(workflow,/Wait for the exact uploaded Pages artifact/);
+ assert.match(workflow,/EXPECTED_ARTIFACT_ID/);
+ const gate=readFileSync(new URL('./pages-artifact-ready.sh',import.meta.url),'utf8');
+ assert.match(gate,/\.id\|tostring/);
+ assert.equal((workflow.match(/run: bash checks\/pages-artifact-ready\.sh/g)||[]).length,2);
+});
