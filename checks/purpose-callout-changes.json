@@ -1,0 +1,472 @@
+[
+  {
+    "image": "assets/context-desktop-main-start-01.png",
+    "old": "輸入氣體",
+    "new": "輸入要查的氣體"
+  },
+  {
+    "image": "assets/context-desktop-main-start-01.png",
+    "old": "查詢",
+    "new": "查詢氣體資料"
+  },
+  {
+    "image": "assets/context-mobile-main-start-01.png",
+    "old": "輸入",
+    "new": "輸入要查的氣體"
+  },
+  {
+    "image": "assets/context-mobile-main-start-01.png",
+    "old": "查詢",
+    "new": "查詢氣體資料"
+  },
+  {
+    "image": "assets/context-desktop-main-result-02.png",
+    "old": "核對結果",
+    "new": "核對氣體查詢結果"
+  },
+  {
+    "image": "assets/context-desktop-main-other-03.png",
+    "old": "其他氣體",
+    "new": "查看其他關聯氣體"
+  },
+  {
+    "image": "assets/context-mobile-main-result-02.png",
+    "old": "核對",
+    "new": "核對氣體查詢結果"
+  },
+  {
+    "image": "assets/context-mobile-main-other-03.png",
+    "old": "其他",
+    "new": "查看其他關聯氣體"
+  },
+  {
+    "image": "assets/context-desktop-main-overview-04.png",
+    "old": "展開總覽",
+    "new": "查看全部氣體資料"
+  },
+  {
+    "image": "assets/context-desktop-main-management-05.png",
+    "old": "編輯資料",
+    "new": "修改氣體資料"
+  },
+  {
+    "image": "assets/context-desktop-main-management-05.png",
+    "old": "欄位管理",
+    "new": "管理查詢欄位"
+  },
+  {
+    "image": "assets/context-desktop-main-management-05.png",
+    "old": "附圖管理",
+    "new": "管理關聯圖片"
+  },
+  {
+    "image": "assets/context-desktop-main-management-05.png",
+    "old": "匯出設定",
+    "new": "下載完整設定備份"
+  },
+  {
+    "image": "assets/context-desktop-main-management-05.png",
+    "old": "匯入備份",
+    "new": "選擇要還原的備份"
+  },
+  {
+    "image": "assets/context-desktop-main-management-05.png",
+    "old": "還原預設",
+    "new": "恢復預設設定"
+  },
+  {
+    "image": "assets/context-mobile-main-overview-04.png",
+    "old": "展開",
+    "new": "查看全部氣體資料"
+  },
+  {
+    "image": "assets/context-mobile-main-management-05.png",
+    "old": "編輯",
+    "new": "修改氣體資料"
+  },
+  {
+    "image": "assets/context-mobile-main-management-05.png",
+    "old": "欄位",
+    "new": "管理查詢欄位"
+  },
+  {
+    "image": "assets/context-mobile-main-management-05.png",
+    "old": "附圖",
+    "new": "管理關聯圖片"
+  },
+  {
+    "image": "assets/context-mobile-main-management-05.png",
+    "old": "匯出",
+    "new": "下載完整設定備份"
+  },
+  {
+    "image": "assets/context-mobile-main-management-05.png",
+    "old": "匯入",
+    "new": "選擇要還原的備份"
+  },
+  {
+    "image": "assets/context-mobile-main-management-05.png",
+    "old": "還原",
+    "new": "恢復預設設定"
+  },
+  {
+    "image": "assets/context-desktop-query-actions-06.png",
+    "old": "清空查詢",
+    "new": "清除查詢內容"
+  },
+  {
+    "image": "assets/context-desktop-query-actions-06.png",
+    "old": "查詢管理",
+    "new": "管理查詢顯示"
+  },
+  {
+    "image": "assets/context-desktop-query-display-07.png",
+    "old": "套用氣體",
+    "new": "切換查詢氣體"
+  },
+  {
+    "image": "assets/context-desktop-query-display-07.png",
+    "old": "選顯示欄",
+    "new": "選擇顯示欄位"
+  },
+  {
+    "image": "assets/context-desktop-query-display-07.png",
+    "old": "關閉管理",
+    "new": "返回查詢頁面"
+  },
+  {
+    "image": "assets/context-desktop-query-display-08.png",
+    "old": "調整字體",
+    "new": "調整查詢字體"
+  },
+  {
+    "image": "assets/context-desktop-query-display-08.png",
+    "old": "重設字體",
+    "new": "恢復預設字體"
+  },
+  {
+    "image": "assets/context-mobile-query-actions-06.png",
+    "old": "清空查詢",
+    "new": "清除查詢內容"
+  },
+  {
+    "image": "assets/context-mobile-query-actions-06.png",
+    "old": "查詢管理",
+    "new": "管理查詢顯示"
+  },
+  {
+    "image": "assets/context-mobile-query-display-07.png",
+    "old": "套用氣體",
+    "new": "切換查詢氣體"
+  },
+  {
+    "image": "assets/context-mobile-query-display-07.png",
+    "old": "顯示",
+    "new": "選擇顯示欄位"
+  },
+  {
+    "image": "assets/context-mobile-query-display-07.png",
+    "old": "關閉",
+    "new": "返回查詢頁面"
+  },
+  {
+    "image": "assets/context-mobile-query-display-08.png",
+    "old": "調整字體",
+    "new": "調整查詢字體"
+  },
+  {
+    "image": "assets/context-mobile-query-display-08.png",
+    "old": "重設字體",
+    "new": "恢復預設字體"
+  },
+  {
+    "image": "assets/context-desktop-overview-actions-09.png",
+    "old": "新增空列",
+    "new": "新增氣體紀錄"
+  },
+  {
+    "image": "assets/context-desktop-overview-actions-09.png",
+    "old": "取消編輯",
+    "new": "取消未存修改"
+  },
+  {
+    "image": "assets/context-desktop-overview-actions-09.png",
+    "old": "儲存編輯",
+    "new": "儲存氣體資料"
+  },
+  {
+    "image": "assets/context-desktop-overview-row-10.png",
+    "old": "刪除列",
+    "new": "移除此筆氣體紀錄"
+  },
+  {
+    "image": "assets/context-mobile-overview-actions-09.png",
+    "old": "新增空列",
+    "new": "新增氣體紀錄"
+  },
+  {
+    "image": "assets/context-mobile-overview-actions-10.png",
+    "old": "取消",
+    "new": "取消未存修改"
+  },
+  {
+    "image": "assets/context-mobile-overview-actions-10.png",
+    "old": "儲存編輯",
+    "new": "儲存氣體資料"
+  },
+  {
+    "image": "assets/context-mobile-overview-row-11.png",
+    "old": "刪除列",
+    "new": "移除此筆氣體紀錄"
+  },
+  {
+    "image": "assets/context-desktop-field-create-11.png",
+    "old": "輸入欄名",
+    "new": "命名新欄位"
+  },
+  {
+    "image": "assets/context-desktop-field-create-11.png",
+    "old": "新增欄位",
+    "new": "加入查詢欄位"
+  },
+  {
+    "image": "assets/context-desktop-field-create-11.png",
+    "old": "套用設定",
+    "new": "儲存欄位設定"
+  },
+  {
+    "image": "assets/context-desktop-field-order-12.png",
+    "old": "排序",
+    "new": "拖曳調整欄位順序"
+  },
+  {
+    "image": "assets/context-desktop-field-order-12.png",
+    "old": "選型",
+    "new": "選擇欄位輸入方式"
+  },
+  {
+    "image": "assets/context-desktop-field-order-12.png",
+    "old": "選色",
+    "new": "設定欄位背景色"
+  },
+  {
+    "image": "assets/context-desktop-field-order-12.png",
+    "old": "清色",
+    "new": "清除欄位背景色"
+  },
+  {
+    "image": "assets/context-desktop-field-order-12.png",
+    "old": "刪除",
+    "new": "移除不需的欄位"
+  },
+  {
+    "image": "assets/context-desktop-field-values-13.png",
+    "old": "選欄位值",
+    "new": "選擇欄位既有內容"
+  },
+  {
+    "image": "assets/context-desktop-field-values-13.png",
+    "old": "刪除欄位值",
+    "new": "移除指定欄位值"
+  },
+  {
+    "image": "assets/context-desktop-field-values-14.png",
+    "old": "關閉管理",
+    "new": "返回查詢頁面"
+  },
+  {
+    "image": "assets/context-mobile-field-values-14.png",
+    "old": "選欄位值",
+    "new": "選擇欄位既有內容"
+  },
+  {
+    "image": "assets/context-mobile-field-values-14.png",
+    "old": "刪除欄位值",
+    "new": "移除指定欄位值"
+  },
+  {
+    "image": "assets/context-mobile-field-values-14.png",
+    "old": "關閉",
+    "new": "返回查詢頁面"
+  },
+  {
+    "image": "assets/context-desktop-photo-selection-15.png",
+    "old": "選照片欄",
+    "new": "指定照片關聯欄位"
+  },
+  {
+    "image": "assets/context-desktop-photo-selection-15.png",
+    "old": "選照片項",
+    "new": "選擇對應資料項目"
+  },
+  {
+    "image": "assets/context-desktop-photo-selection-15.png",
+    "old": "選附件",
+    "new": "選擇要關聯的圖片"
+  },
+  {
+    "image": "assets/context-desktop-photo-selection-15.png",
+    "old": "關閉管理",
+    "new": "返回查詢頁面"
+  },
+  {
+    "image": "assets/context-desktop-photo-selection-16.png",
+    "old": "選顯示欄",
+    "new": "選擇顯示欄位"
+  },
+  {
+    "image": "assets/context-desktop-photo-actions-17.png",
+    "old": "刪除圖片",
+    "new": "移除指定附圖"
+  },
+  {
+    "image": "assets/context-desktop-photo-actions-17.png",
+    "old": "勾選顯示",
+    "new": "選擇是否顯示照片"
+  },
+  {
+    "image": "assets/context-desktop-photo-actions-17.png",
+    "old": "調整裁切",
+    "new": "調整照片裁切範圍"
+  },
+  {
+    "image": "assets/context-desktop-photo-actions-18.png",
+    "old": "清除照片",
+    "new": "移除該項目附圖"
+  },
+  {
+    "image": "assets/context-mobile-photo-selection-15.png",
+    "old": "選欄",
+    "new": "指定照片關聯欄位"
+  },
+  {
+    "image": "assets/context-mobile-photo-selection-15.png",
+    "old": "選項",
+    "new": "選擇對應資料項目"
+  },
+  {
+    "image": "assets/context-mobile-photo-selection-15.png",
+    "old": "附件",
+    "new": "選擇要關聯的圖片"
+  },
+  {
+    "image": "assets/context-mobile-photo-selection-15.png",
+    "old": "關閉",
+    "new": "返回查詢頁面"
+  },
+  {
+    "image": "assets/context-mobile-photo-selection-16.png",
+    "old": "顯示",
+    "new": "選擇顯示欄位"
+  },
+  {
+    "image": "assets/context-mobile-photo-actions-17.png",
+    "old": "刪圖",
+    "new": "移除指定附圖"
+  },
+  {
+    "image": "assets/context-mobile-photo-actions-17.png",
+    "old": "勾選",
+    "new": "選擇是否顯示照片"
+  },
+  {
+    "image": "assets/context-mobile-photo-actions-17.png",
+    "old": "裁切",
+    "new": "調整照片裁切範圍"
+  },
+  {
+    "image": "assets/context-mobile-photo-actions-18.png",
+    "old": "清圖",
+    "new": "移除該項目附圖"
+  },
+  {
+    "image": "assets/context-desktop-image-viewer-19.png",
+    "old": "縮小圖片",
+    "new": "縮小預覽照片"
+  },
+  {
+    "image": "assets/context-desktop-image-viewer-19.png",
+    "old": "放大圖片",
+    "new": "放大預覽照片"
+  },
+  {
+    "image": "assets/context-desktop-image-viewer-19.png",
+    "old": "拖曳縮放",
+    "new": "拖曳調整圖片倍率"
+  },
+  {
+    "image": "assets/context-desktop-image-viewer-19.png",
+    "old": "重設縮放",
+    "new": "恢復原始預覽倍率"
+  },
+  {
+    "image": "assets/context-desktop-image-viewer-19.png",
+    "old": "關閉檢視",
+    "new": "關閉照片預覽"
+  },
+  {
+    "image": "assets/context-mobile-image-viewer-19.png",
+    "old": "縮小圖片",
+    "new": "縮小預覽照片"
+  },
+  {
+    "image": "assets/context-mobile-image-viewer-19.png",
+    "old": "放大圖片",
+    "new": "放大預覽照片"
+  },
+  {
+    "image": "assets/context-mobile-image-viewer-19.png",
+    "old": "拖曳縮放",
+    "new": "拖曳調整圖片倍率"
+  },
+  {
+    "image": "assets/context-mobile-image-viewer-19.png",
+    "old": "重設縮放",
+    "new": "恢復原始預覽倍率"
+  },
+  {
+    "image": "assets/context-mobile-image-viewer-19.png",
+    "old": "關閉",
+    "new": "關閉照片預覽"
+  },
+  {
+    "image": "assets/context-mobile-field-create-12.png",
+    "old": "欄名",
+    "new": "命名新欄位"
+  },
+  {
+    "image": "assets/context-mobile-field-create-12.png",
+    "old": "新增欄位",
+    "new": "建立欄位"
+  },
+  {
+    "image": "assets/context-mobile-field-create-12.png",
+    "old": "套用設定",
+    "new": "儲存欄位設定"
+  },
+  {
+    "image": "assets/context-mobile-field-order-13.png",
+    "old": "排序",
+    "new": "拖曳排序"
+  },
+  {
+    "image": "assets/context-mobile-field-order-13.png",
+    "old": "選型",
+    "new": "選擇輸入型"
+  },
+  {
+    "image": "assets/context-mobile-field-order-13.png",
+    "old": "刪除",
+    "new": "移除欄位"
+  },
+  {
+    "image": "assets/context-mobile-field-order-13.png",
+    "old": "選色",
+    "new": "選背景色"
+  },
+  {
+    "image": "assets/context-mobile-field-order-13.png",
+    "old": "清色",
+    "new": "清背景色"
+  }
+]
