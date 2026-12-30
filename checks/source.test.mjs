@@ -84,10 +84,10 @@ test('exact paired primary capture provenance, original workflow controls and al
 
 test('original image crop and exact named control rectangles; reject old broad/no-name outline',()=>{
  const root=new URL('../site/',import.meta.url),sop=readFileSync(new URL('sop/index.html',root),'utf8');
- assert.ok(verifyGuideSource(sop,root,9,38).boxes===94);
- assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,9,38));
- assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,9,38));
- assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,9,38));
+ assert.ok(verifyGuideSource(sop,root,9,39).boxes===94);
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,9,39));
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,9,39));
+ assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,9,39));
 });
 
 test('mobile query dialog separates accessible header and scrollable body',()=>{
@@ -172,17 +172,16 @@ test('Pages deployment uses a unique attempt-scoped artifact and waits for exact
 
 test('every actual operation image has its own adjacent actionable numbered instructions matching visible source boxes',()=>{
  const guide=read('sop/index.html'),figures=[...guide.matchAll(/<figure class="shot-panel"[^>]*>([\s\S]*?)<\/figure>/g)];
- assert.equal(figures.length,38);
+ assert.equal(figures.length,39);
  for(const [,figure] of figures){
   assert.doesNotMatch(figure,/data-plain="true"|data-group="main-management"/);
   const markers=[...figure.matchAll(/class="red-box" data-control="([^"]+)" data-rect="[^"]+" data-number="(\d+)"/g)];
   const captions=[...figure.matchAll(/<li data-instruction-for="([^"]+)" data-number="(\d+)"><b>\d+\.<\/b> <strong>[^<]+<\/strong>：([^<]+)<\/li>/g)];
   assert.deepEqual(captions.map(m=>[m[1],m[2]]),markers.map(m=>[m[1],m[2]]));
   assert.ok(captions.every(m=>m[3].trim().length>=10));
-  assert.match(figure,/<div class="annotation-frame">[\s\S]*?<div class="image-action-strip">[\s\S]*?<\/div><\/div><figcaption class="figure-guidance">/);
-  const strip=[...figure.matchAll(/<span class="image-action" data-action-for="([^"]+)" data-number="(\d+)"><b>\d+<\/b> ([^<]+)<\/span>/g)];
-  assert.deepEqual(strip.map(m=>[m[1],m[2]]),markers.map(m=>[m[1],m[2]]));
-  assert.ok(strip.every(m=>m[3].trim().length>=10));
+  const action=[...figure.matchAll(/<span class="adjacent-action" data-number="(\d+)">([^<]+)<\/span>/g)];
+  assert.deepEqual(action.map(m=>m[1]),markers.map(m=>m[2]));assert.ok(action.every(m=>m[2].length>=2));assert.doesNotMatch(figure,/class="image-action-strip"|side-action/);
+
  }
  assert.match(guide,/HNO3/);assert.match(guide,/禁水性.*?藍/s);
 });
@@ -194,5 +193,5 @@ test('real desktop native backup chooser and restored public data match original
  assert.deepEqual(r.captures.map(x=>x.kind),['native-open','native-file-path-entered','actual-import-confirmation','actual-restored-result']);
  for(const c of r.captures){const b=readFileSync(new URL(c.name,dir));assert.equal(createHash('sha256').update(b).digest('hex'),c.sha256);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[1440,1000]);assert.ok(guide.includes('native-picker-assets/'+c.name));}
  const fs=[...guide.matchAll(/<figure class="native-picker"[^>]*>([\s\S]*?)<\/figure>/g)];assert.equal(fs.length,4);
- for(const [,f] of fs){assert.ok(f.includes('class="image-action-strip"'));assert.equal((f.match(/class="native-red-box"/g)||[]).length,(f.match(/<span class="image-action"><b>\d+<\/b>/g)||[]).length)}
+ for(const [,f] of fs){assert.doesNotMatch(f,/image-action-strip|side-action/);assert.equal((f.match(/class="native-red-box"/g)||[]).length,(f.match(/<span class="adjacent-action" data-number="\d+">/g)||[]).length)}
 });

@@ -27,9 +27,9 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
   for(const width of mobile?[375,390,430]:[1280]){
    await page.setViewportSize({width,height:mobile?664:900});
    assert.equal(await page.locator('.recycle-capture img').count(),2);
-   assert.equal(await page.locator('.recycle-capture span').count(),4);
-   assert.equal(await page.locator('.recycle-capture').evaluateAll(es=>es.every(e=>{const b=e.getBoundingClientRect();return b.width>0&&b.right<=innerWidth+1&&[...e.querySelectorAll('span')].every(s=>{const x=s.getBoundingClientRect();return x.width>0&&x.left>=b.left-1&&x.right<=b.right+1&&x.top>=b.top-1&&x.bottom<=b.bottom+1})})),true,'recycle guide images and red control boxes fit actual viewport');
-   const native=await page.locator('figure.native-picker').evaluateAll(fs=>fs.length===4&&fs.every(f=>{const img=f.querySelector('img'),r=img.getBoundingClientRect(),a=f.querySelector('.image-action-strip').getBoundingClientRect();return img.naturalWidth===1440&&img.naturalHeight===1000&&a.top>=r.bottom&&a.right<=innerWidth+1&&[...f.querySelectorAll('.native-red-box')].every(e=>{const b=e.getBoundingClientRect();return b.left>=r.left&&b.right<=r.right&&b.top>=r.top&&b.bottom<=r.bottom})}));assert.ok(native,'real native chooser frames and red controls fit actual viewport');
+   assert.equal(await page.locator('.recycle-capture span:is(.recycle-restore,.recycle-purge)').count(),4);
+   assert.equal(await page.locator('.recycle-capture').evaluateAll(es=>es.every(e=>{const b=e.getBoundingClientRect();return b.width>0&&b.right<=innerWidth+1&&[...e.querySelectorAll('span:is(.recycle-restore,.recycle-purge)')].every(s=>{const x=s.getBoundingClientRect();return x.width>0&&x.left>=b.left-1&&x.right<=b.right+1&&x.top>=b.top-1&&x.bottom<=b.bottom+1})})),true,'recycle guide images and red control boxes fit actual viewport');
+   const native=await page.locator('figure.native-picker').evaluateAll(fs=>fs.length===4&&fs.every(f=>{const img=f.querySelector('img'),r=img.getBoundingClientRect(),a=[...f.querySelectorAll('.adjacent-action')];return img.naturalWidth===1440&&img.naturalHeight===1000&&a.length===f.querySelectorAll('.native-red-box').length&&[...f.querySelectorAll('.native-red-box'),...a].every(e=>{const b=e.getBoundingClientRect();return b.left>=r.left&&b.right<=r.right&&b.top>=r.top&&b.bottom<=r.bottom})}));assert.ok(native,'real native chooser frames and red controls fit actual viewport');
    const result=await page.evaluate(()=>{
     const mistakes=[];const rect=(s)=>s.split(',').map(Number);
     const near=(a,b)=>Math.abs(a-b)<=1.0;
@@ -42,8 +42,8 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
     }
     for(const f of figures){
      const id=f.dataset.figure,c=f.querySelector('.capture'),im=c.querySelector('img'),a=c.getBoundingClientRect(),b=im.getBoundingClientRect();
-     const frame=f.querySelector('.annotation-frame'),strip=frame?.querySelector('.image-action-strip'),z=strip?.getBoundingClientRect(),fr=frame?.getBoundingClientRect();
-     if(!z||!fr||z.top<a.bottom-.5||z.bottom>fr.bottom+.5||z.left<fr.left-.5||z.right>fr.right+.5||strip.children.length!==c.querySelectorAll('.red-box').length||getComputedStyle(strip).color!=='rgb(181, 0, 24)')mistakes.push(id+':red-action-words-inside-image-frame');
+     const actions=[...c.querySelectorAll('.adjacent-action')],marks=[...c.querySelectorAll('.red-box')];
+     if(actions.length!==marks.length||actions.some((e,i)=>{const z=e.getBoundingClientRect(),own=marks[i].getBoundingClientRect(),gap=Math.max(own.left-z.right,z.left-own.right,own.top-z.bottom,z.top-own.bottom,0);return e.dataset.number!==marks[i].dataset.number||z.left<a.left-.5||z.right>a.right+.5||z.top<a.top-.5||z.bottom>a.bottom+.5||gap>([...c.querySelectorAll('.action-leader')].some(l=>l.dataset.number===e.dataset.number)?120:40)||getComputedStyle(e).color!=='rgb(188, 0, 24)'||(innerWidth===390&&id.startsWith('mobile')&&parseFloat(getComputedStyle(e).fontSize)<12)}))mistakes.push(id+':red-action-beside-own-box');
      const [x,y,w,h]=rect(c.dataset.crop),[sw,sh]=rect(c.dataset.source),scale=a.width/w;
      if(a.width<=0||a.height<=0||b.width<=0||b.height<=0||im.naturalWidth!==sw||im.naturalHeight!==sh||!near(a.height,h*scale)||!near(b.width,sw*scale)||!near(b.height,sh*scale)||!near(b.left,a.left-x*scale)||!near(b.top,a.top-y*scale))mistakes.push(id+':crop');
      if(a.width<Math.min(w,f.clientWidth)-1||a.left<0||a.right>innerWidth+.5||getComputedStyle(c).overflow!=='hidden')mistakes.push(id+':phone-readable');
