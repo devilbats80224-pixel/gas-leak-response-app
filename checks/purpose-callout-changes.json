@@ -22,7 +22,7 @@
   {
     "image": "assets/context-desktop-main-result-02.png",
     "old": "核對結果",
-    "new": "核對氣體查詢結果"
+    "new": "未確認非無危害"
   },
   {
     "image": "assets/context-desktop-main-other-03.png",
@@ -32,7 +32,7 @@
   {
     "image": "assets/context-mobile-main-result-02.png",
     "old": "核對",
-    "new": "核對氣體查詢結果"
+    "new": "未確認非無危害"
   },
   {
     "image": "assets/context-mobile-main-other-03.png",

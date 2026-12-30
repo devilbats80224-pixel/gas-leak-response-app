@@ -195,3 +195,16 @@ test('real desktop native backup chooser and restored public data match original
  const fs=[...guide.matchAll(/<figure class="native-picker"[^>]*>([\s\S]*?)<\/figure>/g)];assert.equal(fs.length,4);
  for(const [,f] of fs){assert.doesNotMatch(f,/image-action-strip|side-action/);assert.equal((f.match(/class="native-red-box"/g)||[]).length,(f.match(/<span class="adjacent-action" data-number="\d+">/g)||[]).length)}
 });
+
+test('actual HNO3 result guide teaches unconfirmed hazard is not absent, on both original views',()=>{
+ const guide=read('sop/index.html');
+ for(const device of ['desktop','mobile']){
+  const name='context-'+device+'-main-result-02.png',manifest=JSON.parse(read('sop/assets/context-'+device+'.json'));
+  const source=manifest.records.find(r=>r.filename===name);assert.ok(source);
+  assert.equal(createHash('sha256').update(readFileSync(new URL('sop/assets/'+name,root))).digest('hex'),source.sha256);
+  const figure=[...guide.matchAll(/<figure class="shot-panel"[^>]*>([\s\S]*?)<\/figure>/g)].find(m=>m[1].includes(name))?.[1];assert.ok(figure);
+  assert.match(figure,/>未確認非無危害<\/span>/);
+  assert.match(figure,/禁水性、發火性均為「未確認」/);
+  assert.match(figure,/不代表沒有危害/);
+ }
+});
