@@ -7,7 +7,7 @@ import { resolve } from 'node:path';
 export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expectedFigures){
  const server=createServer((req,res)=>{
   const path=new URL(req.url,'http://127.0.0.1').pathname;
-  const file=path==='/sop/'?'sop/index.html':path==='/sop/guide.css'?'sop/guide.css':(/^\/sop\/assets\/[a-z0-9-]+\.png$/.test(path)||/^\/sop\/recycle-assets\/recycle-(desktop|mobile)\.png$/.test(path)||/^\/sop\/native-picker-assets\/native-backup-(open|selected|confirm|restored)\.png$/.test(path))?path.slice(1):null;
+  const file=path==='/sop/'?'sop/index.html':path==='/sop/mobile.html'?'sop/mobile.html':path==='/sop/guide.css'?'sop/guide.css':(/^\/sop\/assets\/[a-z0-9-]+\.png$/.test(path)||/^\/sop\/recycle-assets\/recycle-(desktop|mobile)\.png$/.test(path)||/^\/sop\/native-picker-assets\/native-backup-(open|selected|confirm|restored)\.png$/.test(path))?path.slice(1):null;
   if(!file){res.writeHead(404);res.end();return;}
   try{res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'");res.setHeader('content-type',file.endsWith('.png')?'image/png':file.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8');res.end(readFileSync(resolve(site,file)));}
   catch{res.writeHead(404);res.end();}
@@ -23,13 +23,24 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
   });
   const page=await context.newPage();
   await page.goto(origin+'/sop/');
+  assert.equal(await page.locator('.guide-mode a[aria-current=page]').innerText(),'電腦版');
+  assert.equal(await page.locator('img[src*=mobile]').count(),0);
+  await page.getByRole('link',{name:'手機版',exact:true}).click();
+  assert.equal(await page.locator('.guide-mode a[aria-current=page]').innerText(),'手機版');assert.equal(await page.locator('img[src*=desktop]').count(),0);
+  if(!mobile){await page.getByRole('link',{name:'電腦版',exact:true}).click();assert.equal(await page.locator('.guide-mode a[aria-current=page]').innerText(),'電腦版');}
   await page.evaluate(async()=>{await Promise.all([...document.images].map(i=>i.decode()));});
+  assert.equal(await page.locator('.guide-toc a').evaluateAll(as=>as.every(a=>document.getElementById(a.hash.slice(1)))),true,'separate actual topic TOC destinations');
+  if(!mobile){
+   const topics=await page.locator('.desktop-topic').evaluateAll(as=>as.every(a=>{const h=a.querySelector('h4'),o=a.querySelector('.topic-actions'),ims=[...a.querySelectorAll('img')];return h?.textContent.trim()&&o?.querySelector('li')&&ims.length>=1&&ims.length<=3&&o.getBoundingClientRect().bottom<=ims[0].getBoundingClientRect().top&&getComputedStyle(o).color==='rgb(23, 23, 23)'}));assert.ok(topics,'desktop black steps above 1–3 actual readable images');
+   if(process.env.SOP_GUIDE_CAPTURE_DIR){mkdirSync(process.env.SOP_GUIDE_CAPTURE_DIR,{recursive:true});await page.locator('.desktop-topic').first().screenshot({path:resolve(process.env.SOP_GUIDE_CAPTURE_DIR,'desktop-topic-first.png'),scale:'css'});}
+  }
+
   for(const width of mobile?[375,390,430]:[1280]){
    await page.setViewportSize({width,height:mobile?664:900});
-   assert.equal(await page.locator('.recycle-capture img').count(),2);
-   assert.equal(await page.locator('.recycle-capture span:is(.recycle-restore,.recycle-purge)').count(),4);
+   assert.equal(await page.locator('.recycle-capture img').count(),1);
+   assert.equal(await page.locator('.recycle-capture span:is(.recycle-restore,.recycle-purge)').count(),2);
    assert.equal(await page.locator('.recycle-capture').evaluateAll(es=>es.every(e=>{const b=e.getBoundingClientRect();return b.width>0&&b.right<=innerWidth+1&&[...e.querySelectorAll('span:is(.recycle-restore,.recycle-purge)')].every(s=>{const x=s.getBoundingClientRect();return x.width>0&&x.left>=b.left-1&&x.right<=b.right+1&&x.top>=b.top-1&&x.bottom<=b.bottom+1})})),true,'recycle guide images and red control boxes fit actual viewport');
-   const native=await page.locator('figure.native-picker').evaluateAll(fs=>fs.length===4&&fs.every(f=>{const img=f.querySelector('img'),r=img.getBoundingClientRect(),a=[...f.querySelectorAll('.adjacent-action')];return img.naturalWidth===1440&&img.naturalHeight===1000&&a.length===f.querySelectorAll('.native-red-box').length&&[...f.querySelectorAll('.native-red-box'),...a].every(e=>{const b=e.getBoundingClientRect();return b.left>=r.left&&b.right<=r.right&&b.top>=r.top&&b.bottom<=r.bottom})}));assert.ok(native,'real native chooser frames and red controls fit actual viewport');
+   const native=await page.locator('figure.native-picker').evaluateAll(fs=>fs.every(f=>{const img=f.querySelector('img'),r=img.getBoundingClientRect(),a=[...f.querySelectorAll('.adjacent-action')];return img.naturalWidth===1440&&img.naturalHeight===1000&&a.length===f.querySelectorAll('.native-red-box').length&&[...f.querySelectorAll('.native-red-box'),...a].every(e=>{const b=e.getBoundingClientRect();return b.left>=r.left&&b.right<=r.right&&b.top>=r.top&&b.bottom<=r.bottom})}));assert.equal(await page.locator('figure.native-picker').count(),mobile?0:4);assert.ok(native,'real native chooser frames and red controls fit actual viewport');
    const result=await page.evaluate(()=>{
     const mistakes=[];const rect=(s)=>s.split(',').map(Number);
     const near=(a,b)=>Math.abs(a-b)<=1.0;
@@ -38,7 +49,7 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
     if(document.documentElement.scrollWidth>innerWidth+1)mistakes.push('page-overflow');
     for(const step of document.querySelectorAll('.sop-step')){
      const names=[...step.querySelectorAll('h4.device-label')].map(e=>e.textContent.trim());
-     if(names.join('|')!=='電腦操作|手機操作')mistakes.push('device-headings');
+     if(names.length!==1||!['電腦操作','手機操作'].includes(names[0]))mistakes.push('device-headings');
     }
     for(const f of figures){
      const id=f.dataset.figure,c=f.querySelector('.capture'),im=c.querySelector('img'),a=c.getBoundingClientRect(),b=im.getBoundingClientRect();
@@ -58,7 +69,7 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
     }
     return {count:figures.length,boxes,mistakes,ids:figures.map(f=>f.dataset.figure)};
    });
-   assert.equal(result.count,expectedFigures);assert.ok(result.boxes>=result.count);
+   assert.equal(result.count,mobile?20:19);assert.ok(result.boxes>=result.count);
    assert.deepEqual(result.mistakes,[], 'actual guide geometry at '+width+'px');
    console.log('Actual guide crop / named red controls',width,'px',result.count,'figures',result.boxes,'boxes');
    // One temporary visual review artifact, only guide crops, not repeat app screenshots.

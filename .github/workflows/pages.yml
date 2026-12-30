@@ -22,7 +22,7 @@ jobs:
       - name: Source regression and deployable files
         run: |
           set -o pipefail
-          node --test checks/source.test.mjs 2>&1 | tee "$RUNNER_TEMP/source.log" || {
+          node --test checks/source.test.mjs checks/desktop-topic-guide.test.mjs 2>&1 | tee "$RUNNER_TEMP/source.log" || {
             printf '### Source regression failed\nExpected: checked standalone bundles, protected data, local storage compatibility.\nActual / first failed assertion:\n```\n' >> "$GITHUB_STEP_SUMMARY"
             head -100 "$RUNNER_TEMP/source.log" >> "$GITHUB_STEP_SUMMARY"
             printf '```\n' >> "$GITHUB_STEP_SUMMARY"
