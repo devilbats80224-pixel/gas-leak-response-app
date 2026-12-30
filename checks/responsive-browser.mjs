@@ -51,11 +51,6 @@ export async function verifyResponsiveApp(page,kind,device){
    await page.locator('#btnQueryManager').click();await page.locator('#queryManagerModal').waitFor({state:'visible'});
    await viewportProof(page,width,height,'query manager','#queryManagerModal .modal-card');
    await size(page,'#btnCloseQueryManagerModal',width);await page.locator('#btnCloseQueryManagerModal').click();
-   if(kind==='leak'){
-    await page.locator('#btnHazardSettings').click();await page.locator('#hazardSettingsModal').waitFor({state:'visible'});
-    await viewportProof(page,width,height,'settings dialog','#hazardSettingsModal .modal-card');
-    await page.locator('#btnCloseHazardSettingsModal').click();
-   }
    const table=page.locator('#tableWrap .table-scroll');
    if(!await table.isVisible())await page.locator('#btnToggleOverview').click();
    await table.waitFor({state:'visible'});await size(page,'#tableWrap .table-scroll',width);

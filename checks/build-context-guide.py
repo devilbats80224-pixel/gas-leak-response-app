@@ -6,7 +6,7 @@ root=Path(__file__).resolve().parents[1]
 site=root/'site'; assets=site/'sop/assets'; guide=site/'sop/index.html'; css=site/'sop/guide.css'
 source=guide.read_text()
 badge_positions=runpy.run_path(str(root/'checks/guide-annotation.py'))['badge_positions']
-states={1:['main-start'],2:['main-result','main-other'],3:['main-overview','main-management'],4:['query-actions','query-display'],5:['overview-actions','overview-row'],6:['field-create','field-order','field-values'],7:['photo-selection','photo-actions'],8:[],9:['image-viewer'],10:['field-display']}
+states={1:['main-start'],2:['main-result','main-other'],3:['main-overview','main-management'],4:['query-actions','query-display'],5:['overview-actions','overview-row'],6:['field-create','field-order','field-values'],7:['photo-selection','photo-actions'],8:[],9:['image-viewer']}
 meta={d:json.loads((assets/f'context-{d}.json').read_text()) for d in ('desktop','mobile')}
 for d,m in meta.items():
     assert m['publicPresetOnly'] and m['appHash']==hashlib.sha256((site/'index.html').read_bytes()).hexdigest()

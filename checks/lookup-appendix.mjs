@@ -17,7 +17,7 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
  await state('main-overview',['展開資料總覽','btnToggleOverview']);
  if(!(await loc('tableWrap').isVisible()))await click('btnToggleOverview');
  if(process.env.SOP_CONTEXT_PRIMARY_ONLY==='1'&&mobile)await loc('overviewTopRight').evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest'}));
- await state('main-management',['編輯資料總覽','btnEditOverview'],['欄位管理','btnFieldDelete'],['危害欄位設定','btnHazardSettings'],['照片與檔案管理','btnPhotoManager'],['匯出完整設定(JSON)','btnExportFull'],['匯入並覆蓋','btnImport'],['還原預設','btnPreset']);
+ await state('main-management',['編輯資料總覽','btnEditOverview'],['欄位管理','btnFieldDelete'],['照片與檔案管理','btnPhotoManager'],['匯出完整設定(JSON)','btnExportFull'],['匯入並覆蓋','btnImport'],['還原預設','btnPreset']);
 
  if(process.env.SOP_CONTEXT_PRIMARY_ONLY==='1'){context.finish();return;}
  await state('query-actions',['清空查詢 ↻','btnResetSearch'],['查詢管理','btnQueryManager']);
@@ -42,7 +42,7 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
  await shot('field-name','新增欄位名稱','newFieldName');await loc('newFieldName').fill('合成欄位');
  await shot('add-field','新增欄位','btnAddField');await click('btnAddField');
  const row=loc('fieldManagerList').locator('.field-manager-row').filter({has:page.locator('input[value="合成欄位"]')});
- await row.waitFor();await state('field-order',['拖曳欄位排序',row.locator('[data-role=drag]')],['欄位輸入方式',row.locator('select[data-role=type]')],['刪除欄位',row.getByRole('button',{name:'刪除',exact:true})]);await capture('field-up','拖曳欄位排序',row.locator('[data-role=drag]'));await row.locator('[data-role=drag]').focus();await page.keyboard.press('ArrowUp');
+ await row.waitFor();await state('field-order',['拖曳欄位排序',row.locator('[data-role=drag]')],['欄位輸入方式',row.locator('select[data-role=type]')],['背景色',row.locator('input[data-role=color]')],['刪除欄位',row.getByRole('button',{name:'刪除',exact:true})]);await capture('field-up','拖曳欄位排序',row.locator('[data-role=drag]'));await row.locator('[data-role=drag]').focus();await page.keyboard.press('ArrowUp');
  await capture('field-down','欄位輸入方式',row.locator('select[data-role=type]'));await row.locator('[data-role=drag]').focus();await page.keyboard.press('ArrowDown');
  await capture('field-remove','刪除欄位',row.getByRole('button',{name:'刪除',exact:true}));await row.getByRole('button',{name:'刪除',exact:true}).click();
  await loc('newFieldName').fill('合成欄位');await click('btnAddField');
@@ -54,14 +54,6 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
  await capture('field-value','欄位內容下拉選擇',valueChoice);
  await capture('field-delete-value','刪除所選欄位內容',loc('deleteFieldRows').locator('.btn-delete-value').first());
  await shot('field-close','關閉欄位管理','btnCloseFieldDeleteModal');await click('btnCloseFieldDeleteModal');
- if(kind==='leak'){
-  await click('btnHazardSettings');
-  await state('field-display',['查詢結果顏色顯示選項',loc('hazardColorizeToggle').locator('..')],['套用設定','btnSaveHazardSettings'],['關閉欄位顯示設定','btnCloseHazardSettingsModal']);
-  await capture('hazard-display','查詢結果顏色顯示選項',loc('hazardColorizeToggle').locator('..'));
-  await shot('hazard-apply','套用設定','btnSaveHazardSettings');const updated=page.waitForEvent('dialog',d=>d.type()==='alert');await click('btnSaveHazardSettings');assert.equal((await updated).message(),'危害欄位設定已更新');
-  await loc('hazardSettingsModal').waitFor({state:'hidden'});await click('btnHazardSettings');await loc('hazardSettingsModal').waitFor({state:'visible'});
-  await shot('hazard-close','關閉欄位顯示設定','btnCloseHazardSettingsModal');await click('btnCloseHazardSettingsModal');
- }
  await click('btnPhotoManager');await loc('photoModal').waitFor();
  await shot('photo-field','照片管理欄位','selPhotoType');await shot('photo-target','照片管理項目','selPhotoTarget');
  const display=loc('photoFieldSettingList').locator('select').first();

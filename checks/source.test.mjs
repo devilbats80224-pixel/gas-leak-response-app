@@ -57,8 +57,8 @@ test('actual startup code: preset never auto-persists; original legacy read and 
 });
 
 test('exact paired primary capture provenance, original workflow controls and all current assets',()=>{
- const expected={"desktop":["輸入 1 輸入處","查詢","查詢結果：氣體、偵測器、CLPX 紙帶與備註","可量測其他氣體","展開資料總覽","編輯資料總覽","欄位管理","危害欄位設定","照片與檔案管理","匯出完整設定(JSON)","匯入並覆蓋","還原預設"],"mobile":["輸入 1","查詢","查詢結果：氣體、偵測器、CLPX 紙帶與備註","可量測其他氣體","展開資料總覽","編輯資料總覽","欄位管理","危害欄位設定","照片與檔案管理","匯出完整設定(JSON)","匯入並覆蓋","還原預設"]};
- const pins={desktop:'254369f2e791a443273db538f2d185c01f8e57997601c163f7eb590c6d579ca8',mobile:'dc2b0bc216a4e5dd64b1880fbbb4634e3b0716e597a7339e39b68ec3fb807bb5'};
+ const expected={"desktop":["輸入 1 輸入處","查詢","查詢結果：氣體、偵測器、CLPX 紙帶與備註","可量測其他氣體","展開資料總覽","編輯資料總覽","欄位管理","照片與檔案管理","匯出完整設定(JSON)","匯入並覆蓋","還原預設"],"mobile":["輸入 1","查詢","查詢結果：氣體、偵測器、CLPX 紙帶與備註","可量測其他氣體","展開資料總覽","編輯資料總覽","欄位管理","照片與檔案管理","匯出完整設定(JSON)","匯入並覆蓋","還原預設"]};
+ const pins={desktop:'001aa862a02f18d7bba6e712553533b4f5762746d99b23f52a9705e016588070',mobile:'96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d'};
  const allFiles=[];
  for(const d of ['desktop','mobile']){
   const bytes=readFileSync(new URL('sop/assets/context-'+d+'.json',root));
@@ -67,7 +67,7 @@ test('exact paired primary capture provenance, original workflow controls and al
   const main=m.records.filter(e=>e.state.startsWith('main-'));
   const result=main.filter(e=>e.state==='main-result');assert.equal(result.length,1);assert.equal(result[0].marks.length,1);assert.equal(result[0].marks[0].passive,true);assert.ok(!m.records.some(e=>e.state.startsWith('pdf-')));
   if(d==='mobile'){
-   const group=main.filter(e=>e.state==='main-management');assert.equal(group.length,1,'seven visible management controls in one real mobile state');
+   const group=main.filter(e=>e.state==='main-management');assert.equal(group.length,1,'six visible management controls in one real mobile state');
    for(const v of group[0].marks){const [l,t,r,b]=v.clipRect,[x,y,w,h]=v.sourceRect;assert.ok(x>=l-.01&&y>=t-.01&&x+w<=r+.01&&y+h<=b+.01);}
   }
   assert.deepEqual(main.flatMap(e=>e.marks.map(v=>v.control)).sort(),expected[d].sort(),'every original primary control in actual '+d+' capture');
@@ -84,10 +84,10 @@ test('exact paired primary capture provenance, original workflow controls and al
 
 test('original image crop and exact named control rectangles; reject old broad/no-name outline',()=>{
  const root=new URL('../site/',import.meta.url),sop=readFileSync(new URL('sop/index.html',root),'utf8');
- assert.ok(verifyGuideSource(sop,root,10,40).boxes===86);
- assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,10,40));
- assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,10,40));
- assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,10,40));
+ assert.ok(verifyGuideSource(sop,root,9,38).boxes===84);
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,9,38));
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,9,38));
+ assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,9,38));
 });
 
 test('mobile query dialog separates accessible header and scrollable body',()=>{
@@ -98,7 +98,7 @@ test('mobile query dialog separates accessible header and scrollable body',()=>{
  assert.match(app,/<div id="queryManagerModal"[^>]*>[\s\S]*?id="btnCloseQueryManagerModal"[\s\S]*?<div class="modal-scroll-body">/);
 });
 
-test('all currently available real controls use genuine paired operation states; PDF controls remain documented but absent in preset',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,["清空查詢 ↻", "查詢管理", "套用氣體", "查詢顯示欄位", "關閉查詢管理", "查詢結果字體大小", "重設字體", "新增空白列", "取消編輯", "儲存總覽編輯", "刪除總覽列", "新增欄位名稱", "新增欄位", "套用欄位設定", "拖曳欄位排序", "欄位輸入方式", "刪除欄位", "欄位內容下拉選擇", "刪除所選欄位內容", "關閉欄位管理", "查詢結果顏色顯示選項", "套用設定", "關閉欄位顯示設定", "照片管理欄位", "照片管理項目", "照片顯示欄位設定", "選擇本機圖片／附件", "關閉照片管理", "刪除單張圖片", "圖片顯示勾選", "圖片裁切範圍", "清除目前項目全部照片", "圖片縮小", "圖片放大", "圖片縮放滑桿", "圖片縮放重設", "關閉圖片檢視" ]),40);});
+test('all currently available real controls use genuine paired operation states; PDF controls remain documented but absent in preset',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,["清空查詢 ↻", "查詢管理", "套用氣體", "查詢顯示欄位", "關閉查詢管理", "查詢結果字體大小", "重設字體", "新增空白列", "取消編輯", "儲存總覽編輯", "刪除總覽列", "新增欄位名稱", "新增欄位", "套用欄位設定", "拖曳欄位排序", "欄位輸入方式", "背景色", "清除背景色", "刪除欄位", "欄位內容下拉選擇", "刪除所選欄位內容", "關閉欄位管理", "照片管理欄位", "照片管理項目", "照片顯示欄位設定", "選擇本機圖片／附件", "關閉照片管理", "刪除單張圖片", "圖片顯示勾選", "圖片裁切範圍", "清除目前項目全部照片", "圖片縮小", "圖片放大", "圖片縮放滑桿", "圖片縮放重設", "關閉圖片檢視" ]),38);});
 
 test('guide footer follows the complete appendix',()=>{const sop=read('sop/index.html');assert.ok(sop.indexOf('功能與按鈕詳解')<sop.indexOf('下載自含單檔 HTML'));assert.ok(sop.lastIndexOf('</section>')<sop.indexOf('下載自含單檔 HTML'));});
 

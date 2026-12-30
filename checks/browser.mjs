@@ -151,6 +151,6 @@ try{
 
  assert.deepEqual(offlineEgress,[],'local single-file made an external request');
  await offline.close();
- await verifyGuideBrowser(browser,site,mobile,mobileOpts,40);
+ await verifyGuideBrowser(browser,site,mobile,mobileOpts,38);
  console.log('Actual 35 public query rows / 26 notes / 6 displayed photos / 9 export mappings, retained storage, explicit restore, synthetic import and offline browser PASS');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}

@@ -1,7 +1,7 @@
 {
   "publicPresetOnly": true,
   "presetSHA": "7ef66ba7e628f8194d452d0abccd84377529b86f6f90cb5ffad23fb2198c744d",
-  "appHash": "59aa11b5876fd1cbf88166683dbe8dbab13a0a22342f5303a221942a37289c0b",
+  "appHash": "6bd1f8564f4d2c61dbe00da5461a84e28c477294fdd13d591c96197b3277ea78",
   "records": [
     {
       "filename": "context-desktop-main-start-01.png",
@@ -66,7 +66,7 @@
           ]
         }
       ],
-      "sha256": "f0ca50d0c2a4bd93fc503d8cf4e3fd023c4bb624016d21079efbdc6c0a663140"
+      "sha256": "671579ef743e8583c1212b21fbb8ac7320c191d104d09973cbd4869608118482"
     },
     {
       "filename": "context-desktop-main-result-02.png",
@@ -99,7 +99,7 @@
           "passive": true
         }
       ],
-      "sha256": "d1824aa5ad2a15803ab6011f54b800d38f5a532ff11cabdc3d71677567508033"
+      "sha256": "139d5c5ca267f9ae95c8c725b3375f136dd73c10e6cb4c4737aaaa686fb2345c"
     },
     {
       "filename": "context-desktop-main-other-03.png",
@@ -136,7 +136,7 @@
           ]
         }
       ],
-      "sha256": "da4deec0ad04520ac5d8db017d6dcd328852d11c843443c5fa09fb22cf49161f"
+      "sha256": "bc4ffdc41472060e5953e90a2b0ed7fc550bbffdf2f6cc5c041c075e1a488e84"
     },
     {
       "filename": "context-desktop-main-overview-04.png",
@@ -173,7 +173,7 @@
           ]
         }
       ],
-      "sha256": "80f720ea4cb39e97f637f75715553ac13f19c4b16e3c775d2e0029e9d5ddcb99"
+      "sha256": "017d88155e5297654bdc142f88a784c3412cc4dc22427362f7376dad4296c0ec"
     },
     {
       "filename": "context-desktop-main-management-05.png",
@@ -184,13 +184,13 @@
         {
           "control": "編輯資料總覽",
           "rect": [
-            242,
+            362,
             687,
             117,
             44
           ],
           "sourceRect": [
-            245.234375,
+            365.21875,
             690.703125,
             109.984375,
             37
@@ -212,43 +212,15 @@
         {
           "control": "欄位管理",
           "rect": [
-            362,
+            482,
             687,
             90,
             44
           ],
           "sourceRect": [
-            365.21875,
+            485.203125,
             690.703125,
             83.328125,
-            37
-          ],
-          "clipRect": [
-            0,
-            0,
-            1100,
-            900
-          ],
-          "hitCenterVerified": true,
-          "hitInnerCorners": [
-            true,
-            true,
-            true,
-            true
-          ]
-        },
-        {
-          "control": "危害欄位設定",
-          "rect": [
-            455,
-            687,
-            117,
-            44
-          ],
-          "sourceRect": [
-            458.546875,
-            690.703125,
-            109.984375,
             37
           ],
           "clipRect": [
@@ -378,7 +350,7 @@
           ]
         }
       ],
-      "sha256": "1837d74c2ce268fe7c0bc31c2fc4e570a375c4d3762438c3c6f33c3db42517be"
+      "sha256": "5236b91e955db5b32237ffc951cb2f1bb9f69b3c592a2aeecf5b24c6e2c9808f"
     },
     {
       "filename": "context-desktop-query-actions-06.png",
@@ -443,7 +415,7 @@
           ]
         }
       ],
-      "sha256": "21a6efb0c44c621ff523c8d9115c251910d5ffdf951c5e3a494d2e9875341790"
+      "sha256": "65637597cc34c0808b4d18b6918463bcaab603e21218c4d131fa9dba4ef24cfa"
     },
     {
       "filename": "context-desktop-query-display-07.png",
@@ -694,7 +666,7 @@
           ]
         }
       ],
-      "sha256": "396abc6abf23cf5e69dc1c5238b64291b2ddabed2b18f9368f7ad6b4938ad98f"
+      "sha256": "045831438802e2c3576c878b892f765c821ae53ff58d77c2dd1747541be974d5"
     },
     {
       "filename": "context-desktop-overview-row-10.png",
@@ -731,7 +703,7 @@
           ]
         }
       ],
-      "sha256": "c54fb3f5ab1c1afda7b02b74285e1c39a51b50b9d137f5b16f46f32841c5bb05"
+      "sha256": "91a2342e465e0bb9f6aa1a2ae1ca06d7d6160102032f4ba472a3b5296ee3801c"
     },
     {
       "filename": "context-desktop-field-create-11.png",
@@ -824,7 +796,7 @@
           ]
         }
       ],
-      "sha256": "ed17e0b19cef23469f35ce5e40b7bc7fab40debbde4a36cb61b4dc97538c6aab"
+      "sha256": "12fe5b20cddd8a358f823a8c6be5971c4be7fb5bf0c2d87cdb6cf9ad7287679a"
     },
     {
       "filename": "context-desktop-field-order-12.png",
@@ -836,13 +808,13 @@
           "control": "拖曳欄位排序",
           "rect": [
             117,
-            354,
+            250,
             50,
             50
           ],
           "sourceRect": [
             120,
-            357,
+            253,
             44,
             44
           ],
@@ -863,15 +835,71 @@
         {
           "control": "欄位輸入方式",
           "rect": [
-            825,
-            354,
+            751,
+            250,
             92,
             50
           ],
           "sourceRect": [
-            828,
-            357,
+            754,
+            253,
             86,
+            44
+          ],
+          "clipRect": [
+            91,
+            46,
+            1009,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "背景色",
+          "rect": [
+            845,
+            250,
+            46,
+            50
+          ],
+          "sourceRect": [
+            848,
+            253,
+            40,
+            44
+          ],
+          "clipRect": [
+            91,
+            46,
+            1009,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "清除背景色",
+          "rect": [
+            887,
+            250,
+            30,
+            50
+          ],
+          "sourceRect": [
+            890,
+            253,
+            24,
             44
           ],
           "clipRect": [
@@ -892,13 +920,13 @@
           "control": "刪除欄位",
           "rect": [
             919,
-            354,
+            250,
             64,
             50
           ],
           "sourceRect": [
             922,
-            357,
+            253,
             58,
             44
           ],
@@ -917,7 +945,7 @@
           ]
         }
       ],
-      "sha256": "abc6f99fc861a8433514b0b7dbc9c18bba20a034593e388ab68f77035d395b8f"
+      "sha256": "db369172bc44a1ba157b8a3239f7695ba47dd5a0702465774a4a9e7acd3f1b88"
     },
     {
       "filename": "context-desktop-field-values-13.png",
@@ -982,7 +1010,7 @@
           ]
         }
       ],
-      "sha256": "3e00d1f7a2e5f256996368c345334a586f61b10b2743ca3256a3765d64463bf0"
+      "sha256": "04643dc39918e97ae72f4b44357790d7dbe480c676a7601438ffde611f36d4af"
     },
     {
       "filename": "context-desktop-field-values-14.png",
@@ -1019,103 +1047,10 @@
           ]
         }
       ],
-      "sha256": "abc6f99fc861a8433514b0b7dbc9c18bba20a034593e388ab68f77035d395b8f"
+      "sha256": "db369172bc44a1ba157b8a3239f7695ba47dd5a0702465774a4a9e7acd3f1b88"
     },
     {
-      "filename": "context-desktop-field-display-15.png",
-      "state": "field-display",
-      "width": 1100,
-      "height": 900,
-      "marks": [
-        {
-          "control": "查詢結果顏色顯示選項",
-          "rect": [
-            269,
-            451,
-            562,
-            44
-          ],
-          "sourceRect": [
-            272,
-            454.5,
-            556,
-            37
-          ],
-          "clipRect": [
-            241,
-            326.5,
-            859,
-            573.5
-          ],
-          "hitCenterVerified": true,
-          "hitInnerCorners": [
-            true,
-            true,
-            true,
-            true
-          ]
-        },
-        {
-          "control": "套用設定",
-          "rect": [
-            254,
-            519,
-            88,
-            42
-          ],
-          "sourceRect": [
-            257,
-            522.5,
-            81.328125,
-            35
-          ],
-          "clipRect": [
-            241,
-            326.5,
-            859,
-            573.5
-          ],
-          "hitCenterVerified": true,
-          "hitInnerCorners": [
-            true,
-            true,
-            true,
-            true
-          ]
-        },
-        {
-          "control": "關閉欄位顯示設定",
-          "rect": [
-            783,
-            339,
-            63,
-            44
-          ],
-          "sourceRect": [
-            786.328125,
-            342.5,
-            56.671875,
-            37
-          ],
-          "clipRect": [
-            241,
-            326.5,
-            859,
-            573.5
-          ],
-          "hitCenterVerified": true,
-          "hitInnerCorners": [
-            true,
-            true,
-            true,
-            true
-          ]
-        }
-      ],
-      "sha256": "bf833e5a3c912ed7abce8a8511f80819682f19e8d6bf814a47632f09972058cf"
-    },
-    {
-      "filename": "context-desktop-photo-selection-16.png",
+      "filename": "context-desktop-photo-selection-15.png",
       "state": "photo-selection",
       "width": 1100,
       "height": 900,
@@ -1236,7 +1171,7 @@
       "sha256": "f4a314bf506f34bdfc37959c67104ebbcba699dc58cc5a45b34ba4e229364cfa"
     },
     {
-      "filename": "context-desktop-photo-selection-17.png",
+      "filename": "context-desktop-photo-selection-16.png",
       "state": "photo-selection",
       "width": 1100,
       "height": 900,
@@ -1273,7 +1208,7 @@
       "sha256": "0e76ad5b716eab55de579ee1054bc37adfcf4e5eb1f3824527e5e290ed3cfdfd"
     },
     {
-      "filename": "context-desktop-photo-actions-18.png",
+      "filename": "context-desktop-photo-actions-17.png",
       "state": "photo-actions",
       "width": 1100,
       "height": 900,
@@ -1366,7 +1301,7 @@
       "sha256": "8208b6788c7cd772193cdd3eb79750f662d270ac2a45eb5c503add79a6e97b68"
     },
     {
-      "filename": "context-desktop-photo-actions-19.png",
+      "filename": "context-desktop-photo-actions-18.png",
       "state": "photo-actions",
       "width": 1100,
       "height": 900,
@@ -1403,7 +1338,7 @@
       "sha256": "cf25b21ff092dea60595f67ed9117259f09909db6fd90274981c85c6f5dc9a37"
     },
     {
-      "filename": "context-desktop-image-viewer-20.png",
+      "filename": "context-desktop-image-viewer-19.png",
       "state": "image-viewer",
       "width": 1100,
       "height": 900,
