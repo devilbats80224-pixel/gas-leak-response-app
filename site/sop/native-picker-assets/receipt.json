@@ -1,0 +1,57 @@
+{
+  "schema": "gas-leak-actual-native-chooser-v1",
+  "appSHA": "6bd1f8564f4d2c61dbe00da5461a84e28c477294fdd13d591c96197b3277ea78",
+  "publicPresetOnly": true,
+  "isolatedHome": true,
+  "noPrivateFiles": true,
+  "captures": [
+    {
+      "name": "native-backup-open.png",
+      "kind": "native-open",
+      "sha256": "b5492910c6633917c4d584df5a25561a04501428fb8b440f7ae695c9b0c11385",
+      "bytes": 65633,
+      "width": 1440,
+      "height": 1000,
+      "windowTitle": "Open File",
+      "windowGeometry": "WINDOW=6291463\nX=159\nY=117\nWIDTH=1124\nHEIGHT=822\nSCREEN=0"
+    },
+    {
+      "name": "native-backup-selected.png",
+      "kind": "native-file-path-entered",
+      "sha256": "69d169965339ba2540242a2dea828f894f00851893c6d900a90684a189922942",
+      "bytes": 66812,
+      "width": 1440,
+      "height": 1000,
+      "windowTitle": "Open File",
+      "windowGeometry": "WINDOW=6291463\nX=159\nY=117\nWIDTH=1124\nHEIGHT=822\nSCREEN=0"
+    },
+    {
+      "name": "native-backup-confirm.png",
+      "kind": "actual-import-confirmation",
+      "sha256": "b221362ea2e6690058d054b6809f2701d05eb16e6ae1e2f738246f57ede4e905",
+      "bytes": 163515,
+      "width": 1440,
+      "height": 1000,
+      "windowTitle": "氣體洩漏應變 - Google Chrome for Testing",
+      "windowGeometry": "WINDOW=4194307\nX=1\nY=1\nWIDTH=1439\nHEIGHT=999\nSCREEN=0"
+    },
+    {
+      "name": "native-backup-restored.png",
+      "kind": "actual-restored-result",
+      "sha256": "49bf9a61fe9a04aa8f4685def65ffbe813431f9fa28f2b1500f04f9d6b744c85",
+      "bytes": 172971,
+      "width": 1440,
+      "height": 1000,
+      "windowTitle": "氣體洩漏應變 - Google Chrome for Testing",
+      "windowGeometry": "WINDOW=4194307\nX=1\nY=1\nWIDTH=1439\nHEIGHT=999\nSCREEN=0"
+    }
+  ],
+  "actualBackupSHA": "b111ef30c505473919b9e41c3f8e39ff9636916ff567906c6ef1372144d0b70e",
+  "actualBackupBytes": 189728,
+  "actualFilename": "gas_leak_response_full_config.json",
+  "realNativeChooser": true,
+  "actualSelected": true,
+  "actualRestored": true,
+  "actualRestoredColor": "#f3dea0",
+  "actualOriginalNote": true
+}
