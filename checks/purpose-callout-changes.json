@@ -443,5 +443,30 @@
     "image": "assets/context-mobile-field-create-12.png",
     "old": "套用設定",
     "new": "儲存欄位設定"
+  },
+  {
+    "image": "assets/context-mobile-field-order-13.png",
+    "old": "排序",
+    "new": "拖曳排序"
+  },
+  {
+    "image": "assets/context-mobile-field-order-13.png",
+    "old": "選型",
+    "new": "選擇輸入型"
+  },
+  {
+    "image": "assets/context-mobile-field-order-13.png",
+    "old": "刪除",
+    "new": "移除欄位"
+  },
+  {
+    "image": "assets/context-mobile-field-order-13.png",
+    "old": "選色",
+    "new": "選背景色"
+  },
+  {
+    "image": "assets/context-mobile-field-order-13.png",
+    "old": "清色",
+    "new": "清背景色"
   }
 ]
