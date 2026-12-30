@@ -84,7 +84,7 @@ test('exact paired primary capture provenance, original workflow controls and al
 
 test('original image crop and exact named control rectangles; reject old broad/no-name outline',()=>{
  const root=new URL('../site/',import.meta.url),sop=readFileSync(new URL('sop/index.html',root),'utf8');
- assert.ok(verifyGuideSource(sop,root,9,38).boxes===84);
+ assert.ok(verifyGuideSource(sop,root,9,38).boxes===94);
  assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,9,38));
  assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,9,38));
  assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,9,38));
@@ -168,4 +168,18 @@ test('Pages deployment uses a unique attempt-scoped artifact and waits for exact
  const gate=readFileSync(new URL('./pages-artifact-ready.sh',import.meta.url),'utf8');
  assert.match(gate,/\.id\|tostring/);
  assert.equal((workflow.match(/run: bash checks\/pages-artifact-ready\.sh/g)||[]).length,2);
+});
+
+test('every actual operation image has its own adjacent actionable numbered instructions matching visible source boxes',()=>{
+ const guide=read('sop/index.html'),figures=[...guide.matchAll(/<figure class="shot-panel"[^>]*>([\s\S]*?)<\/figure>/g)];
+ assert.equal(figures.length,38);
+ for(const [,figure] of figures){
+  assert.doesNotMatch(figure,/data-plain="true"|data-group="main-management"/);
+  const markers=[...figure.matchAll(/class="red-box" data-control="([^"]+)" data-rect="[^"]+" data-number="(\d+)"/g)];
+  const captions=[...figure.matchAll(/<li data-instruction-for="([^"]+)" data-number="(\d+)"><b>\d+\.<\/b> <strong>[^<]+<\/strong>：([^<]+)<\/li>/g)];
+  assert.deepEqual(captions.map(m=>[m[1],m[2]]),markers.map(m=>[m[1],m[2]]));
+  assert.ok(captions.every(m=>m[3].trim().length>=10));
+  assert.match(figure,/<\/div><figcaption class="figure-guidance">/);
+ }
+ assert.match(guide,/HNO3/);assert.match(guide,/禁水性.*?藍/s);
 });
