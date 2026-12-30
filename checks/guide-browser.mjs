@@ -41,6 +41,8 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
     }
     for(const f of figures){
      const id=f.dataset.figure,c=f.querySelector('.capture'),im=c.querySelector('img'),a=c.getBoundingClientRect(),b=im.getBoundingClientRect();
+     const frame=f.querySelector('.annotation-frame'),strip=frame?.querySelector('.image-action-strip'),z=strip?.getBoundingClientRect(),fr=frame?.getBoundingClientRect();
+     if(!z||!fr||z.top<a.bottom-.5||z.bottom>fr.bottom+.5||z.left<fr.left-.5||z.right>fr.right+.5||strip.children.length!==c.querySelectorAll('.red-box').length||getComputedStyle(strip).color!=='rgb(181, 0, 24)')mistakes.push(id+':red-action-words-inside-image-frame');
      const [x,y,w,h]=rect(c.dataset.crop),[sw,sh]=rect(c.dataset.source),scale=a.width/w;
      if(a.width<=0||a.height<=0||b.width<=0||b.height<=0||im.naturalWidth!==sw||im.naturalHeight!==sh||!near(a.height,h*scale)||!near(b.width,sw*scale)||!near(b.height,sh*scale)||!near(b.left,a.left-x*scale)||!near(b.top,a.top-y*scale))mistakes.push(id+':crop');
      if(a.width<Math.min(w,f.clientWidth)-1||a.left<0||a.right>innerWidth+.5||getComputedStyle(c).overflow!=='hidden')mistakes.push(id+':phone-readable');
