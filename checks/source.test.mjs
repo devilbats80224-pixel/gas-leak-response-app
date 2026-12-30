@@ -179,7 +179,10 @@ test('every actual operation image has its own adjacent actionable numbered inst
   const captions=[...figure.matchAll(/<li data-instruction-for="([^"]+)" data-number="(\d+)"><b>\d+\.<\/b> <strong>[^<]+<\/strong>：([^<]+)<\/li>/g)];
   assert.deepEqual(captions.map(m=>[m[1],m[2]]),markers.map(m=>[m[1],m[2]]));
   assert.ok(captions.every(m=>m[3].trim().length>=10));
-  assert.match(figure,/<\/div><figcaption class="figure-guidance">/);
+  assert.match(figure,/<div class="annotation-frame">[\s\S]*?<div class="image-action-strip">[\s\S]*?<\/div><\/div><figcaption class="figure-guidance">/);
+  const strip=[...figure.matchAll(/<span class="image-action" data-action-for="([^"]+)" data-number="(\d+)"><b>\d+<\/b> ([^<]+)<\/span>/g)];
+  assert.deepEqual(strip.map(m=>[m[1],m[2]]),markers.map(m=>[m[1],m[2]]));
+  assert.ok(strip.every(m=>m[3].trim().length>=10));
  }
  assert.match(guide,/HNO3/);assert.match(guide,/禁水性.*?藍/s);
 });

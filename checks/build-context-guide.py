@@ -76,7 +76,7 @@ def figure(num,d,j,e):
     labels=[m['control'] for m in marks]
     assert len(labels)==len(set(labels)) and labels
     title=html.escape('、'.join(labels))
-    out=f'<figure class="shot-panel" data-figure="{id}" data-device="{d}"><div class="capture" data-crop="0,0,{w},{h}" data-source="{w},{h}"><img src="assets/{name}" alt="{title}">'
+    out=f'<figure class="shot-panel" data-figure="{id}" data-device="{d}"><div class="annotation-frame"><div class="capture" data-crop="0,0,{w},{h}" data-source="{w},{h}"><img src="assets/{name}" alt="{title}">'
     rules.append(f'[data-figure="{id}"] .capture{{--crop-width:{w}px;--crop-ratio:{w}/{h}}}\n[data-figure="{id}"] .capture img{{width:100%;left:0%;top:0%}}')
     badges=badge_positions(assets/name,[m['rect'] for m in marks])
     for k,m in enumerate(marks,1):
@@ -85,7 +85,7 @@ def figure(num,d,j,e):
         (bx,by,bw,bh),(lx,ly,lw,lh)=badges[k-1]
         out+=f'<span class="red-box" data-control="{html.escape(m["control"])}" data-rect="{x},{y},{rw},{rh}" data-number="{k}" data-badge="{bx},{by},{bw},{bh}" data-leader="{lx},{ly},{lw},{lh}" aria-hidden="true"'+'></span>'
         rules.append(f'[data-figure="{id}"] .red-box:nth-of-type({k}){{left:{x/w*100:.6f}%;top:{y/h*100:.6f}%;width:{rw/w*100:.6f}%;height:{rh/h*100:.6f}%;--badge-x:{(bx-x)/rw*100:.6f}%;--badge-y:{(by-y)/rh*100:.6f}%;--badge-w:{bw/rw*100:.6f}%;--badge-h:{bh/rh*100:.6f}%;--badge-font:{12/w*100:.6f}cqw;--leader-x:{(lx-x)/rw*100:.6f}%;--leader-y:{(ly-y)/rh*100:.6f}%;--leader-w:{lw/rw*100:.6f}%;--leader-h:{lh/rh*100:.6f}%}}')
-    out+='</div><figcaption class="figure-guidance"><ol>'+''.join(f'<li data-instruction-for="{html.escape(label)}" data-number="{k}"><b>{k}.</b> <strong>{html.escape(label)}</strong>：{html.escape(instructions[label])}</li>' for k,label in enumerate(labels,1))+'</ol></figcaption></figure>'
+    out+='</div><div class="image-action-strip">'+''.join(f'<span class="image-action" data-action-for="{html.escape(label)}" data-number="{k}"><b>{k}</b> {html.escape(instructions[label])}</span>' for k,label in enumerate(labels,1))+'</div></div><figcaption class="figure-guidance"><ol>' +''.join(f'<li data-instruction-for="{html.escape(label)}" data-number="{k}"><b>{k}.</b> <strong>{html.escape(label)}</strong>：{html.escape(instructions[label])}</li>' for k,label in enumerate(labels,1))+'</ol></figcaption></figure>'
     return out
 def panel(num,d,panel):
     entries=[v for v in meta[d]['records'] if v['state'] in states[num]]
@@ -128,5 +128,12 @@ for d in ('desktop','mobile'):
         x,y,rw,rh=r['x'],r['y'],r['width'],r['height']
         assert x>=0 and y>=0 and x+rw<=w+1 and y+rh<=h+1
         recycle_style+=f".recycle-{d} .recycle-{k}{{left:{100*x/w:.6f}%;top:{100*y/h:.6f}%;width:{100*rw/w:.6f}%;height:{100*rh/h:.6f}%;--bx:{100*(bx-x)/rw:.6f}%;--by:{100*(by-y)/rh:.6f}%;--bw:{100*bw/rw:.6f}%;--bh:{100*bh/rh:.6f}%;--bf:{1200/w:.6f}cqw;--lx:{100*(lx-x)/rw:.6f}%;--ly:{100*(ly-y)/rh:.6f}%;--lw:{100*lw/rw:.6f}%;--lh:{100*lh/rh:.6f}%}}\n"
+# Recycle frames preserve the same original actual marks and visible red action words.
+for d in ('desktop','mobile'):
+    pattern=rf'(<figure class="recycle-step">)(<div class="recycle-capture recycle-{d}">.*?</div>)(<figcaption class="figure-guidance">)'
+    strip='<div class="image-action-strip"><span class="image-action"><b>1</b> 誤刪先點還原</span><span class="image-action"><b>2</b> 確認不要才永久刪除</span></div>'
+    source,n=re.subn(pattern,lambda m:m[1]+'<div class="annotation-frame recycle-frame-'+d+'">'+m[2]+strip+'</div>'+m[3],source,flags=re.S)
+    assert n==1 or ('recycle-frame-'+d) in source
+style+='\n.annotation-frame{outline:2px solid #b50018;border-radius:6px;max-width:1100px;margin-inline:auto;background:#fff3f3}.device-panel[data-guide-device="mobile"] .annotation-frame,.recycle-frame-mobile{max-width:390px}.annotation-frame .capture{margin:0}.image-action-strip{display:flex;flex-wrap:wrap;gap:.45rem 1rem;border-top:2px solid #b50018;padding:.65rem .75rem;color:#b50018;font-size:1rem;font-weight:750;line-height:1.5;background:#fff3f3}.image-action{display:inline-flex;align-items:flex-start;gap:.35rem}.image-action b{display:grid;place-items:center;flex:0 0 22px;height:22px;border-radius:50%;color:#fff;background:#c40018;line-height:1}\n'
 guide.write_text(source);css.write_text(recycle_style+style+'\n.red-box[data-plain="true"]::before,.red-box[data-plain="true"]::after{display:none!important}\n'+'\n'.join(rules)+'\n')
 print('context figures',count)
