@@ -13,6 +13,7 @@ for d,m in meta.items():
     for e in m['records']:
         assert hashlib.sha256((assets/e['filename']).read_bytes()).hexdigest()==e['sha256']
 style=css.read_text().split('[data-figure=',1)[0].split('\n.step-grid{display:flex',1)[0]
+style=re.sub(r'[^\n]*\.recycle-[^\n]*\n','',style)
 style=re.sub(r'\.full-original\{[^}]+\}','',style)
 style+='\n.step-grid{display:flex;flex-direction:column;gap:0}.device-panel{width:100%}.device-panel[data-guide-device="mobile"] .capture{margin-inline:auto}.device-panel[data-guide-device="mobile"] figcaption{max-width:390px;margin-inline:auto}.mark-key{display:flex;flex-wrap:wrap;gap:.3rem .8rem;font-size:.93rem;line-height:1.5}.mark-key b{color:#b70019}.capture{container-type:inline-size}.red-box::before{content:attr(data-number);position:absolute;left:var(--badge-x);top:var(--badge-y);width:var(--badge-w);height:var(--badge-h);display:grid;place-items:center;font:bold var(--badge-font)/1 system-ui,sans-serif;color:white;background:#f00020;border:1px solid white;border-radius:3px;white-space:nowrap;box-sizing:border-box}.red-box::after{content:"";position:absolute;display:block;background:#f00020;left:var(--leader-x);top:var(--leader-y);width:var(--leader-w);height:var(--leader-h)}@media(max-width:780px){.step-grid{display:flex}.device-panel[data-guide-device="mobile"]{order:-1}}\n'
 rules=[]; seen=set(); count=0
@@ -67,5 +68,16 @@ if footer:
     source=source[:footer.start()]+source[footer.end():]
     source=source.replace('</main>',footer.group(1)+'\n</main>') if '</main>' in source else source.replace('</body>',footer.group(1)+'\n</body>')
 assert source.index('功能與按鈕詳解')<source.index('下載自含單檔 HTML')
-guide.write_text(source);css.write_text(style+'\n.red-box[data-plain="true"]::before,.red-box[data-plain="true"]::after{display:none!important}\n'+'\n'.join(rules)+'\n')
+# Recycle actions also use the current captured rectangles, not old hard-coded CSS.
+recycle_style='.recycle-guide{padding:1rem;background:#fff;border-radius:12px}.recycle-capture{position:relative;width:100%;margin:0 auto}.recycle-capture img{display:block;width:100%;height:auto}.recycle-capture span{position:absolute;border:3px solid #d50000;box-sizing:border-box;pointer-events:none}.recycle-mobile{max-width:390px}.recycle-desktop{max-width:1100px}\n'
+for d in ('desktop','mobile'):
+    base=site/'sop/recycle-assets'
+    m=json.loads((base/f'recycle-{d}.json').read_text())
+    assert m['appHash']==hashlib.sha256((site/'index.html').read_bytes()).hexdigest()
+    assert m['sha256']==hashlib.sha256((base/m['filename']).read_bytes()).hexdigest()
+    w,h=m['viewport']['width'],m['viewport']['height']
+    for k,r in m['rects'].items():
+        assert r['x']>=0 and r['y']>=0 and r['x']+r['width']<=w+1 and r['y']+r['height']<=h+1
+        recycle_style+=f".recycle-{d} .recycle-{k}{{left:{100*r['x']/w:.6f}%;top:{100*r['y']/h:.6f}%;width:{100*r['width']/w:.6f}%;height:{100*r['height']/h:.6f}%}}\n"
+guide.write_text(source);css.write_text(recycle_style+style+'\n.red-box[data-plain="true"]::before,.red-box[data-plain="true"]::after{display:none!important}\n'+'\n'.join(rules)+'\n')
 print('context figures',count)
