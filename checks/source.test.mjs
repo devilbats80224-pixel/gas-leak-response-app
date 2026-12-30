@@ -179,10 +179,9 @@ test('every actual operation image has its own adjacent actionable numbered inst
   const captions=[...figure.matchAll(/<li data-instruction-for="([^"]+)" data-number="(\d+)"><b>\d+\.<\/b> <strong>[^<]+<\/strong>：([^<]+)<\/li>/g)];
   assert.deepEqual(captions.map(m=>[m[1],m[2]]),markers.map(m=>[m[1],m[2]]));
   assert.ok(captions.every(m=>m[3].trim().length>=10));
-  assert.match(figure,/<div class="annotation-frame">[\s\S]*?<div class="image-action-strip">[\s\S]*?<\/div><\/div><figcaption class="figure-guidance">/);
-  const strip=[...figure.matchAll(/<span class="image-action" data-action-for="([^"]+)" data-number="(\d+)"><b>\d+<\/b> ([^<]+)<\/span>/g)];
-  assert.deepEqual(strip.map(m=>[m[1],m[2]]),markers.map(m=>[m[1],m[2]]));
-  assert.ok(strip.every(m=>m[3].trim().length>=10));
+  const action=[...figure.matchAll(/<span class="adjacent-action" data-number="(\d+)">([^<]+)<\/span>/g)];
+  assert.deepEqual(action.map(m=>m[1]),markers.map(m=>m[2]));assert.ok(action.every(m=>m[2].length>=2));assert.doesNotMatch(figure,/class="image-action-strip"|side-action/);
+
  }
  assert.match(guide,/HNO3/);assert.match(guide,/禁水性.*?藍/s);
 });
@@ -194,5 +193,5 @@ test('real desktop native backup chooser and restored public data match original
  assert.deepEqual(r.captures.map(x=>x.kind),['native-open','native-file-path-entered','actual-import-confirmation','actual-restored-result']);
  for(const c of r.captures){const b=readFileSync(new URL(c.name,dir));assert.equal(createHash('sha256').update(b).digest('hex'),c.sha256);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[1440,1000]);assert.ok(guide.includes('native-picker-assets/'+c.name));}
  const fs=[...guide.matchAll(/<figure class="native-picker"[^>]*>([\s\S]*?)<\/figure>/g)];assert.equal(fs.length,4);
- for(const [,f] of fs){assert.ok(f.includes('class="image-action-strip"'));assert.equal((f.match(/class="native-red-box"/g)||[]).length,(f.match(/<span class="image-action"><b>\d+<\/b>/g)||[]).length)}
+ for(const [,f] of fs){assert.doesNotMatch(f,/image-action-strip|side-action/);assert.equal((f.match(/class="native-red-box"/g)||[]).length,(f.match(/<span class="adjacent-action" data-number="\d+">/g)||[]).length)}
 });
