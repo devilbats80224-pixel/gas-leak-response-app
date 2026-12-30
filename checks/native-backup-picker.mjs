@@ -39,6 +39,6 @@ let browser,context;try{
  if(active().id===w.id){const g=Object.fromEntries(w.geometry.split('\n').map(x=>x.split('=')));cmd('xdotool','mousemove',String(Number(g.X)+Number(g.WIDTH)-49),String(Number(g.Y)+Number(g.HEIGHT)-38),'click','1');}
  await page.waitForFunction(async()=>unwrapStoredDB(await getDBFromIndexedDB())?.fieldDefs?.gas?.backgroundColor==='#f3dea0',null,{timeout:15000});
  record.actualSelected=true;record.actualRestored=true;await page.locator('#q1').fill('HNO3');await page.locator('#btnSearch').click();const value=page.locator('#resultGas [data-result-field="gas"]');assert.equal(await value.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(243, 222, 160)');record.actualRestoredColor='#f3dea0';record.actualOriginalNote=await page.evaluate(expected=>DB.gases.HNO3.note===expected,data.db.gases.HNO3.note);assert.equal(record.actualOriginalNote,true);
- await capture('native-backup-restored.png',active(),'actual-restored-result');
+ await wait(850);await capture('native-backup-restored.png',active(),'actual-restored-result');
  console.log('Actual native file dialog opened, isolated real backup chosen, app readback confirmed');
 }finally{await context?.close();await browser?.close();await new Promise(r=>server.close(r));await writeFile(join(out,'receipt.json'),JSON.stringify(record,null,2)+'\n');}
