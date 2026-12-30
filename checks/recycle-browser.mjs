@@ -17,7 +17,7 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const url='http://127.0.0.1:'+server.address().port+'/'+app;
 const mobile=process.env.SOP_MOBILE==='1',android=process.env.SOP_ANDROID==='1';
 let browser;try{
- browser=await (mobile?webkit:chromium).launch();
+ browser=await (process.env.LOCAL_CHROME?chromium:mobile?webkit:chromium).launch(process.env.LOCAL_CHROME?{channel:"chrome"}:{});
  const context=await browser.newContext(android?{...devices['Pixel 7']}:mobile?{...devices['iPhone 13']}:{viewport:{width:1100,height:900}});
  await context.route('**/*',route=>route.request().url().startsWith(url.split('/'+app)[0])||route.request().url().startsWith('data:')||route.request().url().startsWith('blob:')?route.continue():route.abort());
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));

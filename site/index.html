@@ -542,7 +542,7 @@ kbd{background:#eaf1ff;border:1px solid #bdd0f1;border-radius:6px;padding:2px 6p
 .field-manager-list{display:grid;gap:8px;margin-top:10px}
 .field-manager-row{
   display:grid;
-  grid-template-columns:minmax(130px,1fr) auto auto auto;
+  grid-template-columns:44px minmax(0,1fr) 86px 58px;
   gap:8px;
   align-items:center;
 }
@@ -554,7 +554,13 @@ kbd{background:#eaf1ff;border:1px solid #bdd0f1;border-radius:6px;padding:2px 6p
   border-radius:10px;
   background:#fff;
 }
-.field-manager-row .btn{padding:6px 10px}
+.field-manager-row .btn{padding:6px 8px;min-height:44px}
+.field-manager-row .field-drag{touch-action:none;cursor:grab;user-select:none;font-size:22px;padding:0;line-height:1;min-width:44px}
+.field-manager-row.dragging{outline:2px solid #1674b9;border-radius:10px;background:#e8f4fc}
+.field-manager-row.drop-before{box-shadow:0 -3px #1674b9}.field-manager-row.drop-after{box-shadow:0 3px #1674b9}
+.field-manager-row select{width:100%;min-width:0;font-size:15px;padding:8px 4px;min-height:44px}
+.field-manager-row .field-title{min-height:44px}
+.checkbox-label{white-space:normal;overflow-wrap:anywhere;max-width:200px;font-size:13px}
 
 .query-manager-list{display:grid;gap:8px;margin-top:10px}
 .query-manager-row{
@@ -859,7 +865,7 @@ body.modal-open{overflow:hidden}
 
   .delete-row{grid-template-columns:1fr}
   .delete-row .btn{width:100%}
-  .field-manager-row{grid-template-columns:1fr 1fr}
+  .field-manager-row{grid-template-columns:44px minmax(0,1fr) 78px 54px;gap:5px}
   .query-manager-row{grid-template-columns:1fr}
   .query-manager-row select{width:100%;min-width:0}
   .photo-setting-row{grid-template-columns:1fr}
@@ -937,9 +943,9 @@ body.modal-open{overflow:hidden}
   #overviewTopRight{
     grid-template-columns:1fr;
   }
-  .field-manager-row{
-    grid-template-columns:1fr;
-  }
+  .field-manager-row{grid-template-columns:44px minmax(0,1fr) 72px 50px;gap:4px}
+  .field-manager-row .field-title{padding-inline:5px}
+  .field-manager-row .btn{padding-inline:3px}
 }
 </style>
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -1028,8 +1034,8 @@ body.modal-open{overflow:hidden}
         <button class="btn" id="btnCloseFieldDeleteModal" type="button">關閉</button>
       </div>
       <div class="card">
-        <div class="small">整欄管理：可新增/刪除欄位、改欄位名稱、調整欄位順序（「氣體」欄固定保留）。</div>
-        <div id="fieldManagerList" class="field-manager-list"></div>
+        <div class="small">按住左側 ≡ 拖曳排序；每欄可選文字或勾選。氣體固定保留。鍵盤可用方向鍵排序。</div>
+        <div id="fieldManagerList" class="field-manager-list"></div><div class="small">切換類型不改原始資料；複雜原值保留，未確認不等於否。</div>
         <div class="flex" style="margin-top:8px">
           <input id="newFieldName" type="text" placeholder="新增欄位名稱（例如：備援裝備）"/>
           <button class="btn" id="btnAddField" type="button">新增欄位</button>
@@ -1083,19 +1089,7 @@ body.modal-open{overflow:hidden}
         <button class="btn" id="btnCloseHazardSettingsModal" type="button">關閉</button>
       </div>
       <div class="modal-scroll-body">
-      <div class="card">
-        <div class="small">「禁水性 / 發火性」在資料總覽編輯模式的輸入方式</div>
-        <div class="query-manager-list" style="margin-top:8px">
-          <label class="query-manager-row">
-            <span>勾選方式（建議）</span>
-            <input type="radio" name="hazardEditMode" value="checkbox" id="hazardModeCheckbox"/>
-          </label>
-          <label class="query-manager-row">
-            <span>文字輸入方式（原本）</span>
-            <input type="radio" name="hazardEditMode" value="text" id="hazardModeText"/>
-          </label>
-        </div>
-      </div>
+      <div class="small">每欄輸入類型請至「欄位管理」設定。</div>
       <div class="card" style="margin-top:10px">
         <div class="small">查詢結果顯示</div>
         <label class="query-manager-row" style="margin-top:8px">
@@ -1105,7 +1099,7 @@ body.modal-open{overflow:hidden}
       </div>
       <div class="flex" style="margin-top:10px">
         <button class="btn primary" id="btnSaveHazardSettings" type="button">套用設定</button>
-        <span class="small">未勾選與空值皆不顯示；僅套用於查詢結果卡片。</span>
+        <span class="small">僅已確認的危害勾選顯示顏色；未確認及原有說明仍保留。</span>
       </div>
       </div>
     </div>
@@ -2834,7 +2828,14 @@ function normalizeGasRecord(rawRec){
     if(text)customFields[id]=text;
   });
 
+  const fieldChecks={};
+  if(rec.fieldChecks&&typeof rec.fieldChecks==='object'&&!Array.isArray(rec.fieldChecks)){
+    Object.entries(rec.fieldChecks).forEach(([id,state])=>{
+      if(id!=='gas'&&!['__proto__','prototype','constructor'].includes(id)&&['yes','no','unknown'].includes(state))fieldChecks[id]=state;
+    });
+  }
   return {
+    ...(Object.keys(fieldChecks).length?{fieldChecks}:{}),
     tlv:String(rec.tlv??'').trim(),
     waterReactive:String(rec.waterReactive??rec.water??'').trim(),
     ignition:String(rec.ignition??rec.flammability??'').trim(),
@@ -2876,6 +2877,8 @@ function mergeGasRecords(base,extra){
     const val=String(left??right??'').trim();
     if(val)out.customFields[id]=val;
   });
+  const checkIds=new Set([...Object.keys(base.fieldChecks||{}),...Object.keys(extra.fieldChecks||{})]);
+  for(const id of checkIds){const a=base.fieldChecks?.[id],b=extra.fieldChecks?.[id];(out.fieldChecks??={})[id]=a&&b&&a!==b?'unknown':a||b;}
   return out;
 }
 
@@ -2903,7 +2906,12 @@ function normalizeFieldOrderInternal(incomingOrder,defs,hasIncomingOrder){
   });
   return out;
 }
-function ensureFieldDefsShape(fieldDefs){
+function normalizeFieldEditType(id,raw,legacy){
+  if(id==='gas')return 'text';
+  if(raw==='text'||raw==='checkbox')return raw;
+  return HAZARD_FLAG_FIELD_IDS.includes(id)?normalizeHazardUiSettings(legacy).editMode:'text';
+}
+function ensureFieldDefsShape(fieldDefs,legacy){
   const defs={};
   Object.entries(BUILTIN_FIELD_META).forEach(([id,meta])=>{
     const incoming=fieldDefs?.[id]||{};
@@ -2911,6 +2919,7 @@ function ensureFieldDefsShape(fieldDefs){
       id,
       label:String(incoming.label||meta.label).trim()||meta.label,
       multi:!!meta.multi,
+      editType:normalizeFieldEditType(id,incoming.editType,legacy),
       builtin:true
     };
   });
@@ -2922,6 +2931,7 @@ function ensureFieldDefsShape(fieldDefs){
       id,
       label:String(incoming.label||id).trim()||id,
       multi:!!incoming.multi,
+      editType:normalizeFieldEditType(id,incoming.editType,legacy),
       builtin:false
     };
   });
@@ -2955,7 +2965,7 @@ function normalizeDB(db){
   db.detectors=db.detectors||[];
   db.paperCatalog=db.paperCatalog||[];
 
-  const defs=ensureFieldDefsShape(db.fieldDefs||{});
+  const defs=ensureFieldDefsShape(db.fieldDefs||{},db.hazardUiSettings||db.hazardUi||DEFAULT_HAZARD_UI_SETTINGS);
 
   const nextGases={};
   Object.entries(db.gases||{}).forEach(([rawGas,rawRec])=>{
@@ -2965,7 +2975,7 @@ function normalizeDB(db){
 
     Object.keys(rec.customFields||{}).forEach(id=>{
       if(!defs[id]){
-        defs[id]={id,label:id,multi:false,builtin:false};
+        defs[id]={id,label:id,multi:false,editType:'text',builtin:false};
       }
     });
 
@@ -3135,8 +3145,8 @@ function getHazardUiSettings(){
   DB.hazardUiSettings=normalizeHazardUiSettings(DB.hazardUiSettings||DEFAULT_HAZARD_UI_SETTINGS);
   return DB.hazardUiSettings;
 }
-function isHazardCheckboxMode(){
-  return getHazardUiSettings().editMode==='checkbox';
+function isFieldCheckboxMode(fieldId){
+  return fieldId!=='gas'&&getFieldDef(fieldId).editType==='checkbox';
 }
 function useHazardColorize(){
   return !!getHazardUiSettings().colorize;
@@ -3144,22 +3154,30 @@ function useHazardColorize(){
 function isHazardFlagField(fieldId){
   return HAZARD_FLAG_FIELD_IDS.includes(fieldId);
 }
-function isHazardFlagChecked(value){
-  if(value===true)return true;
-  if(value===false||value===null||value===undefined)return false;
-  if(Array.isArray(value))return value.length>0;
-  const text=String(value).trim();
-  if(!text)return false;
-  return !HAZARD_FLAG_FALSE_TEXTS.has(text.toLowerCase());
+// Only an explicit, exact assertion is binary. Blank, dashes and unknown
+// legacy text are never interpreted as "no hazard".
+function checkboxValueState(value){
+  if(Array.isArray(value)){if(value.length===0)return 'unknown';if(value.length!==1)return 'text';value=value[0];}
+  if(value===true)return 'yes';if(value===false)return 'no';
+  const t=String(value??'').trim().toLowerCase();
+  if(!t||/^[-－—–]+$/.test(t)||['未知','未確認','不明','unknown','n/a','na'].includes(t))return 'unknown';
+  if(['✓','✔','☑','true','yes','1','有','是'].includes(t))return 'yes';
+  if(['否','無','false','no','0'].includes(t))return 'no';
+  return 'text';
+}
+function isHazardFlagChecked(value){return checkboxValueState(value)==='yes';}
+function readFieldCheck(rec,id,value){return rec.fieldChecks?.[id]??checkboxValueState(value);}
+function checkStateLabel(state){return state==='yes'?'已勾選':state==='no'?'否':'未確認';}
+function checkboxDisplay(rec,id,value){
+  const raw=formatFieldValueForInput(id,value),state=readFieldCheck(rec,id,value),base=checkboxValueState(value);
+  if(base==='text'||(rec.fieldChecks?.[id]&&raw&&base!==state))return raw+'（勾選狀態：'+checkStateLabel(state)+'）';
+  return state==='yes'?'✓':state==='no'?'否':'未確認';
 }
 function isFieldValueEmptyForQuery(fieldId,value){
-  if(isHazardFlagField(fieldId)&&isHazardCheckboxMode()){
-    return !isHazardFlagChecked(value);
-  }
+  if(isHazardFlagField(fieldId)||isFieldCheckboxMode(fieldId))return false;
   if(Array.isArray(value))return value.length===0;
   const text=String(value??'').trim();
-  if(!text)return true;
-  return /^[-－—–]+$/.test(text);
+  return !text||/^[-－—–]+$/.test(text);
 }
 function getFieldValue(rec,fieldId){
   const r=normalizeGasRecord(rec);
@@ -3192,14 +3210,7 @@ function setFieldValue(rec,fieldId,value){
     case 'tlv': r.tlv=String(value??'').trim(); return;
     case 'waterReactive':
     case 'ignition':
-      if(isHazardCheckboxMode()||typeof value==='boolean'){
-        if(fieldId==='waterReactive')r.waterReactive=isHazardFlagChecked(value)?'✓':'';
-        else r.ignition=isHazardFlagChecked(value)?'✓':'';
-      }else{
-        if(fieldId==='waterReactive')r.waterReactive=String(value??'').trim();
-        else r.ignition=String(value??'').trim();
-      }
-      return;
+      r[fieldId]=typeof value==='boolean'?(value?'✓':'否'):String(value??'').trim();return;
     case 'detectors': r.detectors=mergeDetectorFragments(Array.isArray(value)?uniqClean(value):parseDetectorList(value)); return;
     case 'papers': r.papers=Array.isArray(value)?uniqClean(value).map(normPaper):parsePaperList(value); return;
     case 'ppes': r.ppes=Array.isArray(value)?uniqClean(value):parseNamedList(value); return;
@@ -3221,19 +3232,17 @@ function setFieldValue(rec,fieldId,value){
   }
 }
 function formatFieldValueForDisplay(fieldId,value){
-  if(isHazardFlagField(fieldId)&&isHazardCheckboxMode())return isHazardFlagChecked(value)?'✓':'-';
+  if(isHazardFlagField(fieldId)||isFieldCheckboxMode(fieldId)){const state=checkboxValueState(value);if(state==='yes')return '✓';if(state==='no')return '否';if(state==='unknown')return '未確認';}
   if(Array.isArray(value))return value.length?value.join('、'):'-';
   const text=String(value??'').trim();
   return text||'-';
 }
 function formatFieldValueForInput(fieldId,value){
-  if(isHazardFlagField(fieldId)&&isHazardCheckboxMode())return isHazardFlagChecked(value)?'1':'';
   if(Array.isArray(value))return value.join('、');
   return String(value??'').trim();
 }
 function parseFieldInput(fieldId,raw){
   if(isHazardFlagField(fieldId)){
-    if(isHazardCheckboxMode())return isHazardFlagChecked(raw);
     return String(raw??'').trim();
   }
   const text=String(raw??'').trim();
@@ -3245,8 +3254,11 @@ function parseFieldInput(fieldId,raw){
   return text;
 }
 function mergeFieldValue(existing,incoming,fieldId){
-  if(isHazardFlagField(fieldId)&&isHazardCheckboxMode()){
-    return isHazardFlagChecked(existing)||isHazardFlagChecked(incoming);
+  if(isHazardFlagField(fieldId)||isFieldCheckboxMode(fieldId)){
+    if(!isFieldMulti(fieldId)){
+      const a=String(existing??'').trim(),b=String(incoming??'').trim();
+      return a&&b&&a!==b?a+'、'+b:a||b;
+    }
   }
   if(isFieldMulti(fieldId)){
     if(fieldId==='detectors'){
@@ -3940,12 +3952,12 @@ function buildOverviewEditRow(gas,rawRec){
     if(fieldId==='gas'){
       return `<td class="col-gas" data-field-id="gas"><input type="text" class="ov-gas" list="ovGasOptions" value="${escapeHtml(gas)}" placeholder="氣體"/></td>`;
     }
-    if(isHazardFlagField(fieldId)&&isHazardCheckboxMode()){
-      const checked=isHazardFlagChecked(getFieldValue(rec,fieldId));
+    if(isFieldCheckboxMode(fieldId)){
+      const raw=getFieldValue(rec,fieldId),state=readFieldCheck(rec,fieldId,raw),originalText=formatFieldValueForInput(fieldId,raw),keepText=checkboxValueState(raw)==='text'||(!isHazardFlagField(fieldId)&&originalText&&checkboxValueState(raw)==='unknown'),text=(keepText?originalText+'；':'')+checkStateLabel(state);
       return `<td class="field-col flag-col" data-field-id="${escapeHtml(fieldId)}">
         <label class="flag-editor">
-          <input type="checkbox" class="ov-field" data-field-id="${escapeHtml(fieldId)}" ${checked?'checked':''}/>
-          <span>勾選</span>
+          <input type="checkbox" class="ov-field" data-field-id="${escapeHtml(fieldId)}" data-original="${escapeHtml(JSON.stringify(raw))}" data-original-check="${escapeHtml(rec.fieldChecks?.[fieldId]??'')}" data-state="${state}" data-changed="0" aria-label="${escapeHtml(getFieldLabel(fieldId))}" aria-checked="${state==='yes'?'true':state==='no'?'false':'mixed'}" ${state==='yes'?'checked':''}/>
+          <span class="checkbox-label">${escapeHtml(text)}</span>
         </label>
       </td>`;
     }
@@ -3985,7 +3997,7 @@ function renderTable({preserveScroll=true}={}){
       const rec=normalizeGasRecord(DB.gases[gas]);
       const cells=order.map(fieldId=>{
         if(fieldId==='gas')return `<td class="col-gas" data-field-id="gas">${escapeHtml(gas)}</td>`;
-        const value=formatFieldValueForDisplay(fieldId,getFieldValue(rec,fieldId));
+        const raw=getFieldValue(rec,fieldId),value=isFieldCheckboxMode(fieldId)?checkboxDisplay(rec,fieldId,raw):formatFieldValueForDisplay(fieldId,raw);
         return `<td class="field-col" data-field-id="${escapeHtml(fieldId)}">${escapeHtml(value)}</td>`;
       }).join('');
       return `<tr>${cells}</tr>`;
@@ -4009,11 +4021,29 @@ function renderTable({preserveScroll=true}={}){
   wrap.innerHTML=`<div class="table-scroll"><table class="table overview-edit"><thead><tr>${head}<th class="col-op">操作</th></tr></thead><tbody>${bodyRows}</tbody></table></div>
     <div class="overview-edit-tools">
       <button class="btn" id="btnAddOverviewRow" type="button">新增空白列</button>
-      <span class="small">提示：多值欄位可用逗號或頓號分隔；紙帶可用逗號、頓號或空白分隔；禁水性/發火性可於「危害欄位設定」切換勾選或文字輸入。</span>
+      <span class="small">提示：多值欄位可用逗號或頓號分隔；紙帶可用逗號、頓號或空白分隔；各欄可於「欄位管理」切換類型；勾選可切換未確認、是、否；複雜原值不覆寫。</span>
     </div>`;
+  syncOverviewChecks();
   if(scrollState){
     requestAnimationFrame(()=>restoreOverviewScrollState(scrollState));
   }
+}
+function syncOverviewChecks(){
+  document.querySelectorAll('#tableWrap input.ov-field[type="checkbox"]').forEach(input=>{
+    const state=input.dataset.state;
+    input.checked=state==='yes';input.indeterminate=state==='unknown'||state==='text';
+    input.setAttribute('aria-checked',state==='yes'?'true':state==='no'?'false':'mixed');
+  });
+}
+function readOverviewCheckbox(input){
+  const original=JSON.parse(input.dataset.original),existing=input.dataset.originalCheck||null;
+  if(input.dataset.changed!=='1')return {value:original,check:existing};
+  const state=input.dataset.state,raw=state==='yes'?'✓':state==='no'?'否':'';
+  // A true hazard flag of binary/blank form can be explicitly edited.
+  // For arbitrary text and list fields, preserve raw data and store the
+  // chosen check state separately; never create a fake detector or paper.
+  if(isHazardFlagField(input.dataset.fieldId)&&(!String(original??'').trim()||['yes','no'].includes(checkboxValueState(original))))return {value:raw,check:null};
+  return {value:original,check:state};
 }
 
 function setOverviewEditButtons(){
@@ -4034,6 +4064,7 @@ function buildFieldLayoutDraft(){
       id:fieldId,
       label:def.label,
       multi:!!def.multi,
+      editType:normalizeFieldEditType(fieldId,def.editType,DB.hazardUiSettings),
       builtin:!!def.builtin
     };
   });
@@ -4047,9 +4078,9 @@ function renderFieldManagerDraft(){
   fieldManagerList.innerHTML=fieldLayoutDraft.map((item,idx)=>{
     const isGas=item.id==='gas';
     return `<div class="field-manager-row" data-field-id="${escapeHtml(item.id)}">
+      <button type="button" class="btn field-drag" data-role="drag" aria-label="拖曳排序：${escapeHtml(item.label)}" title="拖曳排序（方向鍵亦可）">≡</button>
       <input type="text" class="field-title" data-role="label" value="${escapeHtml(item.label)}" ${isGas?'readonly':''}/>
-      <button type="button" class="btn" data-role="up" ${idx===0?'disabled':''}>上移</button>
-      <button type="button" class="btn" data-role="down" ${idx===fieldLayoutDraft.length-1?'disabled':''}>下移</button>
+      <select data-role="type" aria-label="${escapeHtml(item.label)}輸入方式" ${isGas?'disabled':''}><option value="text" ${item.editType==='text'?'selected':''}>文字</option><option value="checkbox" ${item.editType==='checkbox'?'selected':''}>勾選</option></select>
       <button type="button" class="btn danger" data-role="remove" ${isGas?'disabled':''}>刪除</button>
     </div>`;
   }).join('');
@@ -4092,12 +4123,13 @@ async function applyFieldLayoutDraft(){
       id,
       label:label||id,
       multi:!!item.multi,
+      editType:normalizeFieldEditType(id,item.editType,DB.hazardUiSettings),
       builtin:isBuiltinFieldId(id)
     });
   });
 
   if(!cleaned.some(item=>item.id==='gas')){
-    cleaned.unshift({id:'gas',label:getFieldLabel('gas'),multi:false,builtin:true});
+    cleaned.unshift({id:'gas',label:getFieldLabel('gas'),multi:false,editType:'text',builtin:true});
   }
 
   const newOrder=cleaned.map(item=>item.id);
@@ -4108,6 +4140,7 @@ async function applyFieldLayoutDraft(){
       id,
       label:newDefs[id]?.label||meta.label,
       multi:!!meta.multi,
+      editType:normalizeFieldEditType(id,newDefs[id]?.editType,DB.hazardUiSettings),
       builtin:true
     };
   });
@@ -4117,6 +4150,7 @@ async function applyFieldLayoutDraft(){
       id:item.id,
       label:item.label,
       multi:item.builtin?!!BUILTIN_FIELD_META[item.id]?.multi:!!item.multi,
+      editType:item.editType,
       builtin:item.builtin
     };
   });
@@ -4141,6 +4175,7 @@ async function applyFieldLayoutDraft(){
       if(rec.customFields&&Object.prototype.hasOwnProperty.call(rec.customFields,id)){
         delete rec.customFields[id];
       }
+      if(rec.fieldChecks)delete rec.fieldChecks[id];
       DB.gases[gas]=rec;
     });
   });
@@ -4774,7 +4809,6 @@ function describeGas(inputName){
 
   const gas=key;
   const rec=normalizeGasRecord(DB.gases[gas]);
-  const hazardCheckboxMode=isHazardCheckboxMode();
   const hazardColorize=useHazardColorize();
   const badges=getQueryVisibleFieldIds(gas).map(fieldId=>{
     if(fieldId==='gas'){
@@ -4782,15 +4816,15 @@ function describeGas(inputName){
     }
     const rawValue=getFieldValue(rec,fieldId);
     if(isFieldValueEmptyForQuery(fieldId,rawValue))return '';
-    if(isHazardFlagField(fieldId)&&hazardCheckboxMode){
+    if(isHazardFlagField(fieldId)&&isFieldCheckboxMode(fieldId)&&readFieldCheck(rec,fieldId,rawValue)==='yes'&&checkboxValueState(rawValue)==='yes'&&!rec.fieldChecks?.[fieldId]){
       const cls=
         hazardColorize
           ? (fieldId==='waterReactive'?'badge-flag-water':'badge-flag-ignition')
           : '';
       return `<span class="badge ${cls}">${escapeHtml(getFieldLabel(fieldId))}</span>`;
     }
-    const value=formatFieldValueForDisplay(fieldId,rawValue);
-    if(isHazardFlagField(fieldId)&&hazardColorize&&isHazardFlagChecked(rawValue)){
+    const value=isFieldCheckboxMode(fieldId)?checkboxDisplay(rec,fieldId,rawValue):formatFieldValueForDisplay(fieldId,rawValue);
+    if(isHazardFlagField(fieldId)&&hazardColorize&&isHazardFlagChecked(rawValue)&&(!isFieldCheckboxMode(fieldId)||readFieldCheck(rec,fieldId,rawValue)==='yes')){
       const cls=fieldId==='waterReactive'?'badge-flag-water':'badge-flag-ignition';
       return `<span class="badge ${cls}">${escapeHtml(getFieldLabel(fieldId))}：${escapeHtml(value)}</span>`;
     }
@@ -6666,7 +6700,7 @@ hazardSettingsModal.addEventListener('click',e=>{
 btnSaveHazardSettings.addEventListener('click',async ()=>{
   const prev=cloneForStorage(DB.hazardUiSettings||DEFAULT_HAZARD_UI_SETTINGS);
   const nextRaw={
-    editMode:hazardModeText.checked?'text':'checkbox',
+    editMode:prev.editMode,
     colorize:!!hazardColorizeToggle.checked
   };
 
@@ -7268,6 +7302,49 @@ fieldManagerList.addEventListener('input',e=>{
   const hit=fieldLayoutDraft.find(item=>item.id===fieldId);
   if(hit)hit.label=input.value;
 });
+fieldManagerList.addEventListener('change',e=>{
+  const select=e.target.closest('select[data-role="type"]');if(!select||!fieldLayoutDraft)return;
+  const hit=fieldLayoutDraft.find(item=>item.id===select.closest('.field-manager-row')?.dataset.fieldId);
+  if(hit)hit.editType=normalizeFieldEditType(hit.id,select.value,DB.hazardUiSettings);
+});
+fieldManagerList.addEventListener('keydown',e=>{
+  const handle=e.target.closest('[data-role="drag"]');if(!handle||!['ArrowUp','ArrowDown'].includes(e.key)||!fieldLayoutDraft)return;
+  e.preventDefault();const id=handle.closest('.field-manager-row').dataset.fieldId,idx=fieldLayoutDraft.findIndex(item=>item.id===id);
+  moveFieldInDraft(idx,e.key==='ArrowUp'?-1:1);renderFieldManagerDraft();
+  fieldManagerList.querySelectorAll('[data-role="drag"]').forEach(b=>{if(b.closest('.field-manager-row').dataset.fieldId===id)b.focus({preventScroll:true});});
+});
+let fieldDrag=null;
+function updateFieldDrag(y){
+  if(!fieldDrag)return;const row=fieldDrag.row,others=[...fieldManagerList.children].filter(e=>e!==row);
+  const next=others.find(e=>y<e.getBoundingClientRect().top+e.getBoundingClientRect().height/2);
+  fieldDrag.target=next?others.indexOf(next):others.length;
+  fieldManagerList.querySelectorAll('.drop-before,.drop-after').forEach(e=>e.classList.remove('drop-before','drop-after'));
+  if(next)next.classList.add('drop-before');else others.at(-1)?.classList.add('drop-after');
+}
+function fieldDragScroll(){
+  if(!fieldDrag)return;const pane=fieldDrag.pane,rect=pane.getBoundingClientRect(),y=fieldDrag.y,top=Math.max(rect.top,fieldDeleteModal.querySelector('.modal-head').getBoundingClientRect().bottom);
+  const dy=y<top+42?-12:y>rect.bottom-42?12:0;if(dy){pane.scrollTop+=dy;updateFieldDrag(y);}
+  fieldDrag.raf=requestAnimationFrame(fieldDragScroll);
+}
+fieldManagerList.addEventListener('pointerdown',e=>{
+  const handle=e.target.closest('[data-role="drag"]');if(!handle||!fieldLayoutDraft||fieldDrag||e.button!==0)return;
+  const row=handle.closest('.field-manager-row');handle.setPointerCapture(e.pointerId);
+  fieldDrag={handle,row,id:e.pointerId,pane:fieldDeleteModal.querySelector('.modal-card'),y:e.clientY,raf:0,target:fieldLayoutDraft.findIndex(item=>item.id===row.dataset.fieldId)};
+  row.classList.add('dragging');fieldDrag.raf=requestAnimationFrame(fieldDragScroll);
+});
+fieldManagerList.addEventListener('pointermove',e=>{
+  if(!fieldDrag||e.pointerId!==fieldDrag.id)return;e.preventDefault();fieldDrag.y=e.clientY;updateFieldDrag(e.clientY);
+});
+function finishFieldDrag(e,commit){
+  if(!fieldDrag||e.pointerId!==fieldDrag.id)return;
+  const d=fieldDrag;fieldDrag=null;cancelAnimationFrame(d.raf);d.row.classList.remove('dragging');
+  if(d.handle.hasPointerCapture(d.id))d.handle.releasePointerCapture(d.id);
+  if(commit){const idx=fieldLayoutDraft.findIndex(item=>item.id===d.row.dataset.fieldId);moveFieldInDraft(idx,d.target-idx);}
+  renderFieldManagerDraft();
+}
+fieldManagerList.addEventListener('pointerup',e=>finishFieldDrag(e,true));
+fieldManagerList.addEventListener('pointercancel',e=>finishFieldDrag(e,false));
+fieldManagerList.addEventListener('lostpointercapture',e=>finishFieldDrag(e,false));
 fieldManagerList.addEventListener('click',e=>{
   const btn=e.target.closest('button[data-role]');
   if(!btn||!fieldLayoutDraft)return;
@@ -7278,8 +7355,7 @@ fieldManagerList.addEventListener('click',e=>{
   if(idx<0)return;
 
   const role=btn.dataset.role;
-  if(role==='up')moveFieldInDraft(idx,-1);
-  if(role==='down')moveFieldInDraft(idx,1);
+  if(role==='drag')return;
   if(role==='remove'){
     if(fieldId==='gas')return;
     fieldLayoutDraft=fieldLayoutDraft.filter(item=>item.id!==fieldId);
@@ -7295,7 +7371,7 @@ btnAddField.addEventListener('click',()=>{
   }
   if(!fieldLayoutDraft)buildFieldLayoutDraft();
   const id=makeFieldId(label);
-  fieldLayoutDraft.push({id,label,multi:false,builtin:false});
+  fieldLayoutDraft.push({id,label,multi:false,editType:'text',builtin:false});
   newFieldName.value='';
   renderFieldManagerDraft();
 });
@@ -7357,19 +7433,28 @@ btnSaveOverview.addEventListener('click',async ()=>{
     const gas=normGasKeep(row.querySelector('.ov-gas')?.value);
     if(!gas)return;
 
-    const rowValues={};
+    const rowValues={},checks={};
     [...row.querySelectorAll('.ov-field[data-field-id]')].forEach(input=>{
       const fieldId=input.dataset.fieldId;
-      const rawValue=input.type==='checkbox'?input.checked:input.value;
-      rowValues[fieldId]=parseFieldInput(fieldId,rawValue);
+      if(input.type==='checkbox'){const v=readOverviewCheckbox(input);rowValues[fieldId]=v.value;checks[fieldId]=v.check;}
+      else rowValues[fieldId]=parseFieldInput(fieldId,input.value);
     });
+    const applyChecks=(base,merge=false)=>{
+      for(const [id,state] of Object.entries(checks)){
+        if(state){base.fieldChecks??={};const old=base.fieldChecks[id];base.fieldChecks[id]=merge&&old&&old!==state?'unknown':state;}
+        else if(base.fieldChecks)delete base.fieldChecks[id];
+      }
+      if(base.fieldChecks&&!Object.keys(base.fieldChecks).length)delete base.fieldChecks;
+    };
 
     if(!nextGases[gas]){
       const base=normalizeGasRecord(DB.gases[gas]||createEmptyGasRecord());
       Object.keys(rowValues).forEach(fieldId=>{
+        const old=getFieldValue(base,fieldId);
+        if(!Object.hasOwn(checks,fieldId)&&base.fieldChecks&&JSON.stringify(old)!==JSON.stringify(rowValues[fieldId]))delete base.fieldChecks[fieldId];
         setFieldValue(base,fieldId,rowValues[fieldId]);
       });
-      nextGases[gas]=base;
+      applyChecks(base);nextGases[gas]=base;
       return;
     }
 
@@ -7377,6 +7462,7 @@ btnSaveOverview.addEventListener('click',async ()=>{
       const merged=mergeFieldValue(getFieldValue(nextGases[gas],fieldId),rowValues[fieldId],fieldId);
       setFieldValue(nextGases[gas],fieldId,merged);
     });
+    applyChecks(nextGases[gas],true);
   });
 
   if(Object.keys(nextGases).length===0){
@@ -7406,6 +7492,14 @@ btnSaveOverview.addEventListener('click',async ()=>{
 document.getElementById('tableWrap').addEventListener('click',e=>{
   if(!isOverviewEditing)return;
 
+  if(e.target.matches('input.ov-field[type="checkbox"]')){
+    const input=e.target;if(input.disabled)return;
+    input.dataset.state=['unknown','text'].includes(input.dataset.state)?'yes':input.dataset.state==='yes'?'no':'unknown';
+    input.dataset.changed='1';const label=input.parentElement.querySelector('.checkbox-label');
+    if(label){const original=JSON.parse(input.dataset.original),text=formatFieldValueForInput(input.dataset.fieldId,original);label.textContent=(checkboxValueState(original)==='text'&&text?text+'；':'')+checkStateLabel(input.dataset.state);}
+    syncOverviewChecks();return;
+  }
+
   if(e.target.classList.contains('row-del')){
     const tr=e.target.closest('tr[data-edit-row]');
     if(tr)tr.remove();
@@ -7421,6 +7515,7 @@ document.getElementById('tableWrap').addEventListener('click',e=>{
     }else{
       tbody.insertAdjacentHTML('beforeend',buildOverviewEditRow('',createEmptyGasRecord()));
     }
+    syncOverviewChecks();
   }
 });
 

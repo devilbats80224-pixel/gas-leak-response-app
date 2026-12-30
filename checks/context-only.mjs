@@ -11,7 +11,7 @@ const files={'/app/':'index.html','/app/index.html':'index.html','/app/index.sin
 const server=createServer((req,res)=>{const p=new URL(req.url,'http://localhost').pathname;const f=files[p];if(!f){res.writeHead(404);res.end();return;}res.setHeader('content-type',f.endsWith('.png')?'image/png':f.endsWith('.webmanifest')?'application/manifest+json':'text/html; charset=utf-8');res.end(readFileSync(resolve(site,f)));});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;let browser;
 try{
- browser=await(mobile?webkit:chromium).launch({headless:true});
+ browser=await(process.env.LOCAL_CHROME?chromium:mobile?webkit:chromium).launch(process.env.LOCAL_CHROME?{channel:"chrome",headless:true}:{headless:true});
  const context=await browser.newContext(mobile?{...devices['iPhone 13']}:{viewport:{width:1100,height:900}});
  const egress=[];await context.route('**/*',async r=>{const u=r.request().url();if(u.startsWith(origin+'/')||u.startsWith('data:')||u.startsWith('blob:'))await r.continue();else{egress.push('blocked');await r.abort();}});
  const p=await context.newPage();p.on('dialog',d=>d.accept());const errors=[];p.on('pageerror',()=>errors.push('pageerror'));

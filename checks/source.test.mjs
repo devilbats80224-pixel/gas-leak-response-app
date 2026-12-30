@@ -58,7 +58,7 @@ test('actual startup code: preset never auto-persists; original legacy read and 
 
 test('exact paired primary capture provenance, original workflow controls and all current assets',()=>{
  const expected={"desktop":["輸入 1 輸入處","查詢","查詢結果：氣體、偵測器、CLPX 紙帶與備註","可量測其他氣體","展開資料總覽","編輯資料總覽","欄位管理","危害欄位設定","照片與檔案管理","匯出完整設定(JSON)","匯入並覆蓋","還原預設"],"mobile":["輸入 1","查詢","查詢結果：氣體、偵測器、CLPX 紙帶與備註","可量測其他氣體","展開資料總覽","編輯資料總覽","欄位管理","危害欄位設定","照片與檔案管理","匯出完整設定(JSON)","匯入並覆蓋","還原預設"]};
- const pins={desktop:'467311659c2a5dba6dcefbf4783064e2565a25cc5a794542c87ce46c6351b452',mobile:'d2400af938cd2fde0bdbbece52b90a68111f611c59da4db4886b92b013ea68b5'};
+ const pins={desktop:'254369f2e791a443273db538f2d185c01f8e57997601c163f7eb590c6d579ca8',mobile:'dc2b0bc216a4e5dd64b1880fbbb4634e3b0716e597a7339e39b68ec3fb807bb5'};
  const allFiles=[];
  for(const d of ['desktop','mobile']){
   const bytes=readFileSync(new URL('sop/assets/context-'+d+'.json',root));
@@ -84,7 +84,7 @@ test('exact paired primary capture provenance, original workflow controls and al
 
 test('original image crop and exact named control rectangles; reject old broad/no-name outline',()=>{
  const root=new URL('../site/',import.meta.url),sop=readFileSync(new URL('sop/index.html',root),'utf8');
- assert.ok(verifyGuideSource(sop,root,10,40).boxes>=88);
+ assert.ok(verifyGuideSource(sop,root,10,40).boxes===86);
  assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,10,40));
  assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,10,40));
  assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,10,40));
@@ -98,7 +98,7 @@ test('mobile query dialog separates accessible header and scrollable body',()=>{
  assert.match(app,/<div id="queryManagerModal"[^>]*>[\s\S]*?id="btnCloseQueryManagerModal"[\s\S]*?<div class="modal-scroll-body">/);
 });
 
-test('all currently available real controls use genuine paired operation states; PDF controls remain documented but absent in preset',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,["清空查詢 ↻", "查詢管理", "套用氣體", "查詢顯示欄位", "關閉查詢管理", "查詢結果字體大小", "重設字體", "新增空白列", "取消編輯", "儲存總覽編輯", "刪除總覽列", "新增欄位名稱", "新增欄位", "套用欄位設定", "欄位上移", "欄位下移", "刪除欄位", "欄位內容下拉選擇", "刪除所選欄位內容", "關閉欄位管理", "介面輸入方式（勾選）", "介面輸入方式（文字）", "查詢結果顏色顯示選項", "套用設定", "關閉欄位顯示設定", "照片管理欄位", "照片管理項目", "照片顯示欄位設定", "選擇本機圖片／附件", "關閉照片管理", "刪除單張圖片", "圖片顯示勾選", "圖片裁切範圍", "清除目前項目全部照片", "圖片縮小", "圖片放大", "圖片縮放滑桿", "圖片縮放重設", "關閉圖片檢視" ]),40);});
+test('all currently available real controls use genuine paired operation states; PDF controls remain documented but absent in preset',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,["清空查詢 ↻", "查詢管理", "套用氣體", "查詢顯示欄位", "關閉查詢管理", "查詢結果字體大小", "重設字體", "新增空白列", "取消編輯", "儲存總覽編輯", "刪除總覽列", "新增欄位名稱", "新增欄位", "套用欄位設定", "拖曳欄位排序", "欄位輸入方式", "刪除欄位", "欄位內容下拉選擇", "刪除所選欄位內容", "關閉欄位管理", "查詢結果顏色顯示選項", "套用設定", "關閉欄位顯示設定", "照片管理欄位", "照片管理項目", "照片顯示欄位設定", "選擇本機圖片／附件", "關閉照片管理", "刪除單張圖片", "圖片顯示勾選", "圖片裁切範圍", "清除目前項目全部照片", "圖片縮小", "圖片放大", "圖片縮放滑桿", "圖片縮放重設", "關閉圖片檢視" ]),40);});
 
 test('guide footer follows the complete appendix',()=>{const sop=read('sop/index.html');assert.ok(sop.indexOf('功能與按鈕詳解')<sop.indexOf('下載自含單檔 HTML'));assert.ok(sop.lastIndexOf('</section>')<sop.indexOf('下載自含單檔 HTML'));});
 

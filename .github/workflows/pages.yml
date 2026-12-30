@@ -64,6 +64,11 @@ jobs:
             export SOP_CAPTURE_DIR="$RUNNER_TEMP/synthetic-sop"
             echo "capture=true" >> "$GITHUB_OUTPUT"
           fi
+          node checks/field-columns-browser.mjs 2>&1 | tee "$RUNNER_TEMP/field-columns.log" || {
+            printf '### Field layout regression failed\nExpected: drag and independent input types preserve all source safety values.\nActual / first failure:\n' >> "$GITHUB_STEP_SUMMARY"
+            head -100 "$RUNNER_TEMP/field-columns.log" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
           node checks/recycle-browser.mjs 2>&1 | tee "$RUNNER_TEMP/recycle.log" || {
             printf '### Recycle regression failed\nExpected: isolated local deletion, reload, restore, confirmation and stale import guard.\nActual / first failure:\n```\n' >> "$GITHUB_STEP_SUMMARY"
             head -100 "$RUNNER_TEMP/recycle.log" >> "$GITHUB_STEP_SUMMARY"
@@ -81,6 +86,11 @@ jobs:
           SOP_ANDROID: '1'
         run: |
           set -o pipefail
+          node checks/field-columns-browser.mjs 2>&1 | tee "$RUNNER_TEMP/field-columns.log" || {
+            printf '### Field layout regression failed\nExpected: drag and independent input types preserve all source safety values.\nActual / first failure:\n' >> "$GITHUB_STEP_SUMMARY"
+            head -100 "$RUNNER_TEMP/field-columns.log" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
           node checks/recycle-browser.mjs 2>&1 | tee "$RUNNER_TEMP/recycle.log" || {
             printf '### Recycle regression failed\nExpected: isolated local deletion, reload, restore, confirmation and stale import guard.\nActual / first failure:\n```\n' >> "$GITHUB_STEP_SUMMARY"
             head -100 "$RUNNER_TEMP/recycle.log" >> "$GITHUB_STEP_SUMMARY"
@@ -155,6 +165,11 @@ jobs:
             export SOP_GUIDE_CAPTURE_DIR="$RUNNER_TEMP/guide-review"
             echo "guide=true" >> "$GITHUB_OUTPUT"
           fi
+          node checks/field-columns-browser.mjs 2>&1 | tee "$RUNNER_TEMP/field-columns.log" || {
+            printf '### Field layout regression failed\nExpected: drag and independent input types preserve all source safety values.\nActual / first failure:\n' >> "$GITHUB_STEP_SUMMARY"
+            head -100 "$RUNNER_TEMP/field-columns.log" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
           node checks/recycle-browser.mjs 2>&1 | tee "$RUNNER_TEMP/recycle.log" || {
             printf '### Recycle regression failed\nExpected: isolated local deletion, reload, restore, confirmation and stale import guard.\nActual / first failure:\n```\n' >> "$GITHUB_STEP_SUMMARY"
             head -100 "$RUNNER_TEMP/recycle.log" >> "$GITHUB_STEP_SUMMARY"
