@@ -43,11 +43,11 @@ export async function verifyPublishedLookupGuide(page,site,mobile){
  await click('btnFieldDelete');await loc('fieldDeleteModal').waitFor();
  await state('field-create',['新增欄位名稱','newFieldName'],['新增欄位','btnAddField'],['套用欄位設定','btnSaveFieldLayout']);
  const row=loc('fieldManagerList').locator('.field-manager-row[data-field-id="detectors"]');await row.waitFor();
- await state('field-order',['欄位上移',row.getByRole('button',{name:'上移',exact:true})],['欄位下移',row.getByRole('button',{name:'下移',exact:true})],['刪除欄位',row.getByRole('button',{name:'刪除',exact:true})]);
+ await state('field-order',['拖曳欄位排序',row.locator('[data-role=drag]')],['欄位輸入方式',row.locator('select[data-role=type]')],['刪除欄位',row.getByRole('button',{name:'刪除',exact:true})]);
  const choice=loc('deleteFieldRows').locator('select').first();await choice.waitFor();
  await state('field-values',['欄位內容下拉選擇',choice],['刪除所選欄位內容',loc('deleteFieldRows').locator('.btn-delete-value').first()],['關閉欄位管理','btnCloseFieldDeleteModal']);await click('btnCloseFieldDeleteModal');
  await click('btnHazardSettings');await loc('hazardSettingsModal').waitFor();
- await state('field-display',['介面輸入方式（勾選）',loc('hazardModeCheckbox').locator('..')],['介面輸入方式（文字）',loc('hazardModeText').locator('..')],['查詢結果顏色顯示選項',loc('hazardColorizeToggle').locator('..')],['套用設定','btnSaveHazardSettings'],['關閉欄位顯示設定','btnCloseHazardSettingsModal']);await click('btnCloseHazardSettingsModal');
+ await state('field-display',['查詢結果顏色顯示選項',loc('hazardColorizeToggle').locator('..')],['套用設定','btnSaveHazardSettings'],['關閉欄位顯示設定','btnCloseHazardSettingsModal']);await click('btnCloseHazardSettingsModal');
  await click('btnPhotoManager');await loc('photoModal').waitFor();
  await loc('selPhotoType').selectOption('detectors');await loc('selPhotoTarget').selectOption(detector);
  const display=loc('photoFieldSettingList').locator('select[data-photo-field="detectors"]');assert.equal(await display.count(),1);

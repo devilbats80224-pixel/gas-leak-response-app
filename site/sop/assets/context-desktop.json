@@ -1,7 +1,7 @@
 {
   "publicPresetOnly": true,
   "presetSHA": "7ef66ba7e628f8194d452d0abccd84377529b86f6f90cb5ffad23fb2198c744d",
-  "appHash": "a7606609d0d069f98fcae1721b27bbba5a7687ea450fb6f37912e5567a4d4991",
+  "appHash": "59aa11b5876fd1cbf88166683dbe8dbab13a0a22342f5303a221942a37289c0b",
   "records": [
     {
       "filename": "context-desktop-main-start-01.png",
@@ -13,13 +13,13 @@
           "control": "輸入 1 輸入處",
           "rect": [
             30,
-            119,
+            116,
             518,
             48
           ],
           "sourceRect": [
             33,
-            122,
+            119,
             512,
             42
           ],
@@ -41,14 +41,14 @@
           "control": "查詢",
           "rect": [
             30,
-            172,
-            60,
+            169,
+            61,
             42
           ],
           "sourceRect": [
             33,
-            175.5,
-            54,
+            172.5,
+            54.671875,
             35
           ],
           "clipRect": [
@@ -66,7 +66,7 @@
           ]
         }
       ],
-      "sha256": "1f4d4cd79cf965c91caa5b2a427ef3f1054360012c40c3367c093effc9d9e9c8"
+      "sha256": "f0ca50d0c2a4bd93fc503d8cf4e3fd023c4bb624016d21079efbdc6c0a663140"
     },
     {
       "filename": "context-desktop-main-result-02.png",
@@ -78,15 +78,15 @@
           "control": "查詢結果：氣體、偵測器、CLPX 紙帶與備註",
           "rect": [
             43,
-            236,
-            800,
-            55
+            233,
+            742,
+            108
           ],
           "sourceRect": [
             46,
-            239,
-            793.390625,
-            48.796875
+            236,
+            735.375,
+            101.59375
           ],
           "clipRect": [
             0,
@@ -99,7 +99,7 @@
           "passive": true
         }
       ],
-      "sha256": "10edfd1b4a5c2b658713541140a6af4c69839d925e89d1add3778186bbb948c2"
+      "sha256": "d1824aa5ad2a15803ab6011f54b800d38f5a532ff11cabdc3d71677567508033"
     },
     {
       "filename": "context-desktop-main-other-03.png",
@@ -111,13 +111,13 @@
           "control": "可量測其他氣體",
           "rect": [
             43,
-            294,
+            344,
             200,
             56
           ],
           "sourceRect": [
             46,
-            297.796875,
+            347.59375,
             194,
             48.796875
           ],
@@ -136,7 +136,7 @@
           ]
         }
       ],
-      "sha256": "524579aa2961428c5625efc1fd8c2adf449f8192b512410ddf81254a308012d1"
+      "sha256": "da4deec0ad04520ac5d8db017d6dcd328852d11c843443c5fa09fb22cf49161f"
     },
     {
       "filename": "context-desktop-main-overview-04.png",
@@ -148,14 +148,14 @@
           "control": "展開資料總覽",
           "rect": [
             30,
-            637,
-            114,
+            687,
+            116,
             44
           ],
           "sourceRect": [
             33,
-            640.90625,
-            108,
+            690.703125,
+            109.984375,
             37
           ],
           "clipRect": [
@@ -173,7 +173,7 @@
           ]
         }
       ],
-      "sha256": "2df57c05afe6909e1e1a3d950af51beeaf735119efaf7618782476e8320c9b71"
+      "sha256": "80f720ea4cb39e97f637f75715553ac13f19c4b16e3c775d2e0029e9d5ddcb99"
     },
     {
       "filename": "context-desktop-main-management-05.png",
@@ -184,15 +184,15 @@
         {
           "control": "編輯資料總覽",
           "rect": [
-            254,
-            637,
-            115,
+            242,
+            687,
+            117,
             44
           ],
           "sourceRect": [
-            257.828125,
-            640.90625,
-            108,
+            245.234375,
+            690.703125,
+            109.984375,
             37
           ],
           "clipRect": [
@@ -212,15 +212,15 @@
         {
           "control": "欄位管理",
           "rect": [
-            372,
-            637,
-            89,
+            362,
+            687,
+            90,
             44
           ],
           "sourceRect": [
-            375.828125,
-            640.90625,
-            82,
+            365.21875,
+            690.703125,
+            83.328125,
             37
           ],
           "clipRect": [
@@ -240,15 +240,15 @@
         {
           "control": "危害欄位設定",
           "rect": [
-            464,
-            637,
-            115,
+            455,
+            687,
+            117,
             44
           ],
           "sourceRect": [
-            467.828125,
-            640.90625,
-            108,
+            458.546875,
+            690.703125,
+            109.984375,
             37
           ],
           "clipRect": [
@@ -268,15 +268,15 @@
         {
           "control": "照片與檔案管理",
           "rect": [
-            582,
-            637,
-            128,
+            575,
+            687,
+            130,
             44
           ],
           "sourceRect": [
-            585.828125,
-            640.90625,
-            121,
+            578.53125,
+            690.703125,
+            123.3125,
             37
           ],
           "clipRect": [
@@ -296,15 +296,15 @@
         {
           "control": "匯出完整設定(JSON)",
           "rect": [
-            713,
-            637,
-            160,
+            708,
+            687,
+            163,
             44
           ],
           "sourceRect": [
-            716.828125,
-            640.90625,
-            153.171875,
+            711.84375,
+            690.703125,
+            155.171875,
             37
           ],
           "clipRect": [
@@ -324,15 +324,15 @@
         {
           "control": "匯入並覆蓋",
           "rect": [
-            877,
-            637,
-            101,
+            874,
+            687,
+            103,
             44
           ],
           "sourceRect": [
-            880,
-            640.90625,
-            95,
+            877.015625,
+            690.703125,
+            96.65625,
             37
           ],
           "clipRect": [
@@ -352,15 +352,15 @@
         {
           "control": "還原預設",
           "rect": [
-            982,
-            637,
-            88,
+            980,
+            687,
+            90,
             44
           ],
           "sourceRect": [
-            985,
-            640.90625,
-            82,
+            983.671875,
+            690.703125,
+            83.328125,
             37
           ],
           "clipRect": [
@@ -378,7 +378,7 @@
           ]
         }
       ],
-      "sha256": "b1311e50a918bfd2054cd85562f60a13eb09add151bdd6a57baa8e266fa01d21"
+      "sha256": "1837d74c2ce268fe7c0bc31c2fc4e570a375c4d3762438c3c6f33c3db42517be"
     },
     {
       "filename": "context-desktop-query-actions-06.png",
@@ -390,13 +390,13 @@
           "control": "清空查詢 ↻",
           "rect": [
             94,
-            171,
-            48,
+            168,
+            49,
             44
           ],
           "sourceRect": [
-            97,
-            174,
+            97.671875,
+            171,
             42,
             38
           ],
@@ -418,14 +418,14 @@
           "control": "查詢管理",
           "rect": [
             146,
-            171,
-            88,
+            168,
+            90,
             44
           ],
           "sourceRect": [
-            149,
-            174.5,
-            82,
+            149.671875,
+            171.5,
+            83.328125,
             37
           ],
           "clipRect": [
@@ -443,7 +443,7 @@
           ]
         }
       ],
-      "sha256": "b1311e50a918bfd2054cd85562f60a13eb09add151bdd6a57baa8e266fa01d21"
+      "sha256": "21a6efb0c44c621ff523c8d9115c251910d5ffdf951c5e3a494d2e9875341790"
     },
     {
       "filename": "context-desktop-query-display-07.png",
@@ -510,15 +510,15 @@
         {
           "control": "關閉查詢管理",
           "rect": [
-            854,
+            853,
             59,
-            62,
+            63,
             43
           ],
           "sourceRect": [
-            857,
+            856.328125,
             62,
-            56,
+            56.671875,
             37
           ],
           "clipRect": [
@@ -536,7 +536,7 @@
           ]
         }
       ],
-      "sha256": "05a40e731cb78a334911bceaefb04410acb384ac7f024e7d2e11e98d542a12df"
+      "sha256": "dfc61edbfa6e339a20e37df3a23a5a3c001304f9de0ee1bed1b0fabd6969fd6d"
     },
     {
       "filename": "context-desktop-query-display-08.png",
@@ -577,13 +577,13 @@
           "rect": [
             497,
             775,
-            62,
+            63,
             43
           ],
           "sourceRect": [
             500,
             778,
-            56,
+            56.671875,
             37
           ],
           "clipRect": [
@@ -601,7 +601,7 @@
           ]
         }
       ],
-      "sha256": "c98306a99a11289328fcb229d7b8fe3f7cf4acaaf370ea67757c43cea4ef4450"
+      "sha256": "a77691646ff5108f919bd659bda243aae8327e26c504e8db9274e452b2343804"
     },
     {
       "filename": "context-desktop-overview-actions-09.png",
@@ -614,13 +614,13 @@
           "rect": [
             43,
             820,
-            101,
+            103,
             43
           ],
           "sourceRect": [
             46,
             823,
-            95,
+            96.65625,
             37
           ],
           "clipRect": [
@@ -640,15 +640,15 @@
         {
           "control": "取消編輯",
           "rect": [
-            490,
+            482,
             102,
-            89,
+            90,
             43
           ],
           "sourceRect": [
-            493.828125,
+            485.203125,
             105,
-            82,
+            83.328125,
             37
           ],
           "clipRect": [
@@ -668,15 +668,15 @@
         {
           "control": "儲存總覽編輯",
           "rect": [
-            374,
+            364,
             103,
-            113,
+            115,
             41
           ],
           "sourceRect": [
-            377.828125,
+            367.21875,
             106,
-            106,
+            107.984375,
             35
           ],
           "clipRect": [
@@ -694,7 +694,7 @@
           ]
         }
       ],
-      "sha256": "1a8a42a81c10cff78dc8c8285257a1855a9051a19c2a29c6eba1d4e03ee63162"
+      "sha256": "396abc6abf23cf5e69dc1c5238b64291b2ddabed2b18f9368f7ad6b4938ad98f"
     },
     {
       "filename": "context-desktop-overview-row-10.png",
@@ -707,13 +707,13 @@
           "rect": [
             963,
             469,
-            54,
+            55,
             39
           ],
           "sourceRect": [
             966,
             472,
-            48,
+            48.671875,
             33
           ],
           "clipRect": [
@@ -731,7 +731,7 @@
           ]
         }
       ],
-      "sha256": "10896a0832e255215bfd22455ed144546ff7868a58623eaf00db50178ee8d287"
+      "sha256": "c54fb3f5ab1c1afda7b02b74285e1c39a51b50b9d137f5b16f46f32841c5bb05"
     },
     {
       "filename": "context-desktop-field-create-11.png",
@@ -772,13 +772,13 @@
           "rect": [
             117,
             478,
-            88,
+            90,
             43
           ],
           "sourceRect": [
             120,
             481,
-            82,
+            83.328125,
             37
           ],
           "clipRect": [
@@ -798,15 +798,15 @@
         {
           "control": "套用欄位設定",
           "rect": [
-            209,
+            210,
             479,
-            112,
+            115,
             41
           ],
           "sourceRect": [
-            212,
+            213.328125,
             482,
-            106,
+            107.984375,
             35
           ],
           "clipRect": [
@@ -824,7 +824,7 @@
           ]
         }
       ],
-      "sha256": "8c4b9146d579c83cdde20613c375afcb7bfd2d08c1e33c28417c79430a564e2a"
+      "sha256": "ed17e0b19cef23469f35ce5e40b7bc7fab40debbde4a36cb61b4dc97538c6aab"
     },
     {
       "filename": "context-desktop-field-order-12.png",
@@ -833,18 +833,18 @@
       "height": 900,
       "marks": [
         {
-          "control": "欄位上移",
+          "control": "拖曳欄位排序",
           "rect": [
-            817,
-            323,
-            54,
-            40
+            117,
+            354,
+            50,
+            50
           ],
           "sourceRect": [
-            820,
-            326.5,
-            48,
-            33
+            120,
+            357,
+            44,
+            44
           ],
           "clipRect": [
             91,
@@ -861,18 +861,18 @@
           ]
         },
         {
-          "control": "欄位下移",
+          "control": "欄位輸入方式",
           "rect": [
-            873,
-            323,
-            54,
-            40
+            825,
+            354,
+            92,
+            50
           ],
           "sourceRect": [
-            876,
-            326.5,
-            48,
-            33
+            828,
+            357,
+            86,
+            44
           ],
           "clipRect": [
             91,
@@ -891,16 +891,16 @@
         {
           "control": "刪除欄位",
           "rect": [
-            929,
-            323,
-            54,
-            40
+            919,
+            354,
+            64,
+            50
           ],
           "sourceRect": [
-            932,
-            326.5,
-            48,
-            33
+            922,
+            357,
+            58,
+            44
           ],
           "clipRect": [
             91,
@@ -917,7 +917,7 @@
           ]
         }
       ],
-      "sha256": "e3b3836a224d4dfae2d07064090a7e11848f37006f1bf8ffaf95d215f2731ed1"
+      "sha256": "abc6f99fc861a8433514b0b7dbc9c18bba20a034593e388ab68f77035d395b8f"
     },
     {
       "filename": "context-desktop-field-values-13.png",
@@ -930,13 +930,13 @@
           "rect": [
             104,
             425,
-            802,
+            801,
             49
           ],
           "sourceRect": [
             107,
             428,
-            796,
+            794.671875,
             43
           ],
           "clipRect": [
@@ -956,15 +956,15 @@
         {
           "control": "刪除所選欄位內容",
           "rect": [
-            908,
+            906,
             426,
-            88,
+            90,
             48
           ],
           "sourceRect": [
-            911,
+            909.671875,
             429,
-            82,
+            83.328125,
             42
           ],
           "clipRect": [
@@ -982,7 +982,7 @@
           ]
         }
       ],
-      "sha256": "80f363e3385e6d0c6ba2fc8a6b60dcf79068ec53957513a7e6bb50521bf754a1"
+      "sha256": "3e00d1f7a2e5f256996368c345334a586f61b10b2743ca3256a3765d64463bf0"
     },
     {
       "filename": "context-desktop-field-values-14.png",
@@ -993,15 +993,15 @@
         {
           "control": "關閉欄位管理",
           "rect": [
-            934,
+            933,
             59,
-            62,
+            63,
             43
           ],
           "sourceRect": [
-            937,
+            936.328125,
             62,
-            56,
+            56.671875,
             37
           ],
           "clipRect": [
@@ -1019,7 +1019,7 @@
           ]
         }
       ],
-      "sha256": "e3b3836a224d4dfae2d07064090a7e11848f37006f1bf8ffaf95d215f2731ed1"
+      "sha256": "abc6f99fc861a8433514b0b7dbc9c18bba20a034593e388ab68f77035d395b8f"
     },
     {
       "filename": "context-desktop-field-display-15.png",
@@ -1028,80 +1028,24 @@
       "height": 900,
       "marks": [
         {
-          "control": "介面輸入方式（勾選）",
-          "rect": [
-            269,
-            358,
-            562,
-            44
-          ],
-          "sourceRect": [
-            272,
-            361.5,
-            556,
-            37
-          ],
-          "clipRect": [
-            241,
-            256.5,
-            859,
-            643.5
-          ],
-          "hitCenterVerified": true,
-          "hitInnerCorners": [
-            true,
-            true,
-            true,
-            true
-          ]
-        },
-        {
-          "control": "介面輸入方式（文字）",
-          "rect": [
-            269,
-            415,
-            562,
-            44
-          ],
-          "sourceRect": [
-            272,
-            418.5,
-            556,
-            37
-          ],
-          "clipRect": [
-            241,
-            256.5,
-            859,
-            643.5
-          ],
-          "hitCenterVerified": true,
-          "hitInnerCorners": [
-            true,
-            true,
-            true,
-            true
-          ]
-        },
-        {
           "control": "查詢結果顏色顯示選項",
           "rect": [
             269,
-            521,
+            451,
             562,
             44
           ],
           "sourceRect": [
             272,
-            524.5,
+            454.5,
             556,
             37
           ],
           "clipRect": [
             241,
-            256.5,
+            326.5,
             859,
-            643.5
+            573.5
           ],
           "hitCenterVerified": true,
           "hitInnerCorners": [
@@ -1115,21 +1059,21 @@
           "control": "套用設定",
           "rect": [
             254,
-            589,
-            86,
+            519,
+            88,
             42
           ],
           "sourceRect": [
             257,
-            592.5,
-            80,
+            522.5,
+            81.328125,
             35
           ],
           "clipRect": [
             241,
-            256.5,
+            326.5,
             859,
-            643.5
+            573.5
           ],
           "hitCenterVerified": true,
           "hitInnerCorners": [
@@ -1142,22 +1086,22 @@
         {
           "control": "關閉欄位顯示設定",
           "rect": [
-            784,
-            269,
-            62,
+            783,
+            339,
+            63,
             44
           ],
           "sourceRect": [
-            787,
-            272.5,
-            56,
+            786.328125,
+            342.5,
+            56.671875,
             37
           ],
           "clipRect": [
             241,
-            256.5,
+            326.5,
             859,
-            643.5
+            573.5
           ],
           "hitCenterVerified": true,
           "hitInnerCorners": [
@@ -1168,7 +1112,7 @@
           ]
         }
       ],
-      "sha256": "c09704d9646db09b82e59348e22dcce10e154882adf957f45d136cc51bc7333b"
+      "sha256": "bf833e5a3c912ed7abce8a8511f80819682f19e8d6bf814a47632f09972058cf"
     },
     {
       "filename": "context-desktop-photo-selection-16.png",
@@ -1180,13 +1124,13 @@
           "control": "照片管理欄位",
           "rect": [
             36,
-            137,
+            136,
             509,
             49
           ],
           "sourceRect": [
             39,
-            140,
+            139,
             503,
             43
           ],
@@ -1208,13 +1152,13 @@
           "control": "照片管理項目",
           "rect": [
             555,
-            137,
+            136,
             509,
             49
           ],
           "sourceRect": [
             558,
-            140,
+            139,
             503,
             43
           ],
@@ -1236,15 +1180,15 @@
           "control": "選擇本機圖片／附件",
           "rect": [
             36,
-            227,
+            225,
             259,
-            27
+            31
           ],
           "sourceRect": [
             39,
-            230,
+            228,
             253,
-            21
+            25
           ],
           "clipRect": [
             23,
@@ -1263,15 +1207,15 @@
         {
           "control": "關閉照片管理",
           "rect": [
-            1002,
+            1001,
             59,
-            62,
+            63,
             43
           ],
           "sourceRect": [
-            1005,
+            1004.328125,
             62,
-            56,
+            56.671875,
             37
           ],
           "clipRect": [
@@ -1289,7 +1233,7 @@
           ]
         }
       ],
-      "sha256": "6075d2171c1420c8981bba24aa6f1976f2a795c37e9b9f6a3ec9c5d733c0a933"
+      "sha256": "f4a314bf506f34bdfc37959c67104ebbcba699dc58cc5a45b34ba4e229364cfa"
     },
     {
       "filename": "context-desktop-photo-selection-17.png",
@@ -1326,7 +1270,7 @@
           ]
         }
       ],
-      "sha256": "7297c10e143d886d0ad576dd19613c1ea95e5b2d29c945672d22660ecc627270"
+      "sha256": "0e76ad5b716eab55de579ee1054bc37adfcf4e5eb1f3824527e5e290ed3cfdfd"
     },
     {
       "filename": "context-desktop-photo-actions-18.png",
@@ -1365,15 +1309,15 @@
         {
           "control": "圖片顯示勾選",
           "rect": [
-            197,
+            198,
             201,
-            57,
+            56,
             25
           ],
           "sourceRect": [
-            200.984375,
+            201,
             204,
-            50.015625,
+            50,
             19
           ],
           "clipRect": [
@@ -1419,7 +1363,7 @@
           ]
         }
       ],
-      "sha256": "1e89eec5da05c9e3ae2a09c03076875340ab4a39dbbb9125f22c5f257e83705b"
+      "sha256": "8208b6788c7cd772193cdd3eb79750f662d270ac2a45eb5c503add79a6e97b68"
     },
     {
       "filename": "context-desktop-photo-actions-19.png",
@@ -1431,14 +1375,14 @@
           "control": "清除目前項目全部照片",
           "rect": [
             36,
-            256,
-            206,
+            258,
+            210,
             43
           ],
           "sourceRect": [
             39,
-            259,
-            199.671875,
+            261,
+            203.296875,
             37
           ],
           "clipRect": [
@@ -1456,7 +1400,7 @@
           ]
         }
       ],
-      "sha256": "b17aeae04e47eb8bcd173f676660a80e04cf9f729edb813f310a2dff86b0200d"
+      "sha256": "cf25b21ff092dea60595f67ed9117259f09909db6fd90274981c85c6f5dc9a37"
     },
     {
       "filename": "context-desktop-image-viewer-20.png",
@@ -1467,15 +1411,15 @@
         {
           "control": "圖片縮小",
           "rect": [
-            272,
+            271,
             814,
-            45,
+            46,
             39
           ],
           "sourceRect": [
-            275,
+            274.3125,
             817,
-            39,
+            39.34375,
             33
           ],
           "clipRect": [
@@ -1495,15 +1439,15 @@
         {
           "control": "圖片放大",
           "rect": [
-            655,
+            654,
             814,
-            45,
+            46,
             39
           ],
           "sourceRect": [
-            658,
+            657.65625,
             817,
-            39,
+            39.34375,
             33
           ],
           "clipRect": [
@@ -1523,13 +1467,13 @@
         {
           "control": "圖片縮放滑桿",
           "rect": [
-            323,
+            322,
             822,
-            326,
+            327,
             23
           ],
           "sourceRect": [
-            326,
+            325.65625,
             825.5,
             320,
             16
@@ -1553,13 +1497,13 @@
           "rect": [
             770,
             814,
-            58,
+            59,
             39
           ],
           "sourceRect": [
             773,
             817,
-            52,
+            52.671875,
             33
           ],
           "clipRect": [
@@ -1585,9 +1529,9 @@
             39
           ],
           "sourceRect": [
-            1039,
+            1039.828125,
             20,
-            41,
+            40.171875,
             33
           ],
           "clipRect": [
@@ -1605,7 +1549,7 @@
           ]
         }
       ],
-      "sha256": "666048ae75fc867d9956433ee68f548b3f22a9662882c7e28c6e18c6ece5e039"
+      "sha256": "ff4347f89613e7da82b4c951364da0a3609c61d06b4553254232ae27859f02b2"
     }
   ]
 }

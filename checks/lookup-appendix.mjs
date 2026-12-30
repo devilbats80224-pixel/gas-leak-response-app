@@ -42,8 +42,8 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
  await shot('field-name','新增欄位名稱','newFieldName');await loc('newFieldName').fill('合成欄位');
  await shot('add-field','新增欄位','btnAddField');await click('btnAddField');
  const row=loc('fieldManagerList').locator('.field-manager-row').filter({has:page.locator('input[value="合成欄位"]')});
- await row.waitFor();await state('field-order',['欄位上移',row.getByRole('button',{name:'上移',exact:true})],['欄位下移',row.getByRole('button',{name:'下移',exact:true})],['刪除欄位',row.getByRole('button',{name:'刪除',exact:true})]);await capture('field-up','欄位上移',row.getByRole('button',{name:'上移',exact:true}));await row.getByRole('button',{name:'上移',exact:true}).click();
- await capture('field-down','欄位下移',row.getByRole('button',{name:'下移',exact:true}));await row.getByRole('button',{name:'下移',exact:true}).click();
+ await row.waitFor();await state('field-order',['拖曳欄位排序',row.locator('[data-role=drag]')],['欄位輸入方式',row.locator('select[data-role=type]')],['刪除欄位',row.getByRole('button',{name:'刪除',exact:true})]);await capture('field-up','拖曳欄位排序',row.locator('[data-role=drag]'));await row.locator('[data-role=drag]').focus();await page.keyboard.press('ArrowUp');
+ await capture('field-down','欄位輸入方式',row.locator('select[data-role=type]'));await row.locator('[data-role=drag]').focus();await page.keyboard.press('ArrowDown');
  await capture('field-remove','刪除欄位',row.getByRole('button',{name:'刪除',exact:true}));await row.getByRole('button',{name:'刪除',exact:true}).click();
  await loc('newFieldName').fill('合成欄位');await click('btnAddField');
  await shot('field-save','套用欄位設定','btnSaveFieldLayout');
@@ -56,9 +56,7 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
  await shot('field-close','關閉欄位管理','btnCloseFieldDeleteModal');await click('btnCloseFieldDeleteModal');
  if(kind==='leak'){
   await click('btnHazardSettings');
-  await state('field-display',['介面輸入方式（勾選）',loc('hazardModeCheckbox').locator('..')],['介面輸入方式（文字）',loc('hazardModeText').locator('..')],['查詢結果顏色顯示選項',loc('hazardColorizeToggle').locator('..')],['套用設定','btnSaveHazardSettings'],['關閉欄位顯示設定','btnCloseHazardSettingsModal']);
-  await capture('hazard-input','介面輸入方式（勾選）',loc('hazardModeCheckbox').locator('..'));
-  await capture('hazard-text','介面輸入方式（文字）',loc('hazardModeText').locator('..'));
+  await state('field-display',['查詢結果顏色顯示選項',loc('hazardColorizeToggle').locator('..')],['套用設定','btnSaveHazardSettings'],['關閉欄位顯示設定','btnCloseHazardSettingsModal']);
   await capture('hazard-display','查詢結果顏色顯示選項',loc('hazardColorizeToggle').locator('..'));
   await shot('hazard-apply','套用設定','btnSaveHazardSettings');const updated=page.waitForEvent('dialog',d=>d.type()==='alert');await click('btnSaveHazardSettings');assert.equal((await updated).message(),'危害欄位設定已更新');
   await loc('hazardSettingsModal').waitFor({state:'hidden'});await click('btnHazardSettings');await loc('hazardSettingsModal').waitFor({state:'visible'});

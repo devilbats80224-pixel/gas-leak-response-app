@@ -8,17 +8,17 @@
   "rects": {
     "restore": {
       "x": 120,
-      "y": 789,
-      "width": 56,
+      "y": 817,
+      "width": 56.671875,
       "height": 37
     },
     "purge": {
-      "x": 186,
-      "y": 789,
-      "width": 82,
+      "x": 186.671875,
+      "y": 817,
+      "width": 83.328125,
       "height": 37
     }
   },
-  "sha256": "054880e19ab7e55271caf56e5a82ce0737c8cbcd86e2117b352d2f8ad7d27ea2",
-  "appHash": "a7606609d0d069f98fcae1721b27bbba5a7687ea450fb6f37912e5567a4d4991"
+  "sha256": "df29a4ec939701a31e3a3a0cd17b6fe8ab33803bea421d95c4ded3bc09c8b7bb",
+  "appHash": "59aa11b5876fd1cbf88166683dbe8dbab13a0a22342f5303a221942a37289c0b"
 }
