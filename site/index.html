@@ -542,7 +542,7 @@ kbd{background:#eaf1ff;border:1px solid #bdd0f1;border-radius:6px;padding:2px 6p
 .field-manager-list{display:grid;gap:8px;margin-top:10px}
 .field-manager-row{
   display:grid;
-  grid-template-columns:44px minmax(0,1fr) 86px 58px;
+  grid-template-columns:44px minmax(0,1fr) 86px 66px 58px;
   gap:8px;
   align-items:center;
 }
@@ -560,6 +560,14 @@ kbd{background:#eaf1ff;border:1px solid #bdd0f1;border-radius:6px;padding:2px 6p
 .field-manager-row.drop-before{box-shadow:0 -3px #1674b9}.field-manager-row.drop-after{box-shadow:0 3px #1674b9}
 .field-manager-row select{width:100%;min-width:0;font-size:15px;padding:8px 4px;min-height:44px}
 .field-manager-row .field-title{min-height:44px}
+.field-color-slot{display:flex;align-items:center;gap:2px;min-width:0;height:44px}
+.field-color-slot input[type=color]{display:block;width:100%;min-width:0;height:44px;min-height:44px;border:1px solid #b9cce3;border-radius:9px;padding:4px;background:white;cursor:pointer}
+.field-color-slot[data-color-set=false] input[type=color]{background:linear-gradient(135deg,transparent 47%,#a4afbf 48%,#a4afbf 52%,transparent 53%),#fff}
+.field-color-slot[data-color-set=false] input[type=color]::-webkit-color-swatch{opacity:0}
+.field-color-slot[data-color-set=false] input[type=color]::-moz-color-swatch{opacity:0}
+.field-color-slot button{flex:0 0 24px;width:24px;height:44px;min-height:44px;padding:0!important;font-size:18px;line-height:1;border:1px solid #c8d5e6;border-radius:7px;background:white;color:#334155;cursor:pointer}
+.field-color-slot button[hidden]{display:none}
+
 .checkbox-label{white-space:normal;overflow-wrap:anywhere;max-width:200px;font-size:13px}
 
 .query-manager-list{display:grid;gap:8px;margin-top:10px}
@@ -865,7 +873,7 @@ body.modal-open{overflow:hidden}
 
   .delete-row{grid-template-columns:1fr}
   .delete-row .btn{width:100%}
-  .field-manager-row{grid-template-columns:44px minmax(0,1fr) 78px 54px;gap:5px}
+  .field-manager-row{grid-template-columns:44px minmax(0,1fr) 72px 60px 50px;gap:5px}
   .query-manager-row{grid-template-columns:1fr}
   .query-manager-row select{width:100%;min-width:0}
   .photo-setting-row{grid-template-columns:1fr}
@@ -905,14 +913,11 @@ body.modal-open{overflow:hidden}
   }
 
   /* Keep mobile dialog header in the viewport independently of its long content. */
-  #queryManagerModal,#hazardSettingsModal{align-items:stretch;justify-content:stretch}
-  #queryManagerModal .modal-card,#hazardSettingsModal .modal-card{width:100% !important;height:100%;max-height:100%;min-height:0}
-  #queryManagerModal .modal-card,
-  #hazardSettingsModal .modal-card{display:flex;flex-direction:column;overflow:hidden}
-  #queryManagerModal .modal-head,
-  #hazardSettingsModal .modal-head{position:static;flex:0 0 auto}
-  #queryManagerModal .modal-scroll-body,
-  #hazardSettingsModal .modal-scroll-body{flex:1 1 auto;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain}
+  #queryManagerModal{align-items:stretch;justify-content:stretch}
+  #queryManagerModal .modal-card{width:100% !important;height:100%;max-height:100%;min-height:0}
+  #queryManagerModal .modal-card{display:flex;flex-direction:column;overflow:hidden}
+  #queryManagerModal .modal-head{position:static;flex:0 0 auto}
+  #queryManagerModal .modal-scroll-body{flex:1 1 auto;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain}
 
   #imageViewerModal{padding:10px}
   #imageViewerModal .viewer-wrap{height:min(100%,98vh);gap:8px}
@@ -943,7 +948,7 @@ body.modal-open{overflow:hidden}
   #overviewTopRight{
     grid-template-columns:1fr;
   }
-  .field-manager-row{grid-template-columns:44px minmax(0,1fr) 72px 50px;gap:4px}
+  .field-manager-row{grid-template-columns:44px minmax(0,1fr) 62px 58px 46px;gap:4px}
   .field-manager-row .field-title{padding-inline:5px}
   .field-manager-row .btn{padding-inline:3px}
 }
@@ -976,7 +981,6 @@ body.modal-open{overflow:hidden}
       <div class="flex" id="overviewTopRight">
         <button class="btn" id="btnEditOverview">編輯資料總覽</button>
         <button class="btn" id="btnFieldDelete">欄位管理</button>
-        <button class="btn" id="btnHazardSettings">危害欄位設定</button>
         <button class="btn primary hidden" id="btnSaveOverview">儲存總覽編輯</button>
         <button class="btn hidden" id="btnCancelOverview">取消編輯</button>
         <button class="btn" id="btnPhotoManager">照片與檔案管理</button>
@@ -1034,7 +1038,7 @@ body.modal-open{overflow:hidden}
         <button class="btn" id="btnCloseFieldDeleteModal" type="button">關閉</button>
       </div>
       <div class="card">
-        <div class="small">按住左側 ≡ 拖曳排序；每欄可選文字或勾選。氣體固定保留。鍵盤可用方向鍵排序。</div>
+        <div class="small">按住 ≡ 拖曳排序；各欄可選文字／勾選及背景色，× 清除顏色。氣體固定文字。方向鍵也可排序。</div>
         <div id="fieldManagerList" class="field-manager-list"></div><div class="small">切換類型不改原始資料；複雜原值保留，未確認不等於否。</div>
         <div class="flex" style="margin-top:8px">
           <input id="newFieldName" type="text" placeholder="新增欄位名稱（例如：備援裝備）"/>
@@ -1077,29 +1081,6 @@ body.modal-open{overflow:hidden}
           <span id="queryFontPct" class="pct">100%</span>
           <button class="btn" id="btnQueryFontReset" type="button">重設</button>
         </div>
-      </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="hazardSettingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="hazardSettingsModalTitle">
-    <div class="modal-card" style="width:min(620px,96vw)">
-      <div class="modal-head">
-        <h3 id="hazardSettingsModalTitle" style="margin:0">危害欄位設定</h3>
-        <button class="btn" id="btnCloseHazardSettingsModal" type="button">關閉</button>
-      </div>
-      <div class="modal-scroll-body">
-      <div class="small">每欄輸入類型請至「欄位管理」設定。</div>
-      <div class="card" style="margin-top:10px">
-        <div class="small">查詢結果顯示</div>
-        <label class="query-manager-row" style="margin-top:8px">
-          <span>禁水性藍底／發火性紅底</span>
-          <input type="checkbox" id="hazardColorizeToggle"/>
-        </label>
-      </div>
-      <div class="flex" style="margin-top:10px">
-        <button class="btn primary" id="btnSaveHazardSettings" type="button">套用設定</button>
-        <span class="small">僅已確認的危害勾選顯示顏色；未確認及原有說明仍保留。</span>
       </div>
       </div>
     </div>
@@ -2243,12 +2224,6 @@ const queryFieldGasSelect = document.getElementById('queryFieldGasSelect');
 const queryFontRange = document.getElementById('queryFontRange');
 const queryFontPct = document.getElementById('queryFontPct');
 const btnQueryFontReset = document.getElementById('btnQueryFontReset');
-const hazardSettingsModal = document.getElementById('hazardSettingsModal');
-const btnCloseHazardSettingsModal = document.getElementById('btnCloseHazardSettingsModal');
-const hazardModeCheckbox = document.getElementById('hazardModeCheckbox');
-const hazardModeText = document.getElementById('hazardModeText');
-const hazardColorizeToggle = document.getElementById('hazardColorizeToggle');
-const btnSaveHazardSettings = document.getElementById('btnSaveHazardSettings');
 const selPhotoType = document.getElementById('selPhotoType');
 const selPhotoTarget = document.getElementById('selPhotoTarget');
 const photoTargetLabel = document.getElementById('photoTargetLabel');
@@ -2259,7 +2234,6 @@ const storageUsageHint = document.getElementById('storageUsageHint');
 const btnPhotoManager = document.getElementById('btnPhotoManager');
 const btnExportFull = document.getElementById('btnExportFull');
 const btnFieldDelete = document.getElementById('btnFieldDelete');
-const btnHazardSettings = document.getElementById('btnHazardSettings');
 const photoModal = document.getElementById('photoModal');
 const btnClosePhotoModal = document.getElementById('btnClosePhotoModal');
 const photoFieldSettingList = document.getElementById('photoFieldSettingList');
@@ -2911,6 +2885,23 @@ function normalizeFieldEditType(id,raw,legacy){
   if(raw==='text'||raw==='checkbox')return raw;
   return HAZARD_FLAG_FIELD_IDS.includes(id)?normalizeHazardUiSettings(legacy).editMode:'text';
 }
+// Missing color is a legacy setting; explicit null always means no color.
+function normalizeFieldColor(id,value,legacy){
+  if(value===undefined){if(normalizeHazardUiSettings(legacy).colorize){if(id==='waterReactive')return '#1d4ed8';if(id==='ignition')return '#dc2626';}return null;}
+  return typeof value==='string'&&/^#[0-9a-f]{6}$/i.test(value)?value.toLowerCase():null;
+}
+function fieldColor(id){return normalizeFieldColor(id,getFieldDef(id).backgroundColor,DB.hazardUiSettings);}
+function fieldInk(color){
+  const rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)/255);
+  const l=rgb.map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
+  return l>.179?'#000000':'#ffffff';
+}
+function fieldColorAttr(id,rec,value){
+  const color=fieldColor(id);if(!color)return '';
+  const nonempty=value!==undefined&&(Array.isArray(value)?value.length>0:String(value??'').trim()!==''&&!/^[-－—–]+$/.test(String(value).trim()));
+  const active=id==='gas'?nonempty:isFieldCheckboxMode(id)?readFieldCheck(rec,id,value)==='yes':isHazardFlagField(id)?checkboxValueState(value)==='yes':nonempty;
+  return active?` style="background-color:${color};border-color:${color};color:${fieldInk(color)}"`:'';
+}
 function ensureFieldDefsShape(fieldDefs,legacy){
   const defs={};
   Object.entries(BUILTIN_FIELD_META).forEach(([id,meta])=>{
@@ -2920,6 +2911,7 @@ function ensureFieldDefsShape(fieldDefs,legacy){
       label:String(incoming.label||meta.label).trim()||meta.label,
       multi:!!meta.multi,
       editType:normalizeFieldEditType(id,incoming.editType,legacy),
+      backgroundColor:normalizeFieldColor(id,incoming.backgroundColor,legacy),
       builtin:true
     };
   });
@@ -2932,6 +2924,7 @@ function ensureFieldDefsShape(fieldDefs,legacy){
       label:String(incoming.label||id).trim()||id,
       multi:!!incoming.multi,
       editType:normalizeFieldEditType(id,incoming.editType,legacy),
+      backgroundColor:normalizeFieldColor(id,incoming.backgroundColor,legacy),
       builtin:false
     };
   });
@@ -3147,9 +3140,6 @@ function getHazardUiSettings(){
 }
 function isFieldCheckboxMode(fieldId){
   return fieldId!=='gas'&&getFieldDef(fieldId).editType==='checkbox';
-}
-function useHazardColorize(){
-  return !!getHazardUiSettings().colorize;
 }
 function isHazardFlagField(fieldId){
   return HAZARD_FLAG_FIELD_IDS.includes(fieldId);
@@ -3996,9 +3986,9 @@ function renderTable({preserveScroll=true}={}){
     const rows=getAllGases().map(gas=>{
       const rec=normalizeGasRecord(DB.gases[gas]);
       const cells=order.map(fieldId=>{
-        if(fieldId==='gas')return `<td class="col-gas" data-field-id="gas">${escapeHtml(gas)}</td>`;
+        if(fieldId==='gas')return `<td class="col-gas" data-field-id="gas"${fieldColorAttr("gas",rec,gas)}>${escapeHtml(gas)}</td>`;
         const raw=getFieldValue(rec,fieldId),value=isFieldCheckboxMode(fieldId)?checkboxDisplay(rec,fieldId,raw):formatFieldValueForDisplay(fieldId,raw);
-        return `<td class="field-col" data-field-id="${escapeHtml(fieldId)}">${escapeHtml(value)}</td>`;
+        return `<td class="field-col" data-field-id="${escapeHtml(fieldId)}"${fieldColorAttr(fieldId,rec,raw)}>${escapeHtml(value)}</td>`;
       }).join('');
       return `<tr>${cells}</tr>`;
     }).join('');
@@ -4065,6 +4055,7 @@ function buildFieldLayoutDraft(){
       label:def.label,
       multi:!!def.multi,
       editType:normalizeFieldEditType(fieldId,def.editType,DB.hazardUiSettings),
+      backgroundColor:fieldColor(fieldId),
       builtin:!!def.builtin
     };
   });
@@ -4081,6 +4072,7 @@ function renderFieldManagerDraft(){
       <button type="button" class="btn field-drag" data-role="drag" aria-label="拖曳排序：${escapeHtml(item.label)}" title="拖曳排序（方向鍵亦可）">≡</button>
       <input type="text" class="field-title" data-role="label" value="${escapeHtml(item.label)}" ${isGas?'readonly':''}/>
       <select data-role="type" aria-label="${escapeHtml(item.label)}輸入方式" ${isGas?'disabled':''}><option value="text" ${item.editType==='text'?'selected':''}>文字</option><option value="checkbox" ${item.editType==='checkbox'?'selected':''}>勾選</option></select>
+      <span class="field-color-slot" data-color-set="${Boolean(item.backgroundColor)}"><input type="color" data-role="color" value="${item.backgroundColor??'#dbeafe'}" aria-label="${escapeHtml(item.label)}背景色" title="${item.backgroundColor?'變更背景色':'選擇背景色'}"><button type="button" data-role="clear-color" aria-label="${escapeHtml(item.label)}無色" title="無色" ${item.backgroundColor?'':'hidden'}>×</button></span>
       <button type="button" class="btn danger" data-role="remove" ${isGas?'disabled':''}>刪除</button>
     </div>`;
   }).join('');
@@ -4124,12 +4116,13 @@ async function applyFieldLayoutDraft(){
       label:label||id,
       multi:!!item.multi,
       editType:normalizeFieldEditType(id,item.editType,DB.hazardUiSettings),
+      backgroundColor:normalizeFieldColor(id,item.backgroundColor,DB.hazardUiSettings),
       builtin:isBuiltinFieldId(id)
     });
   });
 
   if(!cleaned.some(item=>item.id==='gas')){
-    cleaned.unshift({id:'gas',label:getFieldLabel('gas'),multi:false,editType:'text',builtin:true});
+    cleaned.unshift({id:'gas',label:getFieldLabel('gas'),multi:false,editType:'text',backgroundColor:fieldColor('gas'),builtin:true});
   }
 
   const newOrder=cleaned.map(item=>item.id);
@@ -4141,6 +4134,7 @@ async function applyFieldLayoutDraft(){
       label:newDefs[id]?.label||meta.label,
       multi:!!meta.multi,
       editType:normalizeFieldEditType(id,newDefs[id]?.editType,DB.hazardUiSettings),
+      backgroundColor:normalizeFieldColor(id,newDefs[id]?.backgroundColor,DB.hazardUiSettings),
       builtin:true
     };
   });
@@ -4151,6 +4145,7 @@ async function applyFieldLayoutDraft(){
       label:item.label,
       multi:item.builtin?!!BUILTIN_FIELD_META[item.id]?.multi:!!item.multi,
       editType:item.editType,
+      backgroundColor:item.backgroundColor,
       builtin:item.builtin
     };
   });
@@ -4809,26 +4804,11 @@ function describeGas(inputName){
 
   const gas=key;
   const rec=normalizeGasRecord(DB.gases[gas]);
-  const hazardColorize=useHazardColorize();
   const badges=getQueryVisibleFieldIds(gas).map(fieldId=>{
-    if(fieldId==='gas'){
-      return `<span class="badge">${escapeHtml(getFieldLabel(fieldId))}：${escapeHtml(gas)}</span>`;
-    }
-    const rawValue=getFieldValue(rec,fieldId);
-    if(isFieldValueEmptyForQuery(fieldId,rawValue))return '';
-    if(isHazardFlagField(fieldId)&&isFieldCheckboxMode(fieldId)&&readFieldCheck(rec,fieldId,rawValue)==='yes'&&checkboxValueState(rawValue)==='yes'&&!rec.fieldChecks?.[fieldId]){
-      const cls=
-        hazardColorize
-          ? (fieldId==='waterReactive'?'badge-flag-water':'badge-flag-ignition')
-          : '';
-      return `<span class="badge ${cls}">${escapeHtml(getFieldLabel(fieldId))}</span>`;
-    }
-    const value=isFieldCheckboxMode(fieldId)?checkboxDisplay(rec,fieldId,rawValue):formatFieldValueForDisplay(fieldId,rawValue);
-    if(isHazardFlagField(fieldId)&&hazardColorize&&isHazardFlagChecked(rawValue)&&(!isFieldCheckboxMode(fieldId)||readFieldCheck(rec,fieldId,rawValue)==='yes')){
-      const cls=fieldId==='waterReactive'?'badge-flag-water':'badge-flag-ignition';
-      return `<span class="badge ${cls}">${escapeHtml(getFieldLabel(fieldId))}：${escapeHtml(value)}</span>`;
-    }
-    return `<span class="badge">${escapeHtml(getFieldLabel(fieldId))}：${escapeHtml(value)}</span>`;
+    const rawValue=fieldId==='gas'?gas:getFieldValue(rec,fieldId);
+    if(fieldId!=='gas'&&isFieldValueEmptyForQuery(fieldId,rawValue))return '';
+    const value=fieldId==='gas'?gas:isFieldCheckboxMode(fieldId)?checkboxDisplay(rec,fieldId,rawValue):isHazardFlagField(fieldId)&&checkboxValueState(rawValue)==='unknown'&&!String(rawValue??'').trim()?'未確認':formatFieldValueForDisplay(fieldId,rawValue);
+    return `<span class="badge" data-result-field="${escapeHtml(fieldId)}"${fieldColorAttr(fieldId,rec,rawValue)}>${escapeHtml(getFieldLabel(fieldId))}：${escapeHtml(value)}</span>`;
   }).filter(Boolean).join('');
 
   const others=computeOtherGases(gas,rec);
@@ -4928,32 +4908,11 @@ function closeQueryManagerModal(){
   queryManagerModal.classList.add('hidden');
   syncModalOpenState();
 }
-function renderHazardSettingsModal(){
-  const cfg=getHazardUiSettings();
-  if(hazardModeCheckbox)hazardModeCheckbox.checked=cfg.editMode==='checkbox';
-  if(hazardModeText)hazardModeText.checked=cfg.editMode==='text';
-  if(hazardColorizeToggle)hazardColorizeToggle.checked=!!cfg.colorize;
-}
-function openHazardSettingsModal(){
-  if(isOverviewEditing){
-    alert('目前在「資料總覽編輯」模式，請先儲存或取消編輯後再調整危害欄位設定。');
-    return;
-  }
-  renderHazardSettingsModal();
-  hazardSettingsModal.classList.remove('hidden');
-  syncModalOpenState();
-}
-function closeHazardSettingsModal(){
-  hazardSettingsModal.classList.add('hidden');
-  syncModalOpenState();
-}
-
 function syncModalOpenState(){
   const hasOpenModal=
     !photoModal.classList.contains('hidden')||
     !fieldDeleteModal.classList.contains('hidden')||
     !queryManagerModal.classList.contains('hidden')||
-    !hazardSettingsModal.classList.contains('hidden')||
     !imageViewerModal.classList.contains('hidden');
   document.body.classList.toggle('modal-open',hasOpenModal);
 }
@@ -6682,8 +6641,6 @@ btnFieldDelete.addEventListener('click',openFieldDeleteModal);
 btnCloseFieldDeleteModal.addEventListener('click',closeFieldDeleteModal);
 btnQueryManager.addEventListener('click',openQueryManagerModal);
 btnCloseQueryManagerModal.addEventListener('click',closeQueryManagerModal);
-btnHazardSettings.addEventListener('click',openHazardSettingsModal);
-btnCloseHazardSettingsModal.addEventListener('click',closeHazardSettingsModal);
 
 photoModal.addEventListener('click',e=>{
   if(e.target===photoModal)closePhotoModal();
@@ -6693,30 +6650,6 @@ fieldDeleteModal.addEventListener('click',e=>{
 });
 queryManagerModal.addEventListener('click',e=>{
   if(e.target===queryManagerModal)closeQueryManagerModal();
-});
-hazardSettingsModal.addEventListener('click',e=>{
-  if(e.target===hazardSettingsModal)closeHazardSettingsModal();
-});
-btnSaveHazardSettings.addEventListener('click',async ()=>{
-  const prev=cloneForStorage(DB.hazardUiSettings||DEFAULT_HAZARD_UI_SETTINGS);
-  const nextRaw={
-    editMode:prev.editMode,
-    colorize:!!hazardColorizeToggle.checked
-  };
-
-  DB.hazardUiSettings=normalizeHazardUiSettings(nextRaw);
-  DB=normalizeDB(DB);
-  if(!await saveDB()){
-    DB.hazardUiSettings=prev;
-    DB=normalizeDB(DB);
-    alert('儲存失敗：危害欄位設定未成功寫入。');
-    return;
-  }
-
-  closeHazardSettingsModal();
-  renderTable();
-  runSearch();
-  alert('危害欄位設定已更新');
 });
 imageViewerModal.addEventListener('click',e=>{
   const target=e.target;
@@ -7294,6 +7227,8 @@ btnClearImgs.addEventListener('click',async ()=>{
 });
 
 fieldManagerList.addEventListener('input',e=>{
+  const swatch=e.target.closest('input[data-role="color"]');
+  if(swatch&&fieldLayoutDraft){const row=swatch.closest('.field-manager-row'),item=fieldLayoutDraft.find(q=>q.id===row.dataset.fieldId);if(item){item.backgroundColor=normalizeFieldColor(item.id,swatch.value,DB.hazardUiSettings);const holder=swatch.closest('.field-color-slot');holder.dataset.colorSet=String(Boolean(item.backgroundColor));holder.querySelector('[data-role=clear-color]').hidden=!item.backgroundColor;}return;}
   const input=e.target.closest('input[data-role="label"]');
   if(!input||!fieldLayoutDraft)return;
   const row=input.closest('.field-manager-row');
@@ -7303,6 +7238,7 @@ fieldManagerList.addEventListener('input',e=>{
   if(hit)hit.label=input.value;
 });
 fieldManagerList.addEventListener('change',e=>{
+  if(e.target.matches('input[data-role=color]')){const input=e.target,item=fieldLayoutDraft?.find(q=>q.id===input.closest('.field-manager-row').dataset.fieldId);if(item){item.backgroundColor=normalizeFieldColor(item.id,input.value,DB.hazardUiSettings);input.closest('.field-color-slot').dataset.colorSet=String(Boolean(item.backgroundColor));input.closest('.field-color-slot').querySelector('[data-role=clear-color]').hidden=!item.backgroundColor;}return;}
   const select=e.target.closest('select[data-role="type"]');if(!select||!fieldLayoutDraft)return;
   const hit=fieldLayoutDraft.find(item=>item.id===select.closest('.field-manager-row')?.dataset.fieldId);
   if(hit)hit.editType=normalizeFieldEditType(hit.id,select.value,DB.hazardUiSettings);
@@ -7346,6 +7282,7 @@ fieldManagerList.addEventListener('pointerup',e=>finishFieldDrag(e,true));
 fieldManagerList.addEventListener('pointercancel',e=>finishFieldDrag(e,false));
 fieldManagerList.addEventListener('lostpointercapture',e=>finishFieldDrag(e,false));
 fieldManagerList.addEventListener('click',e=>{
+  const clear=e.target.closest('[data-role=clear-color]');if(clear&&fieldLayoutDraft){const item=fieldLayoutDraft.find(q=>q.id===clear.closest('.field-manager-row').dataset.fieldId);if(item){item.backgroundColor=null;const holder=clear.closest('.field-color-slot');holder.dataset.colorSet='false';holder.querySelector('input').value='#dbeafe';clear.hidden=true;}return;}
   const btn=e.target.closest('button[data-role]');
   if(!btn||!fieldLayoutDraft)return;
   const row=btn.closest('.field-manager-row');
@@ -7371,7 +7308,7 @@ btnAddField.addEventListener('click',()=>{
   }
   if(!fieldLayoutDraft)buildFieldLayoutDraft();
   const id=makeFieldId(label);
-  fieldLayoutDraft.push({id,label,multi:false,editType:'text',builtin:false});
+  fieldLayoutDraft.push({id,label,multi:false,editType:'text',backgroundColor:null,builtin:false});
   newFieldName.value='';
   renderFieldManagerDraft();
 });
