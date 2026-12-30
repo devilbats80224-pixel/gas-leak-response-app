@@ -24,21 +24,21 @@ let browser,context;try{
  await context.route('**/*',r=>r.request().url().startsWith(origin)||/^(blob:|data:)/.test(r.request().url())?r.continue():r.abort());
  const page=await context.newPage();page.on('dialog',async d=>{await wait(300);if(/覆蓋|匯入/.test(d.message()))await capture('native-backup-confirm.png',active(),'actual-import-confirmation');await d.accept();});await page.goto(origin+'/');
  // Change a display-only field on public preset, export the app-produced backup.
- const row=page.locator('.field-manager-row[data-field-id="note"]');
- await page.locator('#btnToggleOverview').click();await page.locator('#btnFieldDelete').click();await row.locator('[data-role="field-color"]').click();await row.locator('[data-role="color-picker"]').fill('#f3dea0');await row.locator('[data-role="field-color"]').click();await page.locator('#btnSaveFieldLayout').click();await page.waitForFunction(()=>DB.fieldDefs.note.backgroundColor==='#f3dea0');await page.locator('#btnCloseFieldDeleteModal').click();
+ const row=page.locator('.field-manager-row[data-field-id="gas"]');
+ await page.locator('#btnToggleOverview').click();await page.locator('#btnFieldDelete').click();await row.locator('input[data-role=color]').fill('#f3dea0');await page.locator('#btnSaveFieldLayout').click();await page.waitForFunction(()=>DB.fieldDefs.gas.backgroundColor==='#f3dea0');await page.locator('#btnCloseFieldDeleteModal').click();
  const downloadEvent=page.waitForEvent('download');await page.locator('#btnExportFull').click();const download=await downloadEvent;assert.match(download.suggestedFilename(),/\.json$/);
- const backup=await readFile(await download.path()),data=JSON.parse(backup.toString('utf8'));assert.equal(data.db.fieldDefs.note.backgroundColor,'#f3dea0');assert.ok(data.db.gases.HNO3);
+ const backup=await readFile(await download.path()),data=JSON.parse(backup.toString('utf8'));assert.equal(data.db.fieldDefs.gas.backgroundColor,'#f3dea0');assert.ok(data.db.gases.HNO3);
  const location=join(downloads,download.suggestedFilename());await writeFile(location,backup);record.actualBackupSHA=sha(backup);record.actualBackupBytes=backup.length;record.actualFilename=download.suggestedFilename();
  // Make a real before/after restoration difference, no hazardous data changed.
- await page.locator('#btnFieldDelete').click();await row.locator('[data-role="field-color"]').click();await row.locator('[data-role="clear-color"]').click();await page.locator('#btnSaveFieldLayout').click();await page.waitForFunction(()=>DB.fieldDefs.note.backgroundColor===null);await page.locator('#btnCloseFieldDeleteModal').click();
+ await page.locator('#btnFieldDelete').click();await row.locator('button[data-role=clear-color]').click();await page.locator('#btnSaveFieldLayout').click();await page.waitForFunction(()=>DB.fieldDefs.gas.backgroundColor===null);await page.locator('#btnCloseFieldDeleteModal').click();
  await page.bringToFront();void page.locator('#btnImport').click().catch(()=>{});
  const w=await modal();record.realNativeChooser=true;await capture('native-backup-open.png',w,'native-open');
  key('ctrl+l');await wait(200);cmd('xdotool','type','--clearmodifiers','--delay','5',location);await wait(300);
  assert.equal(active().id,w.id);await capture('native-backup-selected.png',w,'native-file-path-entered');
  key('Return');await wait(900);
  if(active().id===w.id){const g=Object.fromEntries(w.geometry.split('\n').map(x=>x.split('=')));cmd('xdotool','mousemove',String(Number(g.X)+Number(g.WIDTH)-49),String(Number(g.Y)+Number(g.HEIGHT)-38),'click','1');}
- await page.waitForFunction(async()=>unwrapStoredDB(await getDBFromIndexedDB())?.fieldDefs?.note?.backgroundColor==='#f3dea0',null,{timeout:15000});
- record.actualSelected=true;record.actualRestored=true;await page.locator('#q1').fill('HNO3');await page.locator('#btnSearch').click();const value=page.locator('#resultGas [data-result-field="note"]');assert.equal(await value.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(243, 222, 160)');record.actualRestoredColor='#f3dea0';record.actualOriginalNote=await page.evaluate(expected=>DB.gases.HNO3.note===expected,data.db.gases.HNO3.note);assert.equal(record.actualOriginalNote,true);
+ await page.waitForFunction(async()=>unwrapStoredDB(await getDBFromIndexedDB())?.fieldDefs?.gas?.backgroundColor==='#f3dea0',null,{timeout:15000});
+ record.actualSelected=true;record.actualRestored=true;await page.locator('#q1').fill('HNO3');await page.locator('#btnSearch').click();const value=page.locator('#resultGas [data-result-field="gas"]');assert.equal(await value.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(243, 222, 160)');record.actualRestoredColor='#f3dea0';record.actualOriginalNote=await page.evaluate(expected=>DB.gases.HNO3.note===expected,data.db.gases.HNO3.note);assert.equal(record.actualOriginalNote,true);
  await capture('native-backup-restored.png',active(),'actual-restored-result');
  console.log('Actual native file dialog opened, isolated real backup chosen, app readback confirmed');
 }finally{await context?.close();await browser?.close();await new Promise(r=>server.close(r));await writeFile(join(out,'receipt.json'),JSON.stringify(record,null,2)+'\n');}
