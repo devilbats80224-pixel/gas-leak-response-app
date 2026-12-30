@@ -23,7 +23,7 @@ def place_labels(path,rects,labels,avoid=(),large=False):
   t=a[y:y+h,x:x+w];lo=t.min(axis=(0,1));hi=t.max(axis=(0,1));spread=int((hi.astype(int)-lo).max())
   return spread<=30 or (int(lo.min())>=205 and spread<=54)
  for k,(r,word) in enumerate(zip(rects,labels)):
-  x,y,rw,rh=r;h=19 if large else (12 if W<500 else 16);w=max(19,len(word)*(13 if large else (9 if W<500 else 11))+(6 if large else 4))
+  x,y,rw,rh=r;h=16 if large else (12 if W<500 else 16);w=max(19,len(word)*(15 if large else (9 if W<500 else 11))+(2 if large else 4))
   forbidden=[q for i,q in enumerate(rects) if i!=k]+list(avoid)+placed
   # Prioritize truly adjacent edge, then nearby source blank; own empty margin allowed.
   options=set()

@@ -9,8 +9,8 @@ mapping.update({'關閉查詢設定':'關閉管理','新增資料列':'新增空
 fallback=[];total=0;css=[]
 def markup(id,path,rects,labels,avoid=()):
  global total
- out='';large=len(rects)<=2;results=place(path,rects,labels,avoid,large=large);W,H=Image.open(path).size
- if large and any(b is None for b,_,_ in results):large=False;results=place(path,rects,labels,avoid)
+ out='';large=True;results=place(path,rects,labels,avoid,large=large);W,H=Image.open(path).size
+ if False:pass
  for i,(r,slot) in enumerate(zip(rects,results),1):
   b,line,word=slot;total+=1
   if b is None:
@@ -19,7 +19,7 @@ def markup(id,path,rects,labels,avoid=()):
    css.append(f'[{id}] .adjacent-action[data-number="{i}"]{{top:{yy/H*100:.6f}%;}}')
   else:
    x,y,w,h=b;out+=f'<span class="adjacent-action" data-number="{i}">{word}</span>'
-   css.append(f'[{id}] .adjacent-action[data-number="{i}"]{{left:{x/W*100:.6f}%;top:{y/H*100:.6f}%;width:{w/W*100:.6f}%;height:{h/H*100:.6f}%;font-size:{(13 if large else (9 if W<500 else 11))/W*100:.6f}cqw}}')
+   css.append(f'[{id}] .adjacent-action[data-number="{i}"]{{left:{x/W*100:.6f}%;top:{y/H*100:.6f}%;width:{w/W*100:.6f}%;height:{h/H*100:.6f}%;font-size:{(15 if large else (9 if W<500 else 11))/W*100:.6f}cqw}}')
    if line:
     x,y,w,h=line;out+=f'<i class="action-leader" data-number="{i}"></i>';css.append(f'[{id}] .action-leader[data-number="{i}"]{{left:{x/W*100:.6f}%;top:{y/H*100:.6f}%;width:{w/W*100:.6f}%;height:{h/H*100:.6f}%}}')
  return out

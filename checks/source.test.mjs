@@ -84,10 +84,10 @@ test('exact paired primary capture provenance, original workflow controls and al
 
 test('original image crop and exact named control rectangles; reject old broad/no-name outline',()=>{
  const root=new URL('../site/',import.meta.url),sop=readFileSync(new URL('sop/index.html',root),'utf8');
- assert.ok(verifyGuideSource(sop,root,9,38).boxes===94);
- assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,9,38));
- assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,9,38));
- assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,9,38));
+ assert.ok(verifyGuideSource(sop,root,9,39).boxes===94);
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,9,39));
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,9,39));
+ assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,9,39));
 });
 
 test('mobile query dialog separates accessible header and scrollable body',()=>{
@@ -172,7 +172,7 @@ test('Pages deployment uses a unique attempt-scoped artifact and waits for exact
 
 test('every actual operation image has its own adjacent actionable numbered instructions matching visible source boxes',()=>{
  const guide=read('sop/index.html'),figures=[...guide.matchAll(/<figure class="shot-panel"[^>]*>([\s\S]*?)<\/figure>/g)];
- assert.equal(figures.length,38);
+ assert.equal(figures.length,39);
  for(const [,figure] of figures){
   assert.doesNotMatch(figure,/data-plain="true"|data-group="main-management"/);
   const markers=[...figure.matchAll(/class="red-box" data-control="([^"]+)" data-rect="[^"]+" data-number="(\d+)"/g)];

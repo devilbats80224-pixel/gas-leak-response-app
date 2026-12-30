@@ -14,11 +14,11 @@ export function verifyContextSource(html,site,expected){
    const bytes=readFileSync(new URL('sop/assets/'+e.filename,site));
    assert.equal(hash(bytes),e.sha256);assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[e.width,e.height]);
    assert.ok(e.width>=375&&e.height>=600,'actual context viewport rather than isolated control crop');
-   const found=figures.filter(f=>f[1].includes('src="assets/'+e.filename+'"'));assert.equal(found.length,1);
-   assert.ok(found[0][1].includes('data-crop="0,0,'+e.width+','+e.height+'"'));
+   const found=figures.filter(f=>f[1].includes('src="assets/'+e.filename+'"'));const split=device==='mobile'&&e.state==='field-order';assert.equal(found.length,split?2:1);
+   assert.ok(found.every(f=>f[1].includes('data-crop="0,0,'+e.width+','+e.height+'"')));
    assert.ok(e.marks.length>0);
-   for(const [i,m] of e.marks.entries()){assert.ok(Array.isArray(m.sourceRect)&&m.sourceRect.length===4,'genuine full control bounding receipt');const [x,y,w,h]=m.rect,[sx,sy,sw,sh]=m.sourceRect;assert.ok(x<=sx&&y<=sy&&x+w>=sx+sw-.001&&y+h>=sy+sh-.001,'complete source control covered');if(!e.state.startsWith("main-"))controls.push(m.control);assert.ok(found[0][1].includes('data-control="'+m.control+'" data-rect="'+m.rect.join(',')+'" data-number="'+(i+1)+'"'));}
-   assert.equal((found[0][1].match(/class="red-box"/g)||[]).length,e.marks.length,'individual actual controls, never a broad group');
+   for(const [i,m] of e.marks.entries()){assert.ok(Array.isArray(m.sourceRect)&&m.sourceRect.length===4,'genuine full control bounding receipt');const [x,y,w,h]=m.rect,[sx,sy,sw,sh]=m.sourceRect;assert.ok(x<=sx&&y<=sy&&x+w>=sx+sw-.001&&y+h>=sy+sh-.001,'complete source control covered');if(!e.state.startsWith("main-"))controls.push(m.control);assert.ok(found.some(f=>f[1].includes('data-control="'+m.control+'" data-rect="'+m.rect.join(',')+'" data-number="'+(split?([1,2,1,2,3][i]):(i+1))+'"')));}
+   assert.equal(found.reduce((n,f)=>n+(f[1].match(/class="red-box"/g)||[]).length,0),e.marks.length,'individual actual controls, never a broad group');
    count++;
   }
   assert.deepEqual(controls.sort(),[...expected].sort(),'all original controls preserved for '+device);
