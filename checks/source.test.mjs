@@ -179,7 +179,7 @@ test('every actual operation image has its own adjacent actionable numbered inst
   const captions=[...figure.matchAll(/<li data-instruction-for="([^"]+)" data-number="(\d+)"><b>\d+\.<\/b> <strong>[^<]+<\/strong>：([^<]+)<\/li>/g)];
   assert.deepEqual(captions.map(m=>[m[1],m[2]]),markers.map(m=>[m[1],m[2]]));
   assert.ok(captions.every(m=>m[3].trim().length>=10));
-  const action=[...figure.matchAll(/<span class="adjacent-action" data-number="(\d+)">([^<]+)<\/span>/g)];
+  const action=[...figure.matchAll(/<span class="adjacent-action" data-number="(\d+)">((?:<span>[^<]+<br>[^<]+<\/span>)|[^<]+)<\/span>/g)].map(m=>[m[0],m[1],m[2].replace(/<[^>]+>/g,"")]);
   assert.deepEqual(action.map(m=>m[1]),markers.map(m=>m[2]));assert.ok(action.every(m=>m[2].length>=2));assert.doesNotMatch(figure,/class="image-action-strip"|side-action/);
 
  }
