@@ -186,3 +186,13 @@ test('every actual operation image has its own adjacent actionable numbered inst
  }
  assert.match(guide,/HNO3/);assert.match(guide,/禁水性.*?藍/s);
 });
+
+test('real desktop native backup chooser and restored public data match original isolated capture evidence',()=>{
+ const dir=new URL('sop/native-picker-assets/',root),r=JSON.parse(readFileSync(new URL('receipt.json',dir),'utf8')),guide=read('sop/index.html');
+ assert.equal(r.appSHA,createHash('sha256').update(readFileSync(new URL('index.html',root))).digest('hex'));
+ for(const k of ['publicPresetOnly','isolatedHome','noPrivateFiles','realNativeChooser','actualSelected','actualRestored','actualOriginalNote'])assert.equal(r[k],true,k);
+ assert.deepEqual(r.captures.map(x=>x.kind),['native-open','native-file-path-entered','actual-import-confirmation','actual-restored-result']);
+ for(const c of r.captures){const b=readFileSync(new URL(c.name,dir));assert.equal(createHash('sha256').update(b).digest('hex'),c.sha256);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[1440,1000]);assert.ok(guide.includes('native-picker-assets/'+c.name));}
+ const fs=[...guide.matchAll(/<figure class="native-picker"[^>]*>([\s\S]*?)<\/figure>/g)];assert.equal(fs.length,4);
+ for(const [,f] of fs){assert.ok(f.includes('class="image-action-strip"'));assert.equal((f.match(/class="native-red-box"/g)||[]).length,(f.match(/<span class="image-action"><b>\d+<\/b>/g)||[]).length)}
+});

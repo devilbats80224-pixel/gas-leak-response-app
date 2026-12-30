@@ -188,3 +188,11 @@
 [data-figure="mobile-09-01"] .red-box:nth-of-type(3){left:19.230769%;top:83.885542%;width:73.846154%;height:3.463855%;--badge-x:0.000000%;--badge-y:100.000000%;--badge-w:5.555556%;--badge-h:69.565217%;--badge-font:3.076923cqw;--leader-x:-26.041667%;--leader-y:-2421.739130%;--leader-w:0.000000%;--leader-h:0.000000%}
 [data-figure="mobile-09-01"] .red-box:nth-of-type(4){left:56.666667%;top:88.855422%;width:15.128205%;height:5.873494%;--badge-x:100.000000%;--badge-y:0.000000%;--badge-w:27.118644%;--badge-h:41.025641%;--badge-font:3.076923cqw;--leader-x:-374.576271%;--leader-y:-1512.820513%;--leader-w:0.000000%;--leader-h:0.000000%}
 [data-figure="mobile-09-01"] .red-box:nth-of-type(5){left:86.153846%;top:1.054217%;width:12.051282%;height:5.873494%;--badge-x:-34.042553%;--badge-y:17.948718%;--badge-w:34.042553%;--badge-h:41.025641%;--badge-font:3.076923cqw;--leader-x:-714.893617%;--leader-y:-17.948718%;--leader-w:0.000000%;--leader-h:0.000000%}
+
+.native-picker-flow{padding:1rem;background:white;border-radius:12px}.native-picker{max-width:1100px;width:100%;margin:0 auto 1.2rem}.native-source-screen{position:relative;container-type:inline-size}.native-source-screen img{width:100%;display:block;height:auto}.native-red-box{position:absolute;outline:3px solid #d50000;pointer-events:none}.native-red-box:before{content:attr(data-number);position:absolute;right:100%;top:0;color:white;background:#d50000;border-radius:50%;display:grid;place-items:center;width:clamp(11px,2cqw,22px);aspect-ratio:1;font:bold clamp(9px,1.5cqw,15px)/1 system-ui}
+#native-open .native-red-box:nth-of-type(1){left:25.625000%;top:16.800000%;width:7.777778%;height:2.400000%}
+#native-selected .native-red-box:nth-of-type(1){left:25.486111%;top:10.200000%;width:63.055556%;height:3.600000%}
+#native-selected .native-red-box:nth-of-type(2){left:82.569444%;top:87.900000%;width:6.041667%;height:3.500000%}
+#native-confirm .native-red-box:nth-of-type(1){left:35.694444%;top:13.500000%;width:8.263889%;height:2.500000%}
+#native-confirm .native-red-box:nth-of-type(2){left:59.305556%;top:16.700000%;width:5.277778%;height:4.800000%}
+#native-restored .native-red-box:nth-of-type(1){left:14.375000%;top:32.000000%;width:11.805556%;height:5.300000%}
