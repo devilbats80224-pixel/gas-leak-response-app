@@ -2,14 +2,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const numbers=(value,n)=>{const a=value.split(',').map(Number);assert.equal(a.length,n);assert.ok(a.every(Number.isSafeInteger));return a;};
 export function verifyGuideSource(html,site,expectedSteps,expectedFigures){
- const steps=[...html.matchAll(/<section class="sop-step">([\s\S]*?)<\/section>/g)];
- assert.equal(steps.length,expectedSteps);
+ const steps=[...html.matchAll(/<section class="sop-step"[^>]*>([\s\S]*?)<\/section>/g)];
+ assert.equal(steps.length,expectedSteps*2);
  const ids=new Set();let boxes=0;
  for(const [,step] of steps){
-  assert.equal((step.match(/<h4 class="device-label">電腦操作<\/h4>/g)||[]).length,1);
-  assert.equal((step.match(/<h4 class="device-label">手機操作<\/h4>/g)||[]).length,1);
+  const headings=[...step.matchAll(/<h4 class="device-label">(電腦操作|手機操作)<\/h4>/g)];assert.equal(headings.length,1);const expectedDevice=headings[0][1]==="電腦操作"?"desktop":"mobile";
   const figures=[...step.matchAll(/<figure class="shot-panel" data-figure="([^"]+)" data-device="(desktop|mobile)">([\s\S]*?)<\/figure>/g)];
-  if(step.includes('目前公開預設未附 PDF'))assert.equal(figures.length,0);else for(const d of ['desktop','mobile'])assert.ok(figures.some(f=>f[2]===d));
+  if(step.includes('目前公開預設未附 PDF'))assert.equal(figures.length,0);else assert.ok(figures.length>0&&figures.every(f=>f[2]===expectedDevice));
   for(const [,id,device,figure] of figures){
    assert.ok(!ids.has(id)&&id.startsWith(device+'-'));ids.add(id);
    const c=figure.match(/class="capture" data-crop="([^"]+)" data-source="([^"]+)"/);

@@ -7,6 +7,7 @@ import vm from 'node:vm';
 import { createHash } from 'node:crypto';
 const root = new URL('../site/', import.meta.url);
 const read = name => readFileSync(new URL(name,root),'utf8');
+const bothGuides=()=>read('sop/index.html')+read('sop/mobile.html');
 const extract = text => [...text.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).join('\n');
 const sources=['index.html'].map(read);
 for(const [i,html] of sources.entries()) test('self-contained script parses '+i,()=>{
@@ -83,7 +84,7 @@ test('exact paired primary capture provenance, original workflow controls and al
 
 
 test('original image crop and exact named control rectangles; reject old broad/no-name outline',()=>{
- const root=new URL('../site/',import.meta.url),sop=readFileSync(new URL('sop/index.html',root),'utf8');
+ const root=new URL('../site/',import.meta.url),sop=bothGuides();
  assert.ok(verifyGuideSource(sop,root,9,39).boxes===94);
  assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,9,39));
  assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,9,39));
@@ -98,7 +99,7 @@ test('mobile query dialog separates accessible header and scrollable body',()=>{
  assert.match(app,/<div id="queryManagerModal"[^>]*>[\s\S]*?id="btnCloseQueryManagerModal"[\s\S]*?<div class="modal-scroll-body">/);
 });
 
-test('all currently available real controls use genuine paired operation states; PDF controls remain documented but absent in preset',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,["清空查詢 ↻", "查詢管理", "套用氣體", "查詢顯示欄位", "關閉查詢管理", "查詢結果字體大小", "重設字體", "新增空白列", "取消編輯", "儲存總覽編輯", "刪除總覽列", "新增欄位名稱", "新增欄位", "套用欄位設定", "拖曳欄位排序", "欄位輸入方式", "背景色", "清除背景色", "刪除欄位", "欄位內容下拉選擇", "刪除所選欄位內容", "關閉欄位管理", "照片管理欄位", "照片管理項目", "照片顯示欄位設定", "選擇本機圖片／附件", "關閉照片管理", "刪除單張圖片", "圖片顯示勾選", "圖片裁切範圍", "清除目前項目全部照片", "圖片縮小", "圖片放大", "圖片縮放滑桿", "圖片縮放重設", "關閉圖片檢視" ]),38);});
+test('all currently available real controls use genuine paired operation states; PDF controls remain documented but absent in preset',()=>{assert.equal(verifyContextSource(bothGuides(),root,["清空查詢 ↻", "查詢管理", "套用氣體", "查詢顯示欄位", "關閉查詢管理", "查詢結果字體大小", "重設字體", "新增空白列", "取消編輯", "儲存總覽編輯", "刪除總覽列", "新增欄位名稱", "新增欄位", "套用欄位設定", "拖曳欄位排序", "欄位輸入方式", "背景色", "清除背景色", "刪除欄位", "欄位內容下拉選擇", "刪除所選欄位內容", "關閉欄位管理", "照片管理欄位", "照片管理項目", "照片顯示欄位設定", "選擇本機圖片／附件", "關閉照片管理", "刪除單張圖片", "圖片顯示勾選", "圖片裁切範圍", "清除目前項目全部照片", "圖片縮小", "圖片放大", "圖片縮放滑桿", "圖片縮放重設", "關閉圖片檢視" ]),38);});
 
 test('guide footer follows the complete appendix',()=>{const sop=read('sop/index.html');assert.ok(sop.indexOf('功能與按鈕詳解')<sop.indexOf('下載自含單檔 HTML'));assert.ok(sop.lastIndexOf('</section>')<sop.indexOf('下載自含單檔 HTML'));});
 
@@ -154,7 +155,7 @@ test('new recycle SOP screenshots are exact candidate captures with both named a
   const candidate=readFileSync(new URL('index.html',root));assert.equal(createHash('sha256').update(candidate).digest('hex'),m.appHash);
   assert.equal(b.readUInt32BE(16),m.viewport.width);assert.equal(b.readUInt32BE(20),m.viewport.height);
   for(const k of ['restore','purge']){const r=m.rects[k];assert.ok(r.x>=0&&r.y>=0&&r.x+r.width<=m.viewport.width+1&&r.y+r.height<=m.viewport.height+1);}
-  assert.match(read('sop/index.html'),new RegExp('recycle-assets/'+m.filename));
+  assert.match(read('sop/'+(m.filename.includes('mobile')?'mobile.html':'index.html')),new RegExp('recycle-assets/'+m.filename));
  }
 });
 
@@ -171,7 +172,7 @@ test('Pages deployment uses a unique attempt-scoped artifact and waits for exact
 });
 
 test('every actual operation image has its own adjacent actionable numbered instructions matching visible source boxes',()=>{
- const guide=read('sop/index.html'),figures=[...guide.matchAll(/<figure class="shot-panel"[^>]*>([\s\S]*?)<\/figure>/g)];
+ const guide=bothGuides(),figures=[...guide.matchAll(/<figure class="shot-panel"[^>]*>([\s\S]*?)<\/figure>/g)];
  assert.equal(figures.length,39);
  for(const [,figure] of figures){
   assert.doesNotMatch(figure,/data-plain="true"|data-group="main-management"/);
@@ -197,7 +198,7 @@ test('real desktop native backup chooser and restored public data match original
 });
 
 test('actual HNO3 result guide teaches unconfirmed hazard is not absent, on both original views',()=>{
- const guide=read('sop/index.html');
+ const guide=bothGuides();
  for(const device of ['desktop','mobile']){
   const name='context-'+device+'-main-result-02.png',manifest=JSON.parse(read('sop/assets/context-'+device+'.json'));
   const source=manifest.records.find(r=>r.filename===name);assert.ok(source);
