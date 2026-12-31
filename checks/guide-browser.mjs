@@ -31,7 +31,7 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
   await page.evaluate(async()=>{await Promise.all([...document.images].map(i=>i.decode()));});
   assert.equal(await page.locator('.guide-toc a').evaluateAll(as=>as.every(a=>document.getElementById(a.hash.slice(1)))),true,'separate actual topic TOC destinations');
   if(!mobile){
-   const topics=await page.locator('.desktop-topic').evaluateAll(as=>as.every(a=>{const h=a.querySelector('h4'),o=a.querySelector('.topic-actions'),ims=[...a.querySelectorAll('img')];return h?.textContent.trim()&&o?.querySelector('li')&&ims.length>=1&&ims.length<=3&&o.getBoundingClientRect().bottom<=ims[0].getBoundingClientRect().top&&getComputedStyle(o).color==='rgb(23, 23, 23)'}));assert.ok(topics,'desktop black steps above 1–3 actual readable images');
+   const topics=await page.locator('.desktop-topic').evaluateAll(as=>as.every(a=>{const h=a.querySelector('h4'),o=a.querySelector('.topic-actions'),ims=[...a.querySelectorAll('img')];return h?.textContent.trim()&&o?.querySelector('li')&&ims.length>=1&&ims.every(im=>{const f=im.closest('figure')?.getBoundingClientRect(),r=a.getBoundingClientRect();return im.complete&&im.naturalWidth>0&&f&&f.width>0&&f.height>0&&f.left>=r.left-1&&f.right<=r.right+1})&&o.getBoundingClientRect().bottom<=ims[0].getBoundingClientRect().top&&getComputedStyle(o).color==='rgb(23, 23, 23)'}));assert.ok(topics,'desktop black steps above actual readable images; count is not a visual quality gate');
    if(process.env.SOP_GUIDE_CAPTURE_DIR){mkdirSync(process.env.SOP_GUIDE_CAPTURE_DIR,{recursive:true});await page.locator('.desktop-topic').first().screenshot({path:resolve(process.env.SOP_GUIDE_CAPTURE_DIR,'desktop-topic-first.png'),scale:'css'});}
   }
 
